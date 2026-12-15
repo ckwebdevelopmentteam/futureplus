@@ -24,6 +24,10 @@
   --bp-peach: #f9d8c0;
   --bp-peach-accent: #ba9275;
   --bp-white: #ffffff;
+  --fp-cyan: #05b9f5;
+  --fp-blue: #0866f5;
+  --fp-purple: #9a12f5;
+  --fp-grad: linear-gradient(100deg, #05b9f5 0%, #0866f5 48%, #9a12f5 100%);
 }
 
 @theme inline {
@@ -217,5 +221,66 @@ body {
       padding-left: 30px;
       padding-right: 30px;
     }
+  }
+
+  .fp-gradient-text {
+    background: var(--fp-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .fp-gradient-bg {
+    background: var(--fp-grad);
+  }
+
+  .fp-perspective {
+    perspective: 1200px;
+  }
+
+  .fp-preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .fp-backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .fp-rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes fp-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.fp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fp-marquee-scroll 42s linear infinite;
+}
+
+.fp-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: fp-marquee-scroll 48s linear infinite reverse;
+}
+
+.fp-marquee-group:hover .fp-marquee-track,
+.fp-marquee-group:hover .fp-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-marquee-track,
+  .fp-marquee-track-reverse {
+    animation: none;
   }
 }

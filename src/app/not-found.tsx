@@ -44,24 +44,31 @@ export default function NotFound() {
               className="absolute -top-[16px] -right-[26px] w-[70px] md:w-[100px] h-auto pointer-events-none"
             />
             <span className="font-display font-bold text-[110px] md:text-[160px] leading-none tracking-[-0.06em] text-[#14261d]">
-              4<span className="text-[#497e64]">0</span>4
+              4<span className="fp-gradient-text">0</span>4
             </span>
           </div>
         </AppearOnMount>
 
         <AppearOnMount delay={0.3} y={30}>
-          <h1 className="bp-h2 m-0">This page skipped class</h1>
+          <h1 className="bp-h2 m-0">This page slipped away</h1>
         </AppearOnMount>
 
         <AppearOnMount delay={0.4} y={30}>
           <p className="bp-body m-0" style={{ color: "#45564b" }}>
-            We looked everywhere even behind the whiteboard. Let&apos;s get you
-            somewhere that actually exists.
+            We couldn&apos;t find that Future+ Foundery page. Explore all 15
+            industry foundations or enrol your child in Classes 5–10.
           </p>
         </AppearOnMount>
 
-        <AppearOnMount delay={0.5} y={30}>
-          <TactileButton href="/" variant="primary">
+        <AppearOnMount
+          delay={0.5}
+          y={30}
+          className="flex flex-wrap items-center justify-center gap-[14px]"
+        >
+          <TactileButton href="/courses" variant="primary">
+            Explore 15 Courses
+          </TactileButton>
+          <TactileButton href="/" variant="white">
             Back to home
           </TactileButton>
         </AppearOnMount>

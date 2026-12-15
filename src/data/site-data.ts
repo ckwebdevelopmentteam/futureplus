@@ -1,102 +1,110 @@
-export interface ProgramTrack {
-  badge: string;
-  badgeBg: string;
-  badgeBorder: string;
-  title: string;
-  items: string[];
-}
+export type TrackId = "technology" | "business" | "skills" | "careers";
 
-export interface ProgramFormat {
+export type CourseIconName =
+  | "art"
+  | "chip"
+  | "rocket"
+  | "biz"
+  | "cam"
+  | "cart"
+  | "bolt"
+  | "fr"
+  | "de"
+  | "globe"
+  | "exam"
+  | "ship"
+  | "shield"
+  | "plane"
+  | "gov";
+
+export interface CourseTrackMeta {
+  id: TrackId;
   title: string;
+  shortTitle: string;
   description: string;
-  icon: string;
+  headlineMetric: string;
+  courseCountLabel: string;
+  cardBg: string;
+  accentBorder: string;
+  accentShadow: string;
+  iconName: CourseIconName;
+  cardImage: string;
 }
 
-export interface ProgramItem {
+export interface CourseItem {
+  number: string;
   slug: string;
+  shortName: string;
   title: string;
   shortDescription: string;
-  heroBadge: string;
-  heroDescription: string;
-  icon: string;
-  cardImage: string;
-  heroImage: string;
+  trackId: TrackId;
+  trackLabel: string;
+  iconName: CourseIconName;
   cardBg: string;
-  iconShadow: string;
-  iconBorder: string;
-  accentBg: string;
-  stats: { value: string; label: string; bg: string; accent: string }[];
-  tracks: ProgramTrack[];
-  formats: ProgramFormat[];
-  mentorSlug: string;
-  faqs: { question: string; answer: string }[];
+  accentBorder: string;
+  cardImage: string;
+  cardImagePosition?: string;
+  heroImage: string;
+  bigStat: string;
+  bigCaption: string;
+  indiaFact: string;
+  worldFact: string;
+  oneLineStat: string;
+  source: string;
+  keywords: string[];
+  exploreTopics: string[];
+  seoTitle: string;
+  seoDescription: string;
 }
 
-export interface MentorItem {
-  slug: string;
+export interface OfficeLocation {
+  label: string;
+  streetLines: string[];
+  city: string;
+  state: string;
+  postalCode: string;
+  country: string;
+}
+
+export interface PartnerSchool {
   name: string;
-  subject: string;
-  role: string;
-  shortBio: string;
-  fullBio: string;
+  city: string;
+  initials: string;
+  logo?: string;
+  accentBg: string;
+  accentBorder: string;
+}
+
+export interface StemKitItem {
+  id: "rocket" | "plane" | "telescope";
+  title: string;
+  subtitle: string;
+  badgeText: string;
+  highlights: string[];
   image: string;
   cardBg: string;
-  textColor: string;
-  subTextColor: string;
-  rating: string;
-  reviewsLabel: string;
-  stats: { value: string; label: string; bg: string; accent: string }[];
-  specialties: string[];
-  ageRange: string;
-  sessionFlow: {
-    timeLabel: string;
-    title: string;
-    description: string;
-    bg: string;
-    accent: string;
-  }[];
-}
-
-export interface TestimonialItem {
-  quote: string;
-  name: string;
-  meta: string;
-  avatar: string;
-  cardBg: string;
-  rotateClass: string;
-}
-
-export interface PricingPlan {
-  id: string;
-  name: string;
-  price: string;
-  unit: string;
-  description: string;
-  popular?: boolean;
-  features: string[];
-  homeButtonText: string;
-  pricingButtonText: string;
+  accentBorder: string;
 }
 
 export const SITE_ASSETS = {
-  logoDark: "/images/avN1cce8Zki60Z66UMnTm9elu0.svg",
-  logoLight: "/images/KTieEL9wk3X3EhTtn7dtL7PBslM.svg",
+  logoOfficial: "/images/futureplus/logo.png",
   sparkle: "/images/AKsn6ZsWzZYFuQbOLWjDXQOBfU.svg",
   underline: "/images/JrJVDghR4XSfM4fEkVG4YlBTu0E.svg",
-  heroLeft: "/images/DXRnxyyhPn9LDKJmKPngzjLAtOs.jpg",
-  heroCenter: "/images/IDvbnPdgekBiLQ5t2Zb7H2CZoY.jpg",
-  heroRight: "/images/shr65hij8XWEG6PZ5jRXwqv0Ggs.jpg",
+  heroLeft: "/images/futureplus/early_girl.jpg",
+  heroCenter: "/images/futureplus/early_duo.jpg",
+  heroRight: "/images/futureplus/drone.jpg",
   heroSmiley: "/images/aA8bUrKmf4GfJNsY0xEjF5I75gs.svg",
   heroClover: "/images/AfZGN6DSouiNYotVm1vb4TQpbl8.svg",
-  counterImage: "/images/caAEwISYX2lifI52VyCRE1uWq8.jpg",
-  stepImage: "/images/boG6oa6E52k8sizhPr7VrDxo3eU.jpg",
+  counterImage: "/images/futureplus/school_yes.jpg",
+  stepImage: "/images/futureplus/pathway_students.jpg",
+  courseCardBg: "/images/futureplus/course_card_bg.jpg",
   stepIcon: "/images/KnuAAevL4eKiiHfDiUtsXamYOls.svg",
-  onlineImage: "/images/zkeQsPolMXishLm6DHO92DjwGQ.jpg",
+  onlineImage: "/images/futureplus/scanning.jpg",
+  stemBannerImage: "/images/futureplus/school_yes.jpg",
+  teamImage: "/images/futureplus/team.jpg",
   arrowRightDark: "/images/zDghtJzVbGnh324Wtha558i72c.svg",
   arrowRightLight: "/images/CAbS9gkiotvmVlJ57grEiwkR3A.svg",
   arrowSubmitLight: "/images/xviu2Rb6LAnfNECfjrnBdHYA.svg",
-  testimonialStar: "/images/enQLWX9tQeInE6cPwCWPGi555o.svg",
-  ratingStars: "/images/aafGsNImwiSPjzaZXn4awk0dvI.svg",
   checkIcon: "/images/IMCc1IKcAGwVpb4GHFpE0frpE.svg",
   waveDefault: "/images/VHNdEScn8WABzEyDGozGpRGE6X0.svg",
   waveGray: "/images/Gs4oYCae5IMouFY2S2iiOM1YJeQ.svg",
@@ -117,13 +125,6 @@ export const SITE_ASSETS = {
   contactEmailIcon: "/images/JyUscmu1lpeKjoBGbrjTXSMpSs0.svg",
   contactHoursIcon: "/images/MDp2DbsiZcKapFClzmMWRHyIEVQ.svg",
   contactWhereIcon: "/images/UljJfDbrWkEN9bppuzZBye7Yms.svg",
-  avatar1: "/images/MZbjDzkYEkjQHtcFRrwOJqnUP0.jpg",
-  avatar2: "/images/mcLwa1ywPDytQ0narayW4zXoDJM.jpg",
-  avatar3: "/images/eLnEvMXSYqKmT1zCrYJN58AOz8.jpg",
-  socialFacebook: "/images/nFoFt5fF1LSuiCXQniqnpZ4Xpw.svg",
-  socialX: "/images/uj0tMMsqt6LBkEaK6L0DT6QflY.svg",
-  socialDribbble: "/images/e90rMmyKXl9idIZ8AuF4PEjRk.svg",
-  socialInstagram: "/images/Fyn8baieiPATg4GuV3o0fzuZGJ8.svg",
   notFoundScribble: "/images/XKbNUbQQv66iIbIItzcdYqmAg5s.svg",
   notFoundBooks: "/images/fIdqSNtpJiODFBlM4l0vJDiTDI.png",
   notFoundRuler: "/images/kwG52r8TfCBCtzlJBZJgt3arOk.png",
@@ -131,956 +132,1110 @@ export const SITE_ASSETS = {
   notFoundStar: "/images/IVSSsRccYeDfFBM2G9r5cicE4Fc.png",
 };
 
+export const SITE_CONFIG = {
+  name: "Future+ Foundery",
+  parentOrg: "Daskalos Virtual Academy Pvt Ltd",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://futureplusfoundery.com",
+  canonicalBase: "https://futureplusfoundery.com",
+  tagline: "Start Early. Discover More. Build India's Future.",
+  subtitle:
+    "Future+ Foundery helps students in Classes 5–10 explore future-oriented fields and progressively develop their potential.",
+  classesBadge: "Classes 5–10 · For every child. Not just the toppers.",
+  email: "info@futureplusfoundery.com",
+  phoneDisplay: "+91 9249186939",
+  phoneHref: "tel:+919249186939",
+  whatsappNumber: "919249186939",
+  hours: "Live online classes · Mon–Sat parent & school desk",
+  disclaimer:
+    "Industry figures show the size of each field, from the sources named on each card. They are not a promise of jobs, admission or earnings.",
+  footerDisclaimer:
+    "Disclaimer: Future+ Foundery complements school education. Programme content, schedules, availability and activities may vary. Course exploration does not guarantee employment, admission or professional qualifications.",
+};
+
+export function buildWhatsAppUrl(customMessage?: string) {
+  const defaultMsg =
+    "Hi Future+ Foundery! I'd like to enquire about enrolling my child or partnering with Future+ Foundery.";
+  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    customMessage || defaultMsg
+  )}`;
+}
+
+export const OFFICES: OfficeLocation[] = [
+  {
+    label: "Registered Office",
+    streetLines: [
+      "Daskalos Virtual Academy Pvt Ltd",
+      "2nd Floor, 1 Tate Lane",
+      "Mahatma Gandhi Cross Road",
+      "Richmond Town, Bengaluru",
+      "Bengaluru Urban, 560025",
+    ],
+    city: "Bengaluru",
+    state: "Karnataka",
+    postalCode: "560025",
+    country: "IN",
+  },
+  {
+    label: "Kerala Office",
+    streetLines: [
+      "Ground Floor, Indeevaram",
+      "Infopark, Koratty",
+      "Thrissur, Kerala 680308, India",
+    ],
+    city: "Thrissur",
+    state: "Kerala",
+    postalCode: "680308",
+    country: "IN",
+  },
+  {
+    label: "Delhi NCR Office",
+    streetLines: [
+      "D-216, D Block",
+      "Hyper Focus Business Solutions",
+      "Sector 63, Noida",
+      "Uttar Pradesh 201301",
+    ],
+    city: "Noida",
+    state: "Uttar Pradesh",
+    postalCode: "201301",
+    country: "IN",
+  },
+];
+
 export const ARC_TICKER_TEXT =
-  "Personalized Learning Plans | Small Group Classes | Weekly Progress Reports | Confidence-Building Lessons | Build Strong Foundations | Affordable Plans | Learn Anytime, Anywhere | Future-Ready Skills | Free Trial Session";
+  "Enrol Your Child | School Partnerships | 15 Industry Foundations | Classes 5–10 | Basic Foundation: 4 Live Online Classes | 3 Hands-On STEM Kits | School Education + Future Education | Trusted by Schools Across Kerala | Free Future+ Scanning";
 
-export const PROGRAMS: ProgramItem[] = [
+export const COURSE_TRACKS: CourseTrackMeta[] = [
   {
-    slug: "mathematics",
-    title: "Mathematics",
-    shortDescription:
-      "Build strong foundations in numbers, arithmetic, algebra, geometry, and problem solving through clear, engaging, practical lessons.",
-    heroBadge: "All level",
-    heroDescription:
-      "We rebuild confidence first, then speed. From number sense to calculus, every learner gets a plan built around their actual gaps not a generic worksheet pile.",
-    icon: "/images/a3k4SgWsuzCuaE9M7cwYgP4fZ8.svg",
-    cardImage: "/images/mqo52Fpiq1k4hI7X4ZqKWuqzMo.jpg",
-    heroImage: "/images/SvD1bnjktLvnBuYfC2hBIX6cXzM.jpg",
+    id: "technology",
+    title: "Technology & Innovation",
+    shortTitle: "Tech & Innovation",
+    description:
+      "AI-assisted art, artificial intelligence systems, smart technology, rockets, satellites and space exploration.",
+    headlineMetric: "$1.3T Gen-AI · $613B Space",
+    courseCountLabel: "3 Foundation Courses",
     cardBg: "#c9e0f2",
-    iconShadow: "#5488b2",
-    iconBorder: "#5488b2",
-    accentBg: "#c9e0f2",
-    stats: [
-      { value: "05", label: "Topic tracks", bg: "#c9e0f2", accent: "#5488b2" },
-      { value: "3×", label: "Sessions weekly", bg: "#d6e59a", accent: "#a0af64" },
-      { value: "60 min", label: "Per session", bg: "#f6d7e8", accent: "#be8fa9" },
-    ],
-    tracks: [
-      {
-        badge: "Foundations",
-        badgeBg: "#c9e0f2",
-        badgeBorder: "#5488b2",
-        title: "Number sense",
-        items: [
-          "Arithmetic fluency",
-          "Fractions & decimals",
-          "Mental math",
-          "Word problems",
-        ],
-      },
-      {
-        badge: "Core",
-        badgeBg: "#d6e59a",
-        badgeBorder: "#a0af64",
-        title: "Algebra & geometry",
-        items: [
-          "Equations & Graphing",
-          "Functions & expressions",
-          "Shapes & proofs",
-          "Ratios & percent's",
-        ],
-      },
-      {
-        badge: "Advanced",
-        badgeBg: "#f6d7e8",
-        badgeBorder: "#be8fa9",
-        title: "Functions & data",
-        items: ["Functions", "Trigonometry", "Probability", "Statistics"],
-      },
-      {
-        badge: "Mastery",
-        badgeBg: "#f9d8c0",
-        badgeBorder: "#ba9275",
-        title: "Pre-calc & calculus",
-        items: ["Limits", "Derivatives", "Integrals", "Exam technique"],
-      },
-    ],
-    formats: [
-      {
-        title: "Private",
-        description:
-          "A dedicated mentor, fully personal pace. Best for catching up fast or pushing well ahead.",
-        icon: "/images/LNXFvVO0mJ0vaTxzuCALGDD66g.svg",
-      },
-      {
-        title: "Small group",
-        description:
-          "Max four learners at the same level. Great energy, steady practice, friendlier price, and more opportunities to learn together.",
-        icon: "/images/ptGEy1jKYAkMsMMVstywE93QH9Q.svg",
-      },
-    ],
-    mentorSlug: "maya-chen",
-    faqs: [
-      {
-        question: "My child is behind how fast can they catch up?",
-        answer:
-          "Most learners close a level gap in one to two terms with two sessions a week. Our free assessment gives you an honest estimate before you commit.",
-      },
-      {
-        question: "Do you follow the school curriculum?",
-        answer:
-          "Yes. We follow your child's school curriculum while filling the gaps that make new topics harder to follow. Our sessions build understanding before moving ahead.",
-      },
-      {
-        question: "What about exam and test prep?",
-        answer:
-          "Yes. We focus on key topics, practice questions, and exam strategies that help your child prepare with confidence. Our sessions target the skills they need most.",
-      },
-      {
-        question: "Can we switch between private and group?",
-        answer:
-          "Yes. You can switch between private and group sessions as your child's needs change. We'll help you choose the format that gives them the right support.",
-      },
-    ],
+    accentBorder: "#5488b2",
+    accentShadow: "#5488b2",
+    iconName: "chip",
+    cardImage: "/images/futureplus/school_ai.jpg",
   },
   {
-    slug: "science",
-    title: "Science",
-    shortDescription:
-      "Explore the world through experiments, discovery, and hands-on learning across biology, chemistry, physics, and exciting research projects.",
-    heroBadge: "All stages",
-    heroDescription:
-      "We make science easier to understand, explore, and enjoy. From core concepts to experiments and exam prep, every learner gets a clear path built around their level.",
-    icon: "/images/qpoAerqTRpaQhvDQleTOMNS8rE.svg",
-    cardImage: "/images/mXR8DWJmCxOBN93NPiBLOyyc.jpg",
-    heroImage: "/images/g4m5txDwArVyptNCMlROYqCoTW0.jpg",
+    id: "business",
+    title: "Business & Digital Opportunities",
+    shortTitle: "Business & Digital",
+    description:
+      "Entrepreneurship, startups, digital storytelling, creator workflows, e-commerce and online marketing.",
+    headlineMetric: "1.97L Startups · $480B Creators",
+    courseCountLabel: "3 Foundation Courses",
+    cardBg: "#f9d8c0",
+    accentBorder: "#ba9275",
+    accentShadow: "#ba9275",
+    iconName: "biz",
+    cardImage: "/images/2cA7usphZJ3x8tZnp6UntkxZXg.jpg",
+  },
+  {
+    id: "skills",
+    title: "Skills & Languages",
+    shortTitle: "Skills & Languages",
+    description:
+      "Mental calculation speed, mathematical agility, global English fluency, French and German foundations.",
+    headlineMetric: "24B UPI/mo · 18.8L Study Abroad",
+    courseCountLabel: "4 Foundation Courses",
     cardBg: "#d6e59a",
-    iconShadow: "#a0af64",
-    iconBorder: "#a0af64",
-    accentBg: "#d6e59a",
-    stats: [
-      { value: "04", label: "Topic tracks", bg: "#c9e0f2", accent: "#5488b2" },
-      { value: "2×", label: "Sessions weekly", bg: "#d6e59a", accent: "#a0af64" },
-      { value: "60 min", label: "Per session", bg: "#f6d7e8", accent: "#be8fa9" },
-    ],
-    tracks: [
-      {
-        badge: "Foundations",
-        badgeBg: "#c9e0f2",
-        badgeBorder: "#5488b2",
-        title: "Core science",
-        items: [
-          "Matter & materials",
-          "Forces & motion",
-          "Energy & change",
-          "Scientific thinking",
-        ],
-      },
-      {
-        badge: "Core",
-        badgeBg: "#d6e59a",
-        badgeBorder: "#a0af64",
-        title: "Biology & life",
-        items: [
-          "Cells & systems",
-          "Plants & animals",
-          "Human biology",
-          "Ecosystems",
-        ],
-      },
-      {
-        badge: "Advanced",
-        badgeBg: "#f6d7e8",
-        badgeBorder: "#be8fa9",
-        title: "Physics & chemistry",
-        items: [
-          "Forces & energy",
-          "Electricity",
-          "Reactions",
-          "Chemical changes",
-        ],
-      },
-      {
-        badge: "Mastery",
-        badgeBg: "#f9d8c0",
-        badgeBorder: "#ba9275",
-        title: "Research & discovery",
-        items: [
-          "Experiments",
-          "Data analysis",
-          "Problem solving",
-          "Scientific research",
-        ],
-      },
-    ],
-    formats: [
-      {
-        title: "Private",
-        description:
-          "A dedicated mentor, fully personal pace. Best for catching up fast or pushing well ahead.",
-        icon: "/images/LNXFvVO0mJ0vaTxzuCALGDD66g.svg",
-      },
-      {
-        title: "Small group",
-        description:
-          "Max five learners at the same level. Great energy, steady practice, and a friendlier price.",
-        icon: "/images/ptGEy1jKYAkMsMMVstywE93QH9Q.svg",
-      },
-    ],
-    mentorSlug: "david-okafor",
-    faqs: [
-      {
-        question: "My child finds science difficult. Can they catch up?",
-        answer:
-          "Yes! We start by identifying exactly where the gap is — whether it's concepts, formulas, or lab work — and build from there. Most students see noticeable improvement within a few sessions.",
-      },
-      {
-        question: "Do you follow the school curriculum?",
-        answer:
-          "Yes, we align with your child's school syllabus so every session directly supports what they're learning in class. We also go beyond the textbook to build real understanding.",
-      },
-      {
-        question: "Do you cover experiments and practical work?",
-        answer:
-          "Absolutely. We include hands-on experiments, virtual labs, and practical demonstrations to make science tangible — not just theory on paper.",
-      },
-      {
-        question: "What about exam and test prep?",
-        answer:
-          "Yes, we cover past papers, marking schemes, and exam technique so students feel confident and prepared, not just knowledgeable.",
-      },
-      {
-        question: "Can we switch between private and group?",
-        answer:
-          "Yes, you can switch anytime based on what works best for your child at that moment. No lock-in, full flexibility.",
-      },
-    ],
-  },
-  {
-    slug: "english",
-    title: "English",
-    shortDescription:
-      "Strengthen reading, writing, grammar, vocabulary, and communication skills through engaging stories, creative exercises, and guided practice.",
-    heroBadge: "All grades",
-    heroDescription:
-      "We build confident readers, writers, and speakers. From grammar and vocabulary to essays and conversation, every learner gets a clear path built around their actual goals.",
-    icon: "/images/fstVjMRfwl05PfjbsFtFYawj9s.svg",
+    accentBorder: "#a0af64",
+    accentShadow: "#a0af64",
+    iconName: "globe",
     cardImage: "/images/8iAgcYrLcrHe4KWZAxR1z0L58.jpg",
-    heroImage: "/images/kP02n8gT8DivUYwWeob5y3Njfg.jpg",
-    cardBg: "#f6d7e8",
-    iconShadow: "#be8fa9",
-    iconBorder: "#be8fa9",
-    accentBg: "#f6d7e8",
-    stats: [
-      { value: "04", label: "Topic tracks", bg: "#c9e0f2", accent: "#5488b2" },
-      { value: "2×", label: "Sessions weekly", bg: "#d6e59a", accent: "#a0af64" },
-      { value: "60 min", label: "Per session", bg: "#f6d7e8", accent: "#be8fa9" },
-    ],
-    tracks: [
-      {
-        badge: "Foundations",
-        badgeBg: "#c9e0f2",
-        badgeBorder: "#5488b2",
-        title: "Reading & comprehension",
-        items: [
-          "Reading fluency",
-          "Main ideas",
-          "Vocabulary",
-          "Text understanding",
-        ],
-      },
-      {
-        badge: "Core",
-        badgeBg: "#d6e59a",
-        badgeBorder: "#a0af64",
-        title: "Grammar & writing",
-        items: [
-          "Sentence structure",
-          "Parts of speech",
-          "Paragraph writing",
-          "Spelling & punctuation",
-        ],
-      },
-      {
-        badge: "Advanced",
-        badgeBg: "#f6d7e8",
-        badgeBorder: "#be8fa9",
-        title: "Literature & essays",
-        items: [
-          "Literary analysis",
-          "Essay writing",
-          "Critical thinking",
-          "Themes & characters",
-        ],
-      },
-      {
-        badge: "Mastery",
-        badgeBg: "#f9d8c0",
-        badgeBorder: "#ba9275",
-        title: "Speaking & communication",
-        items: [
-          "Conversation",
-          "Presentation skills",
-          "Confidence",
-          "Clear expression",
-        ],
-      },
-    ],
-    formats: [
-      {
-        title: "Private",
-        description:
-          "A dedicated mentor, fully personal pace. Best for catching up fast or pushing well ahead.",
-        icon: "/images/LNXFvVO0mJ0vaTxzuCALGDD66g.svg",
-      },
-      {
-        title: "Small group",
-        description:
-          "Max four learners at the same level. Great energy, steady practice, and a friendlier price.",
-        icon: "/images/ptGEy1jKYAkMsMMVstywE93QH9Q.svg",
-      },
-    ],
-    mentorSlug: "sarah-whitmore",
-    faqs: [
-      {
-        question: "My child is behind in English. Can they catch up?",
-        answer:
-          "Yes, with guided lessons and steady practice children can close gaps and build confidence in reading, writing, and speaking.",
-      },
-      {
-        question: "Do you follow the school curriculum?",
-        answer:
-          "Yes, lessons are aligned with school standards ensuring progress supports classroom learning and exam requirements.",
-      },
-      {
-        question: "Can you help with reading and writing?",
-        answer:
-          "Yes, we focus on phonics, comprehension, grammar, and structured writing to strengthen both fluency and accuracy.",
-      },
-      {
-        question: "What about exam and test prep?",
-        answer:
-          "Yes, tailored practice sessions, mock tests, and feedback help students prepare effectively for school exams and assessments.",
-      },
-      {
-        question: "Can we switch between private and group?",
-        answer:
-          "Yes, families can choose flexible options moving between one-to-one sessions and group classes as needs change.",
-      },
-    ],
   },
   {
-    slug: "coding",
-    title: "Coding",
-    shortDescription:
-      "Learn Scratch, Python, web development, and AI through practical projects that build creativity, logic, confidence, and real-world skills.",
-    heroBadge: "All tracks",
-    heroDescription:
-      "We turn curiosity into real coding skills. From programming basics to building websites and projects, every learner gets a clear path built around their interests and level.",
-    icon: "/images/k6rc7rJDt550bAz0NUyIQTdPftE.svg",
-    cardImage: "/images/3y6SuCplLSoD7SQEcaC8i40BQ.jpg",
-    heroImage: "/images/2cA7usphZJ3x8tZnp6UntkxZXg.jpg",
-    cardBg: "#f9d8c0",
-    iconShadow: "#ba9275",
-    iconBorder: "#ba9275",
-    accentBg: "#f9d8c0",
-    stats: [
-      { value: "05", label: "Topic tracks", bg: "#c9e0f2", accent: "#5488b2" },
-      { value: "3×", label: "Sessions weekly", bg: "#d6e59a", accent: "#a0af64" },
-      { value: "60 min", label: "Per session", bg: "#f6d7e8", accent: "#be8fa9" },
-    ],
-    tracks: [
-      {
-        badge: "Foundations",
-        badgeBg: "#c9e0f2",
-        badgeBorder: "#5488b2",
-        title: "Coding basics",
-        items: ["Logic & sequences", "Variables", "Loops", "Problem solving"],
-      },
-      {
-        badge: "Core",
-        badgeBg: "#d6e59a",
-        badgeBorder: "#a0af64",
-        title: "Web development",
-        items: [
-          "HTML & CSS",
-          "JavaScript",
-          "Responsive layouts",
-          "Web projects",
-        ],
-      },
-      {
-        badge: "Advanced",
-        badgeBg: "#f6d7e8",
-        badgeBorder: "#be8fa9",
-        title: "Programming skills",
-        items: ["Functions", "Data structures", "Algorithms", "Debugging"],
-      },
-      {
-        badge: "Mastery",
-        badgeBg: "#f9d8c0",
-        badgeBorder: "#ba9275",
-        title: "Projects & building",
-        items: [
-          "Project planning",
-          "Creative building",
-          "Problem solving",
-          "Design & making",
-        ],
-      },
-    ],
-    formats: [
-      {
-        title: "Private",
-        description:
-          "A dedicated mentor, fully personal pace. Best for catching up fast or building projects independently.",
-        icon: "/images/LNXFvVO0mJ0vaTxzuCALGDD66g.svg",
-      },
-      {
-        title: "Small group",
-        description:
-          "Max Five learners at the same level. Great energy, steady practice, friendlier price.",
-        icon: "/images/ptGEy1jKYAkMsMMVstywE93QH9Q.svg",
-      },
-      {
-        title: "Workshop",
-        description:
-          "Collaborative project building with 6–10 learners mirrors real dev builds teamwork skills.",
-        icon: "/images/A9sSgmmhU5WSPBV0u9QuFaUgK04.svg",
-      },
-    ],
-    mentorSlug: "alex-rivera",
-    faqs: [
-      {
-        question: "My child has never coded before. Can they start?",
-        answer:
-          "Absolutely! We start from zero, no experience needed. We begin with Scratch and move to real languages at their own pace.",
-      },
-      {
-        question: "Do you teach real programming languages?",
-        answer:
-          "Yes! We teach Python, HTML, CSS, JavaScript and more. Students move from block-based coding to real code naturally, so it never feels overwhelming.",
-      },
-      {
-        question: "Can they build their own website or game?",
-        answer:
-          "Yes, that's one of the best parts! Students work on real projects like games, apps, and websites. Building something they're proud of keeps them motivated and learning faster.",
-      },
-      {
-        question: "What about school or exam preparation?",
-        answer:
-          "We cover school computer science curriculum, coding theory, and practical exam skills. Whether it's GCSE, IGCSE, or any board exam, we've got it covered.",
-      },
-      {
-        question: "Can we switch between private and group?",
-        answer:
-          "Yes, anytime! Switch between private 1-on-1 sessions and group classes based on what suits your child best. No commitment, full flexibility.",
-      },
-    ],
+    id: "careers",
+    title: "Careers & Leadership",
+    shortTitle: "Careers & Leadership",
+    description:
+      "Competitive exam pathways, Indian Navy, NDA & defence services, aviation & flying, and public administration.",
+    headlineMetric: "₹7.85L Cr Defence · Aviation",
+    courseCountLabel: "5 Foundation Courses",
+    cardBg: "#f6d7e8",
+    accentBorder: "#be8fa9",
+    accentShadow: "#be8fa9",
+    iconName: "plane",
+    cardImage: "/images/futureplus/c_navy2.jpg",
   },
 ];
 
-export const MENTORS: MentorItem[] = [
+export const COURSES: CourseItem[] = [
   {
-    slug: "maya-chen",
-    name: "Maya Chen",
-    subject: "Mathematics",
-    role: "Lead mentor",
-    shortBio:
-      'Former math teacher with 9 years turning "I hate math" into "That\'s it?"',
-    fullBio:
-      'Nine years as a school math teacher, five at BrightPath. Maya\'s specialty is the learner who has decided they\'re "just not a math person" she disagrees, and she\'s usually right within a month. Her sessions run on questions, not lectures: learners do the talking, she does the steering.',
-    image: "/images/QoXhr69JES9Sz1oPnPDbV8cOVQw.jpg",
-    cardBg: "#497e64",
-    textColor: "#f4f0e5",
-    subTextColor: "#f4f0e5",
-    rating: "4.9/5",
-    reviewsLabel: "120 reviews",
-    stats: [
-      { value: "9 yrs", label: "Teaching", bg: "#c9e0f2", accent: "#5488b2" },
-      { value: "180+", label: "Learners", bg: "#d6e59a", accent: "#a0af64" },
-      { value: "98%", label: "Rebook rate", bg: "#f6d7e8", accent: "#be8fa9" },
-    ],
-    specialties: ["Confidence rebuilding", "Exam prep", "Algebra & geometry"],
-    ageRange: "Ages 10–16",
-    sessionFlow: [
-      {
-        timeLabel: "First 10 min",
-        title: "Warm-up win",
-        description:
-          "Every session opens with something the learner can already do momentum first, new material second.",
-        bg: "#f4f0e5",
-        accent: "#5488b2",
-      },
-      {
-        timeLabel: "Middle 40",
-        title: "Questions, not lectures",
-        description:
-          "Maya steers with questions until the learner explains the idea back in their own words. That's the click.",
-        bg: "#f4f0e5",
-        accent: "#a0af64",
-      },
-      {
-        timeLabel: "Last 10",
-        title: "Prove it & preview",
-        description:
-          "A quick solo problem to lock it in, plus a peek at next session so nothing feels like an ambush.",
-        bg: "#f4f0e5",
-        accent: "#be8fa9",
-      },
-    ],
-  },
-  {
-    slug: "david-okafor",
-    name: "David Okafor",
-    subject: "Science",
-    role: "Senior mentor",
-    shortBio:
-      "Chemistry grad who explains concepts with fun kitchen experiments.",
-    fullBio:
-      "David Okafor turns complicated science topics into clear, memorable ideas through questions, experiments, and conversations that keep learners curious and involved.",
-    image: "/images/LWDxQ1XDerRUdFtjsenjlUxYUo.jpg",
-    cardBg: "#d6e59a",
-    textColor: "#14261d",
-    subTextColor: "#45564b",
-    rating: "4.8/5",
-    reviewsLabel: "110 reviews",
-    stats: [
-      { value: "7 yrs", label: "Teaching", bg: "#c9e0f2", accent: "#5488b2" },
-      { value: "165+", label: "Learners", bg: "#d6e59a", accent: "#a0af64" },
-      { value: "97%", label: "Rebook rate", bg: "#f6d7e8", accent: "#be8fa9" },
-    ],
-    specialties: ["Chemistry", "Biology", "Research skills", "Lab work"],
-    ageRange: "Ages 11–17",
-    sessionFlow: [
-      {
-        timeLabel: "First 10 min",
-        title: "Curiosity starter",
-        description:
-          "Begin with a question, observation, or idea the learner already understands.",
-        bg: "#f4f0e5",
-        accent: "#5488b2",
-      },
-      {
-        timeLabel: "Middle 40 min",
-        title: "Explore the why",
-        description:
-          "Connect the concept to examples, experiments, and everyday situations.",
-        bg: "#f4f0e5",
-        accent: "#a0af64",
-      },
-      {
-        timeLabel: "Last 10 min",
-        title: "Explain & preview",
-        description:
-          "Let the learner explain the idea back and identify what comes next.",
-        bg: "#f4f0e5",
-        accent: "#be8fa9",
-      },
-    ],
-  },
-  {
-    slug: "sarah-whitmore",
-    name: "Sarah Whitmore",
-    subject: "English",
-    role: "Lead mentor",
-    shortBio:
-      "Essay whisperer. Gets reluctant readers hooked one short story at a time.",
-    fullBio:
-      "Sarah Whitmore makes English feel practical and approachable, helping learners express ideas clearly while building stronger reading, writing, and communication skills.",
-    image: "/images/0ZAhqalgo0wtRuDpybmJIhbhGc.jpg",
-    cardBg: "#f6d7e8",
-    textColor: "#14261d",
-    subTextColor: "#45564b",
-    rating: "4.9/5",
-    reviewsLabel: "96 reviews",
-    stats: [
-      { value: "8 yrs", label: "Teaching", bg: "#c9e0f2", accent: "#5488b2" },
-      { value: "150+", label: "Learners", bg: "#d6e59a", accent: "#a0af64" },
-      { value: "96%", label: "Rebook rate", bg: "#f6d7e8", accent: "#be8fa9" },
-    ],
-    specialties: ["Creative writing", "Grammar", "Reading skills", "Literature"],
-    ageRange: "Ages 9–15",
-    sessionFlow: [
-      {
-        timeLabel: "First 10 min",
-        title: "Quick confidence win",
-        description:
-          "Start with a short reading or writing task the learner can tackle independently.",
-        bg: "#f4f0e5",
-        accent: "#5488b2",
-      },
-      {
-        timeLabel: "Middle 45 min",
-        title: "Read, discuss, improve",
-        description:
-          "Explore ideas together and strengthen the learner's language and reasoning.",
-        bg: "#f4f0e5",
-        accent: "#a0af64",
-      },
-      {
-        timeLabel: "Last 5 min",
-        title: "Share & preview",
-        description:
-          "Review the finished work and choose one clear next goal.",
-        bg: "#f4f0e5",
-        accent: "#be8fa9",
-      },
-    ],
-  },
-  {
-    slug: "alex-rivera",
-    name: "Alex Rivera",
-    subject: "Coding",
-    role: "Senior mentor",
-    shortBio:
-      "Builds games with students from day one the syntax sneaks in on its own.",
-    fullBio:
-      "Alex Rivera helps young learners move from following tutorials to building real projects, developing both technical confidence and practical problem-solving skills.",
-    image: "/images/M3azqO7NKrYmve5K6Pd6yIobg.jpg",
-    cardBg: "#f9d8c0",
-    textColor: "#14261d",
-    subTextColor: "#45564b",
-    rating: "4.8/5",
-    reviewsLabel: "88 reviews",
-    stats: [
-      { value: "10 yrs", label: "Teaching", bg: "#c9e0f2", accent: "#5488b2" },
-      { value: "140+", label: "Learners", bg: "#d6e59a", accent: "#a0af64" },
-      { value: "95%", label: "Rebook rate", bg: "#f6d7e8", accent: "#be8fa9" },
-    ],
-    specialties: [
-      "HTML & CSS",
-      "JavaScript",
-      "Web projects",
-      "Responsive design",
-    ],
-    ageRange: "Ages 11–18",
-    sessionFlow: [
-      {
-        timeLabel: "First 10 min",
-        title: "Build something small",
-        description:
-          "Start with a quick coding task to get the learner thinking like a developer.",
-        bg: "#f4f0e5",
-        accent: "#5488b2",
-      },
-      {
-        timeLabel: "Middle 40 min",
-        title: "Code, test, improve",
-        description:
-          "Work through problems together and explain why each solution works.",
-        bg: "#f4f0e5",
-        accent: "#a0af64",
-      },
-      {
-        timeLabel: "Last 10 min",
-        title: "Ship & preview",
-        description:
-          "Finish a small feature and choose the next project challenge.",
-        bg: "#f4f0e5",
-        accent: "#be8fa9",
-      },
-    ],
-  },
-];
-
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    quote:
-      "“Two terms with Maya and my son went from dreading math tests to asking for extra practice.”",
-    name: "Sophia Taylor",
-    meta: "Parent · Mathematics",
-    avatar: "/images/0sE3chb22chPj5tHJ26QFckU.jpg",
+    number: "01",
+    slug: "ai-art-and-creative-studio",
+    shortName: "AI Art",
+    title: "AI Art & Creative Studio",
+    shortDescription: "Explore AI-assisted art and digital creativity.",
+    trackId: "technology",
+    trackLabel: "Technology & Innovation",
+    iconName: "art",
     cardBg: "#c9e0f2",
-    rotateClass: "lg:-rotate-6",
+    accentBorder: "#5488b2",
+    cardImage: "/images/futureplus/courses/ai-art.jpg",
+    heroImage: "/images/futureplus/courses/ai-art.jpg",
+    bigStat: "$1.3T",
+    bigCaption: "World Gen-AI revenue by 2032",
+    indiaFact:
+      "India's creator economy influences $350–400 billion of consumer spending",
+    worldFact: "Generative AI revenue could reach $1.3 trillion by 2032",
+    oneLineStat: "$1.3T world Gen-AI by 2032 · India $350B+ creator spend",
+    source: "BCG (2025) · Bloomberg Intelligence",
+    keywords: ["art", "creative", "ai", "design", "drawing"],
+    exploreTopics: [
+      "Visual storytelling & prompt craft",
+      "How AI tools support digital illustration",
+      "Creative composition & ethical digital design",
+      "Discovery studio mini-showcase",
+    ],
+    seoTitle:
+      "AI Art & Creative Studio for Classes 5–10 | Future+ Foundery",
+    seoDescription:
+      "Explore AI-assisted art and digital creativity in Future+ Foundery's 4-class Basic Foundation Programme for Classes 5–10 students.",
   },
   {
-    quote:
-      "“The monthly reports are gold. I finally know what's happening in my daughter's learning.”",
-    name: "Daniel Cooper",
-    meta: "Parent · English",
-    avatar: "/images/boQ2HevGeqRIeV60xUZOqxtlJk.jpg",
-    cardBg: "#f6d7e8",
-    rotateClass: "lg:rotate-0",
+    number: "02",
+    slug: "ai-and-smart-technology",
+    shortName: "AI Tech",
+    title: "AI & Smart Technology",
+    shortDescription:
+      "Discover artificial intelligence and smart technology.",
+    trackId: "technology",
+    trackLabel: "Technology & Innovation",
+    iconName: "chip",
+    cardBg: "#c9e0f2",
+    accentBorder: "#5488b2",
+    cardImage: "/images/futureplus/school_ai.jpg",
+    cardImagePosition: "object-[50%_20%]",
+    heroImage: "/images/futureplus/school_ai.jpg",
+    bigStat: "$632B",
+    bigCaption: "World AI spending by 2028",
+    indiaFact: "AI market expected to pass $17 billion by 2027",
+    worldFact: "AI spending forecast to reach $632 billion by 2028",
+    oneLineStat: "India $17B by 2027 · World $632B by 2028",
+    source: "BCG · IDC",
+    keywords: ["ai", "tech", "computer", "technology", "robot"],
+    exploreTopics: [
+      "How smart systems & AI recognize patterns",
+      "Everyday applications in robotics & automation",
+      "Responsible AI thinking for school learners",
+      "Guided exploration activity & pathway preview",
+    ],
+    seoTitle:
+      "AI & Smart Technology Classes for Class 5–10 | Future+ Foundery",
+    seoDescription:
+      "Discover artificial intelligence and smart technology with live online foundation classes designed for Classes 5–10.",
   },
   {
-    quote:
-      '“She took the coding class "for fun". Now she\'s building her own website and exploring ideas at 13.”',
-    name: "Stella Adams",
-    meta: "Parent · Coding",
-    avatar: "/images/XlrwqDmAKOqkC79DB4REfUQvfY.jpg",
+    number: "03",
+    slug: "space-satellites-and-rockets",
+    shortName: "Space & Rocket Technology",
+    title: "Space, Satellites & Rockets",
+    shortDescription:
+      "Discover rockets, satellites and space missions.",
+    trackId: "technology",
+    trackLabel: "Technology & Innovation",
+    iconName: "rocket",
+    cardBg: "#c9e0f2",
+    accentBorder: "#5488b2",
+    cardImage: "/images/futureplus/school_planet.jpg",
+    cardImagePosition: "object-[50%_15%]",
+    heroImage: "/images/futureplus/school_planet.jpg",
+    bigStat: "$613B",
+    bigCaption: "World space economy (2024)",
+    indiaFact: "$8.4 billion space economy, target $44 billion by 2033",
+    worldFact: "$613 billion global space economy (2024)",
+    oneLineStat: "India $8.4B → $44B by 2033 · World $613B",
+    source: "IN-SPACe · Space Foundation",
+    keywords: ["space", "rocket", "isro", "satellite", "science"],
+    exploreTopics: [
+      "How launch vehicles & propulsion work",
+      "Communication, weather & Earth observation satellites",
+      "India's evolving space ecosystem & ISRO missions",
+      "Pairing concepts with hands-on rocket thinking",
+    ],
+    seoTitle:
+      "Space, Satellites & Rockets Course for Students | Future+ Foundery",
+    seoDescription:
+      "Introduce Classes 5–10 learners to rockets, satellites and space missions through live interactive exploration.",
+  },
+  {
+    number: "04",
+    slug: "build-your-own-business",
+    shortName: "Startup",
+    title: "Build Your Own Business",
+    shortDescription: "Explore business ideas and entrepreneurship.",
+    trackId: "business",
+    trackLabel: "Business & Digital Opportunities",
+    iconName: "biz",
     cardBg: "#f9d8c0",
-    rotateClass: "lg:rotate-6",
-  },
-];
-
-export const PRICING_PLANS: PricingPlan[] = [
-  {
-    id: "group",
-    name: "Group",
-    price: "$149",
-    unit: "/ month",
-    description: "Small-group sessions, twice a week.",
-    features: [
-      "Groups of max 4",
-      "2 sessions / week",
-      "Monthly progress report",
-      "Personalized learning support",
+    accentBorder: "#ba9275",
+    cardImage: "/images/futureplus/courses/startup.jpg",
+    heroImage: "/images/futureplus/courses/startup.jpg",
+    bigStat: "1.97 lakh",
+    bigCaption: "Recognised startups in India",
+    indiaFact: "1.97 lakh recognised startups creating 21 lakh+ jobs",
+    worldFact:
+      "Growing ecosystem of problem-solvers turning real needs into sustainable ventures",
+    oneLineStat: "India: 1.97 lakh startups · 21 lakh+ jobs",
+    source: "DPIIT, Lok Sabha reply (Oct 2025)",
+    keywords: ["business", "entrepreneur", "startup"],
+    exploreTopics: [
+      "Spotting everyday problems worth solving",
+      "Value creation, customers & simple budgets",
+      "How Indian startups grow from classroom ideas",
+      "Pitching your first mini-venture concept",
     ],
-    homeButtonText: "See what’s included",
-    pricingButtonText: "Choose Group",
+    seoTitle:
+      "Entrepreneurship & Business Basics for Class 5–10 | Future+ Foundery",
+    seoDescription:
+      "Help school students explore entrepreneurship, problem-solving, and how startups work across 4 live discovery sessions.",
   },
   {
-    id: "private",
-    name: "Private",
-    price: "$289",
-    unit: "/ month",
-    description: "A dedicated mentor, fully personal pace.",
-    popular: true,
-    features: [
-      "One-on-one sessions",
-      "2 sessions / week",
-      "Custom learning plan",
-      "Priority scheduling",
+    number: "05",
+    slug: "become-a-content-creator",
+    shortName: "Influencer",
+    title: "Become a Content Creator",
+    shortDescription:
+      "Discover digital storytelling and content creation.",
+    trackId: "business",
+    trackLabel: "Business & Digital Opportunities",
+    iconName: "cam",
+    cardBg: "#f9d8c0",
+    accentBorder: "#ba9275",
+    cardImage: "/images/futureplus/courses/content-creator.jpg",
+    heroImage: "/images/futureplus/courses/content-creator.jpg",
+    bigStat: "$480B",
+    bigCaption: "World creator economy by 2027",
+    indiaFact: "2–2.5 million creators earning from their content",
+    worldFact: "Creator economy: $250 billion, could reach $480 billion by 2027",
+    oneLineStat: "India 2.5M creators · World $250B → $480B",
+    source: "BCG (2025) · Goldman Sachs Research",
+    keywords: ["content", "creator", "video", "youtube", "creative"],
+    exploreTopics: [
+      "Structured storytelling & educational scripting",
+      "Visual framing, pacing & audience empathy",
+      "Digital responsibility & positive creator habits",
+      "Turning hobbies into thoughtful narratives",
     ],
-    homeButtonText: "See what’s included",
-    pricingButtonText: "Choose Private",
+    seoTitle:
+      "Digital Storytelling & Content Creation for Kids | Future+ Foundery",
+    seoDescription:
+      "Discover structured digital storytelling and content creation in a safe, mentor-led live online foundation course for Classes 5–10.",
   },
   {
-    id: "intensive",
-    name: "Intensive",
-    price: "$449",
-    unit: "/ month",
-    description: "Exam sprints and fast catch-up blocks.",
-    features: [
-      "Private sessions",
-      "4 sessions / week",
-      "Weekly progress check-ins",
-      "Exam-day prep kit",
+    number: "06",
+    slug: "digital-business-and-online-marketing",
+    shortName: "Digital Marketing & E-commerce",
+    title: "Digital Business & Online Marketing",
+    shortDescription:
+      "Explore online marketing and digital businesses.",
+    trackId: "business",
+    trackLabel: "Business & Digital Opportunities",
+    iconName: "cart",
+    cardBg: "#f9d8c0",
+    accentBorder: "#ba9275",
+    cardImage: "/images/futureplus/courses/digital-marketing.jpg",
+    heroImage: "/images/futureplus/courses/digital-marketing.jpg",
+    bigStat: "$325B",
+    bigCaption: "India e-commerce by 2030",
+    indiaFact:
+      "E-commerce to reach $325 billion by 2030; digital ads near ₹1 lakh crore (2025)",
+    worldFact:
+      "Global commerce increasingly powered by digital brands and analytics",
+    oneLineStat: "India e-commerce $325B by 2030 · ads ₹1 lakh cr",
+    source: "Invest India · GroupM",
+    keywords: ["business", "marketing", "online", "ecommerce", "digital"],
+    exploreTopics: [
+      "How online marketplaces & digital stores operate",
+      "Audience trust, branding & ethical persuasion",
+      "Clear communication in a digital-first economy",
+      "Exploring e-commerce workflows for young minds",
     ],
-    homeButtonText: "See what’s included",
-    pricingButtonText: "Choose Intensive",
+    seoTitle:
+      "Digital Business & Marketing Foundation for Students | Future+ Foundery",
+    seoDescription:
+      "Introduce school students to e-commerce, digital branding, and online business concepts through live guided sessions.",
+  },
+  {
+    number: "07",
+    slug: "speed-maths-and-mind-skills",
+    shortName: "Speed Math",
+    title: "Speed Maths & Mind Skills",
+    shortDescription: "Develop calculation speed and mental agility.",
+    trackId: "skills",
+    trackLabel: "Skills & Languages",
+    iconName: "bolt",
+    cardBg: "#d6e59a",
+    accentBorder: "#a0af64",
+    cardImage: "/images/futureplus/courses/speed-maths.jpg",
+    heroImage: "/images/futureplus/courses/speed-maths.jpg",
+    bigStat: "24 billion",
+    bigCaption: "UPI payments in India every month",
+    indiaFact: "24 billion UPI payments in a single month (September 2026)",
+    worldFact:
+      "Fast mental numeracy underpins modern finance, engineering and daily decisions",
+    oneLineStat: "India: 24 billion UPI payments a month",
+    source: "NPCI data, via news reports",
+    keywords: ["maths", "math", "numbers", "mental", "agility"],
+    exploreTopics: [
+      "Pattern-based mental arithmetic shortcuts",
+      "Number confidence without rote memorisation",
+      "Quantitative speed puzzles & real-world estimation",
+      "Practical confidence for school maths & olympiads",
+    ],
+    seoTitle:
+      "Speed Maths & Mind Skills for Classes 5–10 | Future+ Foundery",
+    seoDescription:
+      "Build calculation speed, pattern recognition, and mathematical confidence in 4 engaging live online sessions.",
+  },
+  {
+    number: "08",
+    slug: "french-made-easy",
+    shortName: "French",
+    title: "French Made Easy",
+    shortDescription: "Learn introductory French.",
+    trackId: "skills",
+    trackLabel: "Skills & Languages",
+    iconName: "fr",
+    cardBg: "#d6e59a",
+    accentBorder: "#a0af64",
+    cardImage: "/images/futureplus/courses/french.jpg",
+    heroImage: "/images/futureplus/courses/french.jpg",
+    bigStat: "$15.8B",
+    bigCaption: "World online language-learning market",
+    indiaFact: "18.8 lakh Indian students studying abroad",
+    worldFact: "Online language learning: $15.8 billion market (2025)",
+    oneLineStat: "18.8 lakh Indians study abroad · $15.8B world market",
+    source: "MEA (Jan 2025) · Meticulous Research",
+    keywords: ["language", "french", "europe", "global"],
+    exploreTopics: [
+      "Everyday greetings, pronunciation & cultural stories",
+      "Building conversational comfort step by step",
+      "Listening comprehension through interactive games",
+      "Gateway to global education & European study paths",
+    ],
+    seoTitle: "French Made Easy for School Students | Future+ Foundery",
+    seoDescription:
+      "Start learning introductory French online in small, friendly live sessions built for Classes 5–10 students.",
+  },
+  {
+    number: "09",
+    slug: "german-made-easy",
+    shortName: "German",
+    title: "German Made Easy",
+    shortDescription: "Learn introductory German.",
+    trackId: "skills",
+    trackLabel: "Skills & Languages",
+    iconName: "de",
+    cardBg: "#d6e59a",
+    accentBorder: "#a0af64",
+    cardImage: "/images/futureplus/courses/german.jpg",
+    heroImage: "/images/futureplus/courses/german.jpg",
+    bigStat: "$15.8B",
+    bigCaption: "World online language-learning market",
+    indiaFact: "18.8 lakh Indian students studying abroad",
+    worldFact: "Online language learning: $15.8 billion market (2025)",
+    oneLineStat: "18.8 lakh Indians study abroad · $15.8B world market",
+    source: "MEA (Jan 2025) · Meticulous Research",
+    keywords: ["language", "german", "europe", "engineering"],
+    exploreTopics: [
+      "Practical German phrases, sounds & sentence patterns",
+      "Everyday dialogue for young global learners",
+      "Cultural insights from Germany's engineering & study hubs",
+      "Foundational readiness before Level 1 language study",
+    ],
+    seoTitle: "German Made Easy for Classes 5–10 | Future+ Foundery",
+    seoDescription:
+      "Friendly introductory German live online classes for school students exploring global education pathways.",
+  },
+  {
+    number: "10",
+    slug: "english-for-a-global-future",
+    shortName: "English",
+    title: "English for a Global Future",
+    shortDescription:
+      "Explore English skills for international education and opportunities.",
+    trackId: "skills",
+    trackLabel: "Skills & Languages",
+    iconName: "globe",
+    cardBg: "#d6e59a",
+    accentBorder: "#a0af64",
+    cardImage: "/images/futureplus/courses/global-english.jpg",
+    heroImage: "/images/futureplus/courses/global-english.jpg",
+    bigStat: "18.8 lakh",
+    bigCaption: "Indian students studying abroad",
+    indiaFact: "18.8 lakh Indian students studying abroad",
+    worldFact: "Online language learning: $15.8 billion market (2025)",
+    oneLineStat: "18.8 lakh Indians study abroad · $15.8B world market",
+    source: "MEA (Jan 2025) · Meticulous Research",
+    keywords: ["language", "english", "ielts", "abroad", "speaking"],
+    exploreTopics: [
+      "Clear spoken expression & global pronunciation confidence",
+      "Structured listening, reading & purposeful writing",
+      "Presentation clarity for interviews & academic exchange",
+      "Bridging classroom English with international communication",
+    ],
+    seoTitle:
+      "English for a Global Future (Classes 5–10) | Future+ Foundery",
+    seoDescription:
+      "Strengthen global English communication, fluency, and confidence for international education opportunities.",
+  },
+  {
+    number: "11",
+    slug: "entrance-exam-explorer",
+    shortName: "Entrance Exam",
+    title: "Entrance Exam Explorer",
+    shortDescription:
+      "Understand competitive examinations and preparation pathways.",
+    trackId: "careers",
+    trackLabel: "Careers & Leadership",
+    iconName: "exam",
+    cardBg: "#f6d7e8",
+    accentBorder: "#be8fa9",
+    cardImage: "/images/vgU03L1EVIQs7yRk2TT7xLUsrU.jpg",
+    heroImage: "/images/SvD1bnjktLvnBuYfC2hBIX6cXzM.jpg",
+    bigStat: "$14.8B",
+    bigCaption: "India's test-prep market",
+    indiaFact:
+      "Test-prep market about $14.8 billion, heading to $23–26 billion by FY30",
+    worldFact:
+      "Early awareness replaces last-minute exam anxiety with clear direction",
+    oneLineStat: "India test prep $14.8B → $26B by FY30",
+    source: "Redseer Strategy Consultants",
+    keywords: ["exam", "entrance", "competitive", "jee", "neet", "clat"],
+    exploreTopics: [
+      "Demystifying national entrance tracks without pressure",
+      "Understanding analytical, STEM, law & design aptitude",
+      "How early curiosity makes long-term planning calmer",
+      "Helping parents and students compare pathways wisely",
+    ],
+    seoTitle:
+      "Entrance Exam Explorer for Classes 5–10 | Future+ Foundery",
+    seoDescription:
+      "Understand competitive examinations and higher-study pathways early without pressure in a mentor-led foundation course.",
+  },
+  {
+    number: "12",
+    slug: "discover-the-indian-navy",
+    shortName: "Naval Defence",
+    title: "Discover the Indian Navy",
+    shortDescription:
+      "Explore the Indian Navy and naval career pathways.",
+    trackId: "careers",
+    trackLabel: "Careers & Leadership",
+    iconName: "ship",
+    cardBg: "#f6d7e8",
+    accentBorder: "#be8fa9",
+    cardImage: "/images/futureplus/c_navy2.jpg",
+    cardImagePosition: "object-top",
+    heroImage: "/images/futureplus/c_navy2.jpg",
+    bigStat: "95%",
+    bigCaption: "of India's trade moves by sea",
+    indiaFact:
+      "About 95% of India's trade by volume moves by sea, along an 11,098 km coastline",
+    worldFact:
+      "Maritime strategy, naval engineering and ocean security shape global trade",
+    oneLineStat: "95% of India's trade goes by sea · 11,098 km coast",
+    source: "Government of India data, via news reports",
+    keywords: ["navy", "defence", "sea", "career", "maritime"],
+    exploreTopics: [
+      "Maritime heritage & India's 11,098 km coastline",
+      "Life, discipline & leadership at sea",
+      "Naval technology, navigation & ocean operations",
+      "Entry routes & mindset needed for naval service",
+    ],
+    seoTitle:
+      "Discover the Indian Navy — Student Exploration | Future+ Foundery",
+    seoDescription:
+      "Explore the Indian Navy, maritime technology, and naval career pathways designed for curious school students in Classes 5–10.",
+  },
+  {
+    number: "13",
+    slug: "explore-defence-careers",
+    shortName: "Army & Defence",
+    title: "Explore Defence Careers",
+    shortDescription:
+      "Discover defence careers and the NDA pathway.",
+    trackId: "careers",
+    trackLabel: "Careers & Leadership",
+    iconName: "shield",
+    cardBg: "#f6d7e8",
+    accentBorder: "#be8fa9",
+    cardImage: "/images/futureplus/c_nda2.jpg",
+    cardImagePosition: "object-[50%_8%]",
+    heroImage: "/images/futureplus/c_nda2.jpg",
+    bigStat: "₹7.85L Cr",
+    bigCaption: "India's defence budget 2026-27",
+    indiaFact: "₹7.85 lakh crore defence budget (2026-27)",
+    worldFact: "$2.72 trillion world military spending (2024)",
+    oneLineStat: "India ₹7.85 lakh crore · World $2.72T",
+    source: "Union Budget 2026-27 · SIPRI",
+    keywords: ["defence", "army", "nda", "career", "leadership"],
+    exploreTopics: [
+      "How the Armed Forces serve and protect India",
+      "Understanding the National Defence Academy (NDA) journey",
+      "Character, teamwork, resilience & strategic thinking",
+      "Defence engineering & modern aerospace-defence roles",
+    ],
+    seoTitle:
+      "Explore Defence Careers & NDA Pathway | Future+ Foundery",
+    seoDescription:
+      "Help school students understand defence services, leadership values, and the NDA pathway early.",
+  },
+  {
+    number: "14",
+    slug: "discover-aviation-and-flying",
+    shortName: "Aviation & Pilot",
+    title: "Discover Aviation & Flying",
+    shortDescription:
+      "Explore aircraft, flight principles and aviation careers.",
+    trackId: "careers",
+    trackLabel: "Careers & Leadership",
+    iconName: "plane",
+    cardBg: "#f6d7e8",
+    accentBorder: "#be8fa9",
+    cardImage: "/images/futureplus/courses/aviation.jpg",
+    heroImage: "/images/futureplus/courses/aviation.jpg",
+    bigStat: "$1T+",
+    bigCaption: "World airline revenue (2025)",
+    indiaFact: "World's third-largest domestic aviation market",
+    worldFact: "Airline industry revenue above $1 trillion (2025)",
+    oneLineStat: "India: 3rd-largest air market · World $1T+",
+    source: "OAG · IATA",
+    keywords: ["pilot", "aviation", "flying", "aircraft", "aerospace"],
+    exploreTopics: [
+      "How aircraft stay airborne — lift, thrust & aerodynamics",
+      "Commercial pilots, air traffic control & aviation operations",
+      "Cockpit instruments, meteorology & flight planning basics",
+      "Connecting flight curiosity with STEM fundamentals",
+    ],
+    seoTitle:
+      "Discover Aviation & Flying for Classes 5–10 | Future+ Foundery",
+    seoDescription:
+      "Explore aircraft science, flight principles, and aviation careers in live online foundation sessions.",
+  },
+  {
+    number: "15",
+    slug: "young-leaders-of-india",
+    shortName: "UPSC & Civil Services",
+    title: "Young Leaders of India",
+    shortDescription:
+      "Understand public service and administration.",
+    trackId: "careers",
+    trackLabel: "Careers & Leadership",
+    iconName: "gov",
+    cardBg: "#f6d7e8",
+    accentBorder: "#be8fa9",
+    cardImage: "/images/futureplus/courses/young-leaders.jpg",
+    heroImage: "/images/futureplus/courses/young-leaders.jpg",
+    bigStat: "₹53.47L Cr",
+    bigCaption: "Union Budget 2026-27",
+    indiaFact:
+      "₹53.47 lakh crore Union Budget (2026-27), run by public servants",
+    worldFact:
+      "Thoughtful governance, public policy and civic leadership shape nations",
+    oneLineStat: "India: ₹53.47 lakh crore Union Budget",
+    source: "Union Budget 2026-27",
+    keywords: ["civil", "services", "ias", "upsc", "government", "leadership"],
+    exploreTopics: [
+      "How public institutions & governance work in India",
+      "Civil services awareness without textbook cramming",
+      "Civic empathy, ethical reasoning & policy thinking",
+      "Developing confident young communicators for India's future",
+    ],
+    seoTitle:
+      "Young Leaders of India — Public Service & Governance | Future+ Foundery",
+    seoDescription:
+      "Introduce school students to public service, governance, and civil leadership through engaging live exploration.",
   },
 ];
 
-export const COMPARISON_ROWS = [
-  { feature: "Sessions per week", group: "2", private: "2", intensive: "4" },
-  {
-    feature: "Session length",
-    group: "60 min",
-    private: "60 min",
-    intensive: "60 min",
-  },
-  {
-    feature: "Learners per session",
-    group: "Up to 4",
-    private: "1",
-    intensive: "1",
-  },
-  {
-    feature: "Progress reports",
-    group: "Monthly",
-    private: "Monthly",
-    intensive: "Weekly",
-  },
-  {
-    feature: "Custom learning plan",
-    group: "—",
-    private: "✓",
-    intensive: "✓",
-  },
-  {
-    feature: "Exam-day prep kit",
-    group: "—",
-    private: "—",
-    intensive: "✓",
-  },
-];
-
-export const GENERAL_FAQS = [
-  {
-    question: "How does the free first session work?",
-    answer:
-      "A 45-minute session where a mentor gets to know you, finds the right starting level, and builds a personal learning plan. You keep the plan whether you sign up or not.",
-  },
-  {
-    question: "One-on-one or group, which is better?",
-    answer:
-      "One-on-one gives you a pace and plan built entirely around you, while group sessions add peer energy at a lower cost. Your mentor will recommend the best fit after the free first session.",
-  },
-  {
-    question: "Who are the mentors?",
-    answer:
-      "All mentors are vetted educators with subject expertise and at least two years of teaching experience. They go through structured onboarding and receive regular feedback to keep quality high.",
-  },
-  {
-    question: "How do you track progress?",
-    answer:
-      "After each session your mentor logs notes and milestones reached. You'll see a clear summary in your dashboard, and your mentor will review it with you at the start of every next session.",
-  },
-  {
-    question: "Can we pause or cancel anytime?",
-    answer:
-      "Yes, no lock-in, no fees. You can pause for up to 30 days or cancel anytime. Just give us 24 hours' notice before your next scheduled session and we'll handle everything for you.",
-  },
-];
-
-export const HOME_STEPS = [
-  {
-    step: "01",
-    title: "Meet & assess",
-    suffix: "— session one",
-    description:
-      "A free first session to get to know the learner and find exactly where the gaps are.",
-  },
-  {
-    step: "02",
-    title: "Match & plan",
-    suffix: "— within 48 hours",
-    description:
-      "We pair them with the right mentor and build a week-by-week learning plan.",
-  },
-  {
-    step: "03",
-    title: "Learn & report",
-    suffix: "— ongoing",
-    description:
-      "Sessions in-center or online, with a plain-language progress report every month.",
-  },
-];
-
-export const HOME_FEATURES = [
-  {
-    title: "Certified mentors",
-    description: "Real teachers, vetted twice, trained in our method.",
-  },
-  {
-    title: "Small by design",
-    description: "One-on-one or groups of four, never a crowd.",
-  },
-  {
-    title: "Progress you can see",
-    description: "A clear written report every single month.",
-  },
-  {
-    title: "No lock-in",
-    description: "Month to month. Pause or stop whenever you need.",
-  },
-];
-
-export const HOME_LEVELS = [
-  {
-    title: "Just starting",
-    description: "New to the subject, we build the basics first.",
-    icon: "/images/dcraAmz3c9gUYZgYEMHuJXrFI.svg",
-    iconBg: "#c9e0f2",
-    accent: "#5488b2",
-  },
-  {
-    title: "Catching up",
-    description: "Fill the gaps and get back on track.",
-    icon: "/images/AYMHLEK5zOD5MEkUXZ081ocExpA.svg",
-    iconBg: "#d6e59a",
-    accent: "#a0af64",
-  },
-  {
-    title: "Keeping pace",
-    description: "Weekly practice and homework support.",
-    icon: "/images/0aSfm0yeWmNFsGBPbqBVEis16Hk.svg",
-    iconBg: "#f6d7e8",
-    accent: "#be8fa9",
-  },
-  {
-    title: "Racing ahead",
-    description: "Advanced learning & exam prep.",
-    icon: "/images/48YajU9Z1n39ruucA21hRyoV5E.svg",
-    iconBg: "#f9d8c0",
-    accent: "#ba9275",
-  },
-];
-
-export const ABOUT_COUNTERS = [
-  { value: "2018", label: "Started with 6 learners", bg: "#c9e0f2", accent: "#5488b2" },
-  { value: "900+", label: "Learners taught since", bg: "#d6e59a", accent: "#a0af64" },
-  { value: "24", label: "Mentors on the team", bg: "#f6d7e8", accent: "#be8fa9" },
-  { value: "4.9", label: "Rating across 300+ reviews", bg: "#f9d8c0", accent: "#ba9275" },
-];
-
-export const ABOUT_TEACH_STEPS = [
+export const WHY_START_EARLY_PILLARS = [
   {
     num: "01",
-    title: "Diagnose, don't assume",
+    title: "Explore possibilities",
     description:
-      'We never start from the textbook page a learner "should" be on. We find where understanding stops.',
+      "Introduce children to fields beyond their regular subjects.",
     bg: "#c9e0f2",
     accent: "#5488b2",
   },
   {
     num: "02",
-    title: "Explain until it clicks",
-    description:
-      "Every mentor carries five ways to explain the same idea. If the first doesn't land, we don't repeat, it louder we switch.",
+    title: "Discover interests",
+    description: "Help them understand what excites them.",
     bg: "#d6e59a",
     accent: "#a0af64",
   },
   {
     num: "03",
-    title: "Practice, then prove it",
-    description:
-      "Small wins weekly, a written report monthly. Learners see their own progress that's where the motivation comes from.",
-    bg: "#f6d7e8",
-    accent: "#be8fa9",
-  },
-];
-
-export const ABOUT_PRINCIPLES = [
-  {
-    num: "01",
-    title: "Small stays small",
-    description:
-      "Four learners per group, forever. The moment groups grow, attention shrinks.",
-    bg: "#c9e0f2",
-    accent: "#5488b2",
-  },
-  {
-    num: "02",
-    title: "Honest reports",
-    description:
-      "If progress stalls, the report says so and what we're changing about it.",
-    bg: "#d6e59a",
-    accent: "#a0af64",
-  },
-  {
-    num: "03",
-    title: "Mentors, vetted twice",
-    description:
-      "Subject exam plus a live teaching audition. Most applicants don't pass.",
+    title: "Develop skills",
+    description: "Give them time to practise and improve.",
     bg: "#f6d7e8",
     accent: "#be8fa9",
   },
   {
     num: "04",
-    title: "No lock-in, ever",
+    title: "Understand industries",
+    description: "Show how knowledge is used in the real world.",
+    bg: "#f9d8c0",
+    accent: "#ba9275",
+  },
+  {
+    num: "05",
+    title: "Make informed choices",
     description:
-      "If we're not earning your month, you shouldn't be paying for it or wasting your hard-earned money.",
+      "Help children and parents consider future learning pathways.",
+    bg: "#c9e0f2",
+    accent: "#5488b2",
+  },
+  {
+    num: "06",
+    title: "Prepare for tomorrow",
+    description:
+      "Encourage curiosity, creativity and a willingness to keep learning.",
+    bg: "#d6e59a",
+    accent: "#a0af64",
+  },
+];
+
+export const FLIP_CARDS = [
+  {
+    id: "topper",
+    front: "“My child is not a topper.”",
+    back: "Maybe a future innovator in technology.",
+    tag: "Technology & Innovation",
+    frontBg: "#ffffff",
+    backBg: "#c9e0f2",
+    accent: "#5488b2",
+  },
+  {
+    id: "drawing",
+    front: "“She is always drawing.”",
+    back: "A creative storyteller in the making.",
+    tag: "AI Art & Content Creation",
+    frontBg: "#ffffff",
+    backBg: "#f6d7e8",
+    accent: "#be8fa9",
+  },
+  {
+    id: "tinker",
+    front: "“He keeps taking things apart.”",
+    back: "A natural problem-solver and builder.",
+    tag: "Space & STEM Kits",
+    frontBg: "#ffffff",
+    backBg: "#d6e59a",
+    accent: "#a0af64",
+  },
+  {
+    id: "unsure",
+    front: "“They don’t know what they like yet.”",
+    back: "15 courses to explore, and find it.",
+    tag: "Discovery Pathway",
+    frontBg: "#ffffff",
+    backBg: "#f9d8c0",
+    accent: "#ba9275",
+  },
+];
+
+export const PATHWAY_STAGES = [
+  {
+    step: "01",
+    eyebrow: "01 · Explore",
+    title: "Discovery",
+    suffix: "— 1 month · 4 classes · 1 course",
+    description:
+      "Choose any one course and explore the field with live online classes.",
+    facts: [
+      "1 class a week",
+      "60 minutes per class",
+      "4 classes in total",
+      "1 course of your choice",
+    ],
+    badge: { bg: "#c9e0f2", border: "#5488b2", shadow: "4px 4px 0px 0px #5488b2" },
+    ctaLabel: "Register Now",
+    ctaHref: "/contact?type=parent",
+  },
+  {
+    step: "02",
+    eyebrow: "02 · Discover",
+    title: "Level 1 Foundation",
+    suffix: "— 1 year · 1–2 programmes",
+    description:
+      "Choose one or two programmes and build a stronger understanding through a structured one-year programme.",
+    facts: [
+      "1 class a week",
+      "60 minutes per class",
+      "12 months of learning",
+      "Steady skill-building",
+    ],
+    badge: { bg: "#d6e59a", border: "#a0af64", shadow: "4px 4px 0px 0px #a0af64" },
+  },
+  {
+    step: "03",
+    eyebrow: "03 · Develop",
+    title: "Level 2 Advanced Learning",
+    suffix: "— Details to be announced",
+    description:
+      "Move on to deeper concepts, more challenging activities and advanced projects.",
+    facts: ["Deeper concepts", "Advanced student projects"],
+    badge: { bg: "#f6d7e8", border: "#be8fa9", shadow: "4px 4px 0px 0px #be8fa9" },
+  },
+  {
+    step: "04",
+    eyebrow: "04 · Apply",
+    title: "Level 3 Real Industry Learning",
+    suffix: "— Details to be announced",
+    description:
+      "Connect learning with real-world challenges through projects, case studies and industry-related experiences.",
+    facts: ["Real-world challenges", "Case studies & exposure"],
+    badge: { bg: "#f9d8c0", border: "#ba9275", shadow: "4px 4px 0px 0px #ba9275" },
+  },
+];
+
+export const BASIC_FOUNDATION_PROGRAMME = {
+  title: "Basic Foundation Programme",
+  subtitle: "Let Your Child Discover a New Possibility.",
+  description:
+    "This programme introduces children to different fields and helps them decide what they may want to explore further. It is designed for exploration, not professional mastery.",
+  durationLabel: "1 month",
+  durationSub: "1 course · 4 classes · 1 month",
+  bullets: [
+    "One course of your choice",
+    "1 class a week, 60 minutes",
+    "4 classes over 1 month",
+    "Live online learning",
+    "Designed for Classes 5–10",
+    "No previous expertise needed",
+  ],
+};
+
+export const FUTURE_SCANNING = {
+  badge: "100% FREE",
+  heading: "Every Child Has a Future. Let’s Discover It Together.",
+  lead: "Does your child know what they want to become? Or are you still exploring what might be right for them? Choosing a future direction can be difficult when children have not had the opportunity to explore different fields.",
+  highlight:
+    "Future+ Scanning is a FREE guidance programme for parents and students, where our specialists help you understand your child’s interests, explore future-oriented learning opportunities and identify suitable Future+ Foundery programmes.",
+  note: "Personal guidance from our specialists · 100% FREE. A Better Starting Point for Your Child’s Future.",
+  outcomes: [
+    {
+      title: "Understand Your Child",
+      description: "Discuss your child’s interests, curiosity and aspirations.",
+    },
+    {
+      title: "Explore Future Possibilities",
+      description:
+        "Learn about emerging fields, new opportunities and different learning pathways.",
+    },
+    {
+      title: "Find the Right Programme",
+      description:
+        "Get specialist guidance on choosing suitable Future+ Foundery courses for your child.",
+    },
+    {
+      title: "Plan the Next Step",
+      description:
+        "Understand how your child can progress from Discovery to advanced learning.",
+    },
+  ],
+};
+
+export const STEM_KITS: StemKitItem[] = [
+  {
+    id: "rocket",
+    title: "Rocket Launcher",
+    subtitle: "Build!! & Launch to the Stars and Beyond!",
+    badgeText: "Future+ Foundery · 10+",
+    highlights: [
+      "Dynamic Launcher Included",
+      "Ages 10+",
+      "Sustainable material",
+    ],
+    image: "/images/futureplus/stem_front_rocket.jpg",
+    cardBg: "#c9e0f2",
+    accentBorder: "#5488b2",
+  },
+  {
+    id: "plane",
+    title: "Hydraulic Plane Launcher",
+    subtitle: "Build. Launch. Play",
+    badgeText: "Future+ Foundery · 10+",
+    highlights: [
+      "Fly Planes with Hydraulic Power",
+      "Ages 10+",
+      "Sustainable material",
+    ],
+    image: "/images/futureplus/stem_front_plane.jpg",
+    cardBg: "#f9d8c0",
+    accentBorder: "#ba9275",
+  },
+  {
+    id: "telescope",
+    title: "Telescope",
+    subtitle: "Discover new secrets through the lens of curiosity!",
+    badgeText: "Future+ Foundery · 10+",
+    highlights: [
+      "Up to 8X zoom",
+      "Measure height & distance",
+      "Simple DIY, easy steps",
+      "Ages 10+",
+    ],
+    image: "/images/futureplus/stem_front_scope.jpg",
+    cardBg: "#d6e59a",
+    accentBorder: "#a0af64",
+  },
+];
+
+export const PARTNER_SCHOOLS: PartnerSchool[] = [
+  {
+    name: "Santa Cruz Higher Secondary School",
+    city: "Ochanthuruth, Puthuvypin",
+    initials: "SC",
+    accentBg: "#c9e0f2",
+    accentBorder: "#5488b2",
+  },
+  {
+    name: "St Paul's Bethany School",
+    city: "Kolenchery, Ernakulam",
+    initials: "PB",
+    logo: "/images/futureplus/schools/st-pauls-bethany.jpg",
+    accentBg: "#d6e59a",
+    accentBorder: "#a0af64",
+  },
+  {
+    name: "Nirmala Public School",
+    city: "Muvattupuzha, Ernakulam",
+    initials: "NP",
+    logo: "/images/futureplus/schools/nirmala-public.jpg",
+    accentBg: "#f6d7e8",
+    accentBorder: "#be8fa9",
+  },
+  {
+    name: "Sacred Heart CMI Public School",
+    city: "Thevara, Kochi",
+    initials: "SH",
+    logo: "/images/futureplus/schools/sacred-heart-cmi.jpg",
+    accentBg: "#f9d8c0",
+    accentBorder: "#ba9275",
+  },
+  {
+    name: "Fatima Central School",
+    city: "Piravom, Ernakulam",
+    initials: "FC",
+    logo: "/images/futureplus/schools/fatima-central.jpg",
+    accentBg: "#c9e0f2",
+    accentBorder: "#5488b2",
+  },
+  {
+    name: "De Paul Public School",
+    city: "Thodupuzha, Idukki",
+    initials: "DP",
+    logo: "/images/futureplus/schools/de-paul.jpg",
+    accentBg: "#d6e59a",
+    accentBorder: "#a0af64",
+  },
+  {
+    name: "Lady of Hope Anglo-Indian High School",
+    city: "Vypeen, Ernakulam",
+    initials: "LH",
+    accentBg: "#f6d7e8",
+    accentBorder: "#be8fa9",
+  },
+  {
+    name: "St Kuriakose Public School",
+    city: "Kaduthuruthy, Kottayam",
+    initials: "SK",
+    logo: "/images/futureplus/schools/st-kuriakose.jpg",
+    accentBg: "#f9d8c0",
+    accentBorder: "#ba9275",
+  },
+  {
+    name: "St. Ann's Public School",
+    city: "Eloor, Ernakulam",
+    initials: "SA",
+    logo: "/images/futureplus/schools/st-anns.jpg",
+    accentBg: "#c9e0f2",
+    accentBorder: "#5488b2",
+  },
+];
+
+export const FOUNDERS = [
+  {
+    name: "Vingish",
+    role: "Founder, Future+ Foundery",
+    label: "A message from our founder",
+    initials: "V",
+    image: "/images/futureplus/vingish_cut.png",
+    cardBg: "#f4f0e5",
+    accent: "#5488b2",
+    badgeBg: "#c9e0f2",
+    quoteHighlight:
+      "Let them explore first, discover what they love, and then choose their path.",
+    paragraphs: [
+      "For generations, we have been running behind marks, ranks and exam results. Our children are learning much the same way we did, and our parents did.",
+      "But the world has changed. The job market is changing. Shouldn’t education change too? School education is essential, but future success needs more. Children need opportunities to explore new fields, discover their interests and develop their potential.",
+      "We should not let our children choose their future blindly. That is the vision behind Future+ Foundery: to help children discover their potential and prepare for tomorrow’s opportunities. Let’s prepare our children for the future.",
+    ],
+  },
+  {
+    name: "Smijay Gokuldas",
+    role: "Co-founder, Future+ Foundery",
+    label: "Our vision for Future+",
+    initials: "SG",
+    image: "/images/futureplus/smijay_cut.png",
+    cardBg: "#f4f0e5",
+    accent: "#a0af64",
+    badgeBg: "#d6e59a",
+    quoteHighlight:
+      "Prepare every child to move beyond textbooks, think creatively, and build a strong foundation for future careers and lifelong success.",
+    paragraphs: [
+      "Our vision is to empower school students from an early age to discover their interests, explore future career opportunities, and develop essential skills in emerging technologies and industries.",
+    ],
+  },
+];
+
+export const TEAM_SHOWCASE = {
+  eyebrow: "Our Team",
+  title: "The People Guiding Every Student's Discovery",
+  description:
+    "Mentors, curriculum designers, and counsellors working every day to help school students explore emerging fields and build their future.",
+  image: "/images/futureplus/team.jpg",
+};
+
+export const NATIONAL_MISSION = {
+  eyebrow: "Our national mission",
+  title: "We Make India No. 1",
+  tagline: "One child at a time. One school at a time. One stronger India.",
+  paragraphs: [
+    "India's future depends on the capabilities of its people. We need a generation that can innovate, create businesses, solve problems, understand technology and contribute to society.",
+    "Academic education provides an essential foundation. Future-oriented learning can complement it by showing children emerging industries and new possibilities while they are still young.",
+    "Imagine young Indians entering higher education with a clearer understanding of technology, entrepreneurship, scientific innovation and the opportunities open to them. This is the ambition behind Future+ Foundery. We want to help develop a future-ready generation that can help India become a global leader.",
+  ],
+};
+
+export const PARENTS_PILLARS = [
+  {
+    num: "01",
+    title: "Explore beyond textbooks",
+    description:
+      "Discover technology, business, communication, aviation, space and other fields.",
+    bg: "#c9e0f2",
+    accent: "#5488b2",
+  },
+  {
+    num: "02",
+    title: "Discover new interests",
+    description:
+      "Try different subjects before deciding which ones deserve deeper attention.",
+    bg: "#d6e59a",
+    accent: "#a0af64",
+  },
+  {
+    num: "03",
+    title: "Develop skills early",
+    description:
+      "Build knowledge through progressive learning, practical activities and projects.",
+    bg: "#f6d7e8",
+    accent: "#be8fa9",
+  },
+  {
+    num: "04",
+    title: "Make informed choices",
+    description:
+      "Early exposure can help your family consider further education and career pathways.",
     bg: "#f9d8c0",
     accent: "#ba9275",
   },
 ];
 
-export const CONTACT_PROCESS = [
+export const SCHOOLS_BENEFITS = [
+  "Give students broader exposure to future-oriented fields.",
+  "Help children discover interests before choosing further study pathways.",
+  "Support different interests and abilities, not only academic performance.",
+  "Introduce progressive learning from foundation to advanced projects.",
+  "Offer parents an additional opportunity for their children's development.",
+  "Build a school culture that values curiosity, innovation and future readiness.",
+];
+
+export const GENERAL_FAQS = [
+  {
+    question: "Who can join Future+ Foundery?",
+    answer:
+      "The foundation programme is designed for students in Classes 5–10.",
+  },
+  {
+    question: "Is this only for high scorers?",
+    answer:
+      "No. It is for students of all academic levels and interests.",
+  },
+  {
+    question: "Is Future+ Foundery a replacement for school?",
+    answer:
+      "No. It complements school education with exposure to future-oriented fields.",
+  },
+  {
+    question: "What is included in the Basic Foundation Programme?",
+    answer:
+      "Students choose any one course. Classes are online, once a week for 60 minutes, over 1 month: 4 classes in total.",
+  },
+  {
+    question: "What happens after the foundation programme?",
+    answer:
+      "Students who want to continue can move on to Level 1 Foundation, subject to course availability and requirements.",
+  },
+  {
+    question: "How does Level 1 work?",
+    answer:
+      "Level 1 Foundation is a one-year programme where students choose one or two programmes, with one 60-minute online class every week.",
+  },
+  {
+    question: "Are Levels 2 and 3 available?",
+    answer:
+      "Their detailed structure and availability will be shared when finalised.",
+  },
+  {
+    question: "Will this guarantee a career or a job?",
+    answer:
+      "No. The programme gives students opportunities to explore fields and develop knowledge and skills. It does not guarantee employment, admission or career success.",
+  },
+  {
+    question: "Can our school partner with Future+ Foundery?",
+    answer:
+      "Yes. Schools can submit a partnership enquiry to discuss programme delivery and implementation.",
+  },
+];
+
+export const CONTACT_STEPS = [
   {
     step: "01",
-    title: "We read it",
-    suffix: "— same working day",
-    description: "A real mentor looks at what you wrote not a form router.",
+    title: "Share child or school details",
+    suffix: "— under 60 seconds",
+    description:
+      "Tell us the student's class (5–12) or school details via the Parent, School or Free Scanning form.",
   },
   {
     step: "02",
-    title: "Match a mentor",
-    suffix: "— within 1 working day",
-    description: "Picked for the learner's level and the program you chose.",
+    title: "Specialist review",
+    suffix: "— personal attention",
+    description:
+      "Our academic counselling desk reviews your child's curiosity areas or your school's classes.",
   },
   {
     step: "03",
-    title: "You get times",
-    suffix: "— by email",
-    description: "A short email with two or three slots for the free session.",
+    title: "Free Future+ Scanning",
+    suffix: "— 100% FREE session",
+    description:
+      "Understand your child's interests and compare suitable courses across our 15 industry foundations.",
   },
   {
     step: "04",
-    title: "You meet, free",
-    suffix: "— no commitment",
-    description: "No card on file. Decide afterward if you'd like to continue.",
+    title: "Start 1-month Discovery",
+    suffix: "— 4 live online classes",
+    description:
+      "Join once a week for 60 minutes, explore the field firsthand, and choose how to grow next.",
   },
 ];

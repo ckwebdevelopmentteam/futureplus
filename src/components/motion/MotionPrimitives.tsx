@@ -33,14 +33,14 @@ interface AppearProps {
 export function AppearOnMount({
   children,
   delay = 0.2,
-  y = 30,
+  y = 18,
   className = "",
   style,
 }: AppearProps) {
-  const effectiveDelay = Math.min(delay * 0.4, 0.28);
+  const effectiveDelay = Math.min(delay * 0.25, 0.16);
   return (
     <motion.div
-      initial={{ opacity: 0.001, y }}
+      initial={{ opacity: 1, y }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...FRAMER_TWEEN, delay: effectiveDelay }}
       className={className}
@@ -52,20 +52,19 @@ export function AppearOnMount({
 }
 
 /**
- * Matches Framer's scroll-triggered __framer__animate (once: true, threshold: 0,
- * initial opacity: 0, y: 30 -> opacity: 1, y: 0).
+ * Matches Framer's scroll-triggered __framer__animate (once: true, amount: 0).
  */
 export function RevealOnScroll({
   children,
-  delay = 0.2,
-  y = 30,
+  delay = 0.15,
+  y = 20,
   className = "",
   style,
 }: AppearProps) {
-  const effectiveDelay = Math.min(delay * 0.4, 0.28);
+  const effectiveDelay = Math.min(delay * 0.25, 0.18);
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 1, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0 }}
       transition={{ ...FRAMER_TWEEN, delay: effectiveDelay }}

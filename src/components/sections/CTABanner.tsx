@@ -1,26 +1,23 @@
 "use client";
 
-import { SITE_ASSETS } from "@/data/site-data";
+import { buildWhatsAppUrl, SITE_ASSETS } from "@/data/site-data";
 import { RevealOnScroll } from "../motion/MotionPrimitives";
 import { HighlightWord } from "../ui/HighlightWord";
 import { PillBadge } from "../ui/PillBadge";
 import { TactileButton } from "../ui/TactileButton";
 
 interface CTABannerProps {
-  variant?: "home" | "alt" | "review" | "intro";
-  mentorFirstName?: string;
+  variant?: "home" | "scanning" | "school";
+  courseTitle?: string;
 }
 
-export function CTABanner({
-  variant = "home",
-  mentorFirstName,
-}: CTABannerProps) {
+export function CTABanner({ variant = "home", courseTitle }: CTABannerProps) {
   return (
     <section
-      className="relative w-full overflow-hidden py-[80px] md:py-[120px] xl:py-[160px]"
+      className="relative w-full overflow-hidden py-[80px] md:py-[120px] xl:py-[150px]"
       style={{ backgroundColor: "#f9d8c0" }}
     >
-      {/* Background decorative illustrations per variant */}
+      {/* Background decorative illustrations matching BrightPath */}
       {variant === "home" && (
         <div
           className="pointer-events-none select-none hidden md:block"
@@ -49,7 +46,7 @@ export function CTABanner({
         </div>
       )}
 
-      {variant === "alt" && (
+      {variant === "school" && (
         <div
           className="pointer-events-none select-none hidden md:block"
           aria-hidden="true"
@@ -62,7 +59,7 @@ export function CTABanner({
           <img
             src={SITE_ASSETS.ctaAltPencil}
             alt=""
-            className="hidden lg:block absolute right-[22%] top-[14%] w-[120px] xl:w-[160px] h-auto"
+            className="hidden xl:block absolute right-[6%] top-[10%] w-[110px] xl:w-[140px] h-auto"
           />
           <img
             src={SITE_ASSETS.ctaAltNotebook}
@@ -72,30 +69,7 @@ export function CTABanner({
         </div>
       )}
 
-      {variant === "review" && (
-        <div
-          className="pointer-events-none select-none hidden md:block"
-          aria-hidden="true"
-        >
-          <img
-            src={SITE_ASSETS.ctaReviewCap}
-            alt=""
-            className="absolute left-[4%] top-[18%] w-[120px] xl:w-[190px] h-auto"
-          />
-          <img
-            src={SITE_ASSETS.ctaReviewBadge}
-            alt=""
-            className="absolute left-[8%] bottom-[14%] w-[90px] xl:w-[130px] h-auto"
-          />
-          <img
-            src={SITE_ASSETS.ctaAltNotebook}
-            alt=""
-            className="absolute right-[5%] bottom-[16%] w-[130px] xl:w-[200px] h-auto"
-          />
-        </div>
-      )}
-
-      {variant === "intro" && (
+      {variant === "scanning" && (
         <div
           className="pointer-events-none select-none hidden md:block"
           aria-hidden="true"
@@ -103,163 +77,108 @@ export function CTABanner({
           <img
             src={SITE_ASSETS.ctaHomeLeftBooks}
             alt=""
-            className="absolute -left-[60px] bottom-0 w-[260px] md:w-[360px] xl:w-[480px] h-auto"
+            className="absolute -left-[60px] bottom-0 w-[260px] md:w-[360px] xl:w-[460px] h-auto"
           />
           <img
             src={SITE_ASSETS.ctaIntroBooks}
             alt=""
-            className="absolute -right-[40px] bottom-[-12px] w-[260px] md:w-[360px] xl:w-[480px] h-auto"
+            className="absolute -right-[40px] bottom-[-12px] w-[260px] md:w-[360px] xl:w-[460px] h-auto"
           />
         </div>
       )}
 
       {/* Main Content */}
       <div className="bp-container relative z-10 flex flex-col items-center text-center">
-        <div className="max-w-[900px] w-full flex flex-col items-center gap-[30px] md:gap-[40px] xl:gap-[50px]">
+        <div className="max-w-[920px] w-full flex flex-col items-center gap-[30px] md:gap-[40px]">
           <div className="flex flex-col items-center gap-[16px]">
-            <RevealOnScroll delay={0.2}>
+            <RevealOnScroll delay={0.15}>
               <PillBadge
                 text={
-                  variant === "home"
-                    ? "Free intro Session"
-                    : variant === "intro"
-                      ? "Free intro session"
-                      : "Better tomorrow. No commitment."
+                  variant === "scanning"
+                    ? "100% FREE · Personal Guidance"
+                    : variant === "school"
+                      ? "School Education + Future Education"
+                      : "Start Early. Discover More. Build India's Future."
                 }
                 bg={variant === "home" ? "#ffffff" : "#f6d7e8"}
               />
             </RevealOnScroll>
 
-            <RevealOnScroll delay={0.3}>
+            <RevealOnScroll delay={0.25}>
               {variant === "home" && (
-                <h2 className="bp-h2-cta text-[#14261d] m-0 flex flex-wrap items-center justify-center gap-x-[12px] gap-y-1">
-                  <span>Start</span>
-                  <span>learning</span>
-                  <span>with</span>
-                  <HighlightWord>confidence</HighlightWord>
+                <h2 className="bp-h2-cta text-[#14261d] m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
+                  <span>Discover</span>
+                  <span>the</span>
+                  <span>Future</span>
+                  <span>Before</span>
+                  <span>You</span>
+                  <HighlightWord>Choose</HighlightWord>
                 </h2>
               )}
 
-              {variant === "alt" && (
-                <h2 className="bp-h2-cta text-[#14261d] m-0 flex flex-wrap items-center justify-center gap-x-[12px] gap-y-1">
-                  <span>Turn</span>
-                  <span>learning</span>
-                  <span>into</span>
-                  <span>lasting</span>
-                  <HighlightWord>success</HighlightWord>
+              {variant === "school" && (
+                <h2 className="bp-h2-cta text-[#14261d] m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
+                  <span>Lead</span>
+                  <span>Future-Ready</span>
+                  <HighlightWord>Education</HighlightWord>
                 </h2>
               )}
 
-              {variant === "review" && (
-                <h2 className="bp-h2-cta text-[#14261d] m-0 flex flex-wrap items-center justify-center gap-x-[12px] gap-y-1">
-                  <span>Turn</span>
-                  <span>learning</span>
-                  <span>Into</span>
-                  <span>deeper</span>
-                  <HighlightWord>understanding</HighlightWord>
-                </h2>
-              )}
-
-              {variant === "intro" && (
-                <h2 className="bp-h2-cta text-[#14261d] m-0 flex flex-wrap items-center justify-center gap-x-[12px] gap-y-1">
-                  <span>Meet</span>
-                  <span>{mentorFirstName || "your tutor"}</span>
-                  <span>for</span>
-                  <HighlightWord>free</HighlightWord>
-                  <span>anytime</span>
+              {variant === "scanning" && (
+                <h2 className="bp-h2-cta text-[#14261d] m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
+                  <span>Book</span>
+                  <span>Future+</span>
+                  <span>Scanning</span>
+                  <HighlightWord>Free</HighlightWord>
                 </h2>
               )}
             </RevealOnScroll>
           </div>
 
           <div className="flex flex-col items-center gap-[30px] w-full">
-            <RevealOnScroll delay={0.4} className="max-w-[580px]">
+            <RevealOnScroll delay={0.35} className="max-w-[600px]">
               <p className="bp-body m-0" style={{ color: "#45564b" }}>
                 {variant === "home" &&
-                  "Meet a mentor, find your level, and get a personal learning plan no commitment, no card required."}
-                {variant === "alt" &&
-                  "Meet a mentor, find your level, and get a personal learning plan, no commitment, no card required."}
-                {variant === "review" &&
-                  "Start with a free session, meet your tutor, find the right level, and get a plan."}
-                {variant === "intro" &&
-                  "Your first session is completely free, No hidden fees, no pressure, no strings attached. Walk away with a personalised learning plan built around your child's goals and learning style."}
+                  "Give your child an opportunity to explore 15 future-oriented fields, discover their interests, and build foundational skills from Classes 5–10."}
+                {variant === "school" &&
+                  "Partner with Future+ Foundery so students in Classes 5–10 explore emerging industries alongside regular academics inside your school community."}
+                {variant === "scanning" &&
+                  (courseTitle
+                    ? `Curious whether ${courseTitle} excites your child? Talk with our specialists in a 100% FREE Future+ Scanning session.`
+                    : "Future+ Scanning is our 100% FREE guidance session for parents and students to understand interests and choose the right Basic Foundation course.")}
               </p>
             </RevealOnScroll>
 
-            {/* Buttons / Action Card */}
             {variant === "home" && (
               <RevealOnScroll
-                delay={0.5}
+                delay={0.45}
                 className="flex flex-wrap items-center justify-center gap-[16px]"
               >
-                <TactileButton href="/contact" variant="primary">
-                  Claim your free session
+                <TactileButton href="/contact?type=parent" variant="primary">
+                  Enrol Your Child
                 </TactileButton>
-                <TactileButton href="/contact" variant="white">
-                  Talk to an advisor
+                <TactileButton href="/schools" variant="white">
+                  Partner With Us
                 </TactileButton>
               </RevealOnScroll>
             )}
 
-            {variant === "alt" && (
+            {variant === "school" && (
               <RevealOnScroll
-                delay={0.5}
+                delay={0.45}
                 className="flex flex-wrap items-center justify-center gap-[16px]"
               >
-                <TactileButton href="/mentor" variant="primary">
-                  Meet a mentor
+                <TactileButton href="/schools#partnership" variant="primary">
+                  Become a Future+ Integrated School
                 </TactileButton>
-                <TactileButton href="/program" variant="white">
-                  Browse programs
+                <TactileButton href="/integrated" variant="white">
+                  See Integrated Schools
                 </TactileButton>
               </RevealOnScroll>
             )}
 
-            {variant === "review" && (
-              <RevealOnScroll delay={0.6} className="w-full max-w-[760px]">
-                <div className="rounded-[20px] bg-[#f4f0e5] border border-[rgba(20,38,29,0.12)] px-[20px] md:px-[30px] py-[20px] flex flex-col md:flex-row items-center justify-between gap-[20px] md:gap-[24px]">
-                  <div className="flex flex-col sm:flex-row items-center gap-[18px] md:gap-[28px] flex-1">
-                    {/* Overlapping avatars */}
-                    <div className="flex items-center -space-x-3">
-                      {[
-                        SITE_ASSETS.avatar1,
-                        SITE_ASSETS.avatar2,
-                        SITE_ASSETS.avatar3,
-                      ].map((src, i) => (
-                        <img
-                          key={i}
-                          src={src}
-                          alt="Parent avatar"
-                          className="w-[52px] h-[52px] rounded-full object-cover border-2 border-[#f4f0e5]"
-                        />
-                      ))}
-                    </div>
-
-                    <div className="flex flex-col items-center sm:items-start gap-[6px]">
-                      <img
-                        src={SITE_ASSETS.ratingStars}
-                        alt="5 star rating"
-                        className="h-[14px] w-auto"
-                      />
-                      <p className="bp-body m-0 text-[15px]" style={{ color: "#14261d" }}>
-                        4.9 / 5 Based on 200+ reviews
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="w-full h-[2px] md:w-[2px] md:h-[52px] bg-[rgba(20,38,29,0.12)]" />
-
-                  <div className="md:pl-[20px] w-full md:w-auto flex justify-center">
-                    <TactileButton href="/contact" variant="primary" className="w-full md:w-auto">
-                      Book your spot
-                    </TactileButton>
-                  </div>
-                </div>
-              </RevealOnScroll>
-            )}
-
-            {variant === "intro" && (
-              <RevealOnScroll delay={0.6} className="w-full max-w-[810px]">
+            {variant === "scanning" && (
+              <RevealOnScroll delay={0.45} className="w-full max-w-[820px]">
                 <div className="rounded-[20px] bg-[#f4f0e5] border border-[rgba(20,38,29,0.12)] px-[20px] md:px-[30px] py-[20px] flex flex-col md:flex-row items-center justify-between gap-[20px] md:gap-[24px]">
                   <div className="flex items-center gap-[16px] md:gap-[20px] flex-1 w-full">
                     <div
@@ -274,22 +193,46 @@ export function CTABanner({
                     </div>
                     <div className="flex flex-col items-start gap-[4px] text-left">
                       <h3 className="bp-card-title text-[#14261d] m-0">
-                        Book your free intro session
+                        Book Your FREE Future+ Scanning Session
                       </h3>
-                      <div className="flex items-center gap-[10px]">
-                        <span className="bp-body text-[15px]">15-30 min</span>
+                      <div className="flex flex-wrap items-center gap-[10px]">
+                        <span className="bp-body text-[15px]">100% FREE</span>
                         <span className="w-[4px] h-[4px] rounded-full bg-[#45564b]" />
-                        <span className="bp-body text-[15px]">One-on-one</span>
+                        <span className="bp-body text-[15px]">
+                          For Parents &amp; Classes 5–10 Students
+                        </span>
                       </div>
                     </div>
                   </div>
 
                   <div className="w-full h-[1px] md:w-[2px] md:h-[52px] bg-[rgba(20,38,29,0.12)]" />
 
-                  <div className="w-full md:w-auto flex justify-center">
-                    <TactileButton href="/contact" variant="primary" className="w-full md:w-auto">
-                      Book the intro session
+                  <div className="w-full md:w-auto flex flex-col sm:flex-row gap-[10px] justify-center">
+                    <TactileButton
+                      href={
+                        courseTitle
+                          ? `/contact?type=scanning&course=${encodeURIComponent(
+                              courseTitle
+                            )}`
+                          : "/contact?type=scanning"
+                      }
+                      variant="primary"
+                      className="w-full md:w-auto"
+                    >
+                      Book Free Session
                     </TactileButton>
+                    <a
+                      href={buildWhatsAppUrl(
+                        courseTitle
+                          ? `Hi Future+ Foundery! I'd like to book a FREE Future+ Scanning session for ${courseTitle}.`
+                          : undefined
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center rounded-full border border-[#1b3428] bg-white px-[22px] py-[12px] bp-body-medium text-[#14261d] hover:bg-[#eae4d3] transition-colors whitespace-nowrap"
+                    >
+                      WhatsApp Desk
+                    </a>
                   </div>
                 </div>
               </RevealOnScroll>

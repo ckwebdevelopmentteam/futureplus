@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { SITE_ASSETS } from "@/data/site-data";
-import { TactileButton } from "../ui/TactileButton";
 import { FRAMER_TWEEN } from "../motion/MotionPrimitives";
+import { BrandLogo } from "../ui/BrandLogo";
+import { TactileButton } from "../ui/TactileButton";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Program", href: "/program" },
-  { label: "Mentor", href: "/mentor" },
+  { label: "Courses", href: "/courses" },
+  { label: "For Parents", href: "/parents" },
+  { label: "For Schools", href: "/schools" },
+  { label: "Partner Schools", href: "/integrated" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -40,21 +42,15 @@ export function Navbar() {
           <Link
             href="/"
             className="inline-flex items-center shrink-0"
-            aria-label="BrightPath Home"
+            aria-label="Future+ Foundery Home"
           >
-            <img
-              src={SITE_ASSETS.logoDark}
-              alt="Bright Path"
-              width={169}
-              height={32}
-              className="h-[28px] md:h-[32px] w-auto object-contain"
-            />
+            <BrandLogo variant="dark" />
           </Link>
 
           {/* Desktop Nav Links */}
           <nav
             aria-label="Main navigation"
-            className="hidden xl:flex items-center gap-[32px]"
+            className="hidden xl:flex items-center gap-[26px]"
           >
             {NAV_LINKS.map((item) => {
               const active = isActive(item.href);
@@ -62,7 +58,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`bp-body-medium underline decoration-2 underline-offset-4 transition-colors duration-400 ${
+                  className={`bp-body-medium underline decoration-2 underline-offset-4 whitespace-nowrap transition-colors duration-300 ${
                     active
                       ? "text-[#e8722c] decoration-[#e8722c]"
                       : "text-[#14261d] decoration-transparent hover:text-[#e8722c] hover:decoration-[#e8722c]"
@@ -77,8 +73,8 @@ export function Navbar() {
           {/* Right Actions */}
           <div className="flex items-center gap-[12px]">
             <div className="hidden md:block">
-              <TactileButton href="/contact" variant="nav">
-                Get started
+              <TactileButton href="/contact?type=parent" variant="nav">
+                Enrol Your Child
               </TactileButton>
             </div>
 
@@ -124,7 +120,10 @@ export function Navbar() {
               transition={FRAMER_TWEEN}
               className="relative z-40 xl:hidden bg-[#f4f0e5] border-b border-[rgba(20,38,29,0.1)] px-[20px] md:px-[30px] pt-[12px] pb-[28px]"
             >
-              <nav className="flex flex-col gap-[16px]">
+              <nav
+                aria-label="Mobile navigation"
+                className="flex flex-col gap-[16px]"
+              >
                 {NAV_LINKS.map((item) => {
                   const active = isActive(item.href);
                   return (
@@ -139,9 +138,20 @@ export function Navbar() {
                     </Link>
                   );
                 })}
-                <div className="pt-[8px] md:hidden">
-                  <TactileButton href="/contact" variant="nav" fullWidth>
-                    Get started
+                <div className="pt-[8px] flex flex-col sm:flex-row gap-[10px]">
+                  <TactileButton
+                    href="/contact?type=parent"
+                    variant="primary"
+                    fullWidth
+                  >
+                    Enrol Your Child
+                  </TactileButton>
+                  <TactileButton
+                    href="/schools#partnership"
+                    variant="white"
+                    fullWidth
+                  >
+                    School Partnership
                   </TactileButton>
                 </div>
               </nav>
