@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --bp-cream: #f4f0e5;
+  --bp-cream-soft: #f2eee8;
+  --bp-cream-light: #faf7f3;
+  --bp-stone: #eae4d3;
+  --bp-forest: #14261d;
+  --bp-forest-20: rgba(20, 38, 29, 0.2);
+  --bp-forest-10: rgba(20, 38, 29, 0.1);
+  --bp-forest-card: #1b3428;
+  --bp-sage: #497e64;
+  --bp-sage-muted: #45564b;
+  --bp-orange: #e8722c;
+  --bp-orange-btn: #e8703a;
+  --bp-orange-hover: #cf610c;
+  --bp-orange-shadow: #b26e45;
+  --bp-blue: #c9e0f2;
+  --bp-blue-accent: #5488b2;
+  --bp-lime: #d6e59a;
+  --bp-lime-accent: #a0af64;
+  --bp-pink: #f6d7e8;
+  --bp-pink-accent: #be8fa9;
+  --bp-peach: #f9d8c0;
+  --bp-peach-accent: #ba9275;
+  --bp-white: #ffffff;
+}
+
+@theme inline {
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-sans: var(--font-instrument), "Instrument Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bp-cream);
+  color: var(--bp-forest);
+  font-family: var(--font-instrument), "Instrument Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Exact Framer typography presets */
+@layer components {
+  .bp-h1 {
+    font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 1em;
+    letter-spacing: -0.06em;
+    color: var(--bp-forest);
+  }
+  @media (min-width: 810px) {
+    .bp-h1 {
+      font-size: 62px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .bp-h1 {
+      font-size: 103px;
+    }
+  }
+
+  .bp-h2 {
+    font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.1em;
+    letter-spacing: -0.08em;
+    color: var(--bp-forest);
+  }
+  @media (min-width: 810px) {
+    .bp-h2 {
+      font-size: 50px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .bp-h2 {
+      font-size: 82px;
+    }
+  }
+
+  .bp-h2-cta {
+    font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+    font-weight: 600;
+    font-size: 42px;
+    line-height: 1.1em;
+    letter-spacing: -0.08em;
+    color: var(--bp-forest);
+  }
+  @media (min-width: 810px) {
+    .bp-h2-cta {
+      font-size: 56px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .bp-h2-cta {
+      font-size: 98px;
+    }
+  }
+
+  .bp-stat {
+    font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 1em;
+    letter-spacing: -0.08em;
+  }
+  @media (min-width: 810px) {
+    .bp-stat {
+      font-size: 42px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .bp-stat {
+      font-size: 62px;
+    }
+  }
+
+  .bp-h3-lead {
+    font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.2em;
+    letter-spacing: -0.08em;
+    color: var(--bp-forest);
+  }
+  @media (min-width: 810px) {
+    .bp-h3-lead {
+      font-size: 32px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .bp-h3-lead {
+      font-size: 46px;
+    }
+  }
+
+  .bp-card-title-lg {
+    font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.2em;
+    letter-spacing: -0.04em;
+  }
+  @media (min-width: 810px) {
+    .bp-card-title-lg {
+      font-size: 24px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .bp-card-title-lg {
+      font-size: 30px;
+    }
+  }
+
+  .bp-card-title {
+    font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.2em;
+    letter-spacing: -0.04em;
+  }
+  @media (min-width: 810px) {
+    .bp-card-title {
+      font-size: 22px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .bp-card-title {
+      font-size: 24px;
+    }
+  }
+
+  .bp-label-display {
+    font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.2em;
+    letter-spacing: -0.06em;
+  }
+  @media (min-width: 810px) {
+    .bp-label-display {
+      font-size: 20px;
+    }
+  }
+
+  .bp-body {
+    font-family: var(--font-instrument), "Instrument Sans", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.4em;
+    color: var(--bp-sage-muted);
+  }
+
+  .bp-body-medium {
+    font-family: var(--font-instrument), "Instrument Sans", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.4em;
+  }
+
+  .bp-container {
+    width: 100%;
+    max-width: 1460px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  @media (min-width: 810px) {
+    .bp-container {
+      padding-left: 30px;
+      padding-right: 30px;
+    }
+  }
+}

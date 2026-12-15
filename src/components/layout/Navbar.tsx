@@ -1,0 +1,154 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { SITE_ASSETS } from "@/data/site-data";
+import { TactileButton } from "../ui/TactileButton";
+import { FRAMER_TWEEN } from "../motion/MotionPrimitives";
+
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Program", href: "/program" },
+  { label: "Mentor", href: "/mentor" },
+  { label: "Contact", href: "/contact" },
+];
+
+export function Navbar() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(href + "/");
+  };
+
+  return (
+    <header
+      className="absolute top-0 left-0 right-0 z-40 transition-colors duration-300"
+      style={{ backgroundColor: open ? "#f4f0e5" : "transparent" }}
+    >
+      <div className="bp-container py-[12px] md:py-[20px]">
+        <div className="flex items-center justify-between gap-4">
+          {/* Brand Logo */}
+          <Link
+            href="/"
+            className="inline-flex items-center shrink-0"
+            aria-label="BrightPath Home"
+          >
+            <img
+              src={SITE_ASSETS.logoDark}
+              alt="Bright Path"
+              width={169}
+              height={32}
+              className="h-[28px] md:h-[32px] w-auto object-contain"
+            />
+          </Link>
+
+          {/* Desktop Nav Links */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden xl:flex items-center gap-[32px]"
+          >
+            {NAV_LINKS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`bp-body-medium underline decoration-2 underline-offset-4 transition-colors duration-400 ${
+                    active
+                      ? "text-[#e8722c] decoration-[#e8722c]"
+                      : "text-[#14261d] decoration-transparent hover:text-[#e8722c] hover:decoration-[#e8722c]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-[12px]">
+            <div className="hidden md:block">
+              <TactileButton href="/contact" variant="nav">
+                Get started
+              </TactileButton>
+            </div>
+
+            {/* Mobile / Tablet Menu Toggle */}
+            <button
+              type="button"
+              onClick={() => setOpen((prev) => !prev)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              className="xl:hidden w-[44px] h-[44px] rounded-full bg-[#1b3428] border border-[#497e64] flex flex-col items-center justify-center gap-[6px] cursor-pointer relative"
+            >
+              <motion.span
+                animate={open ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}
+                transition={FRAMER_TWEEN}
+                className="w-[18px] h-[2px] bg-white rounded-full block"
+              />
+              <motion.span
+                animate={open ? { rotate: -45, y: -4 } : { rotate: 0, y: 0 }}
+                transition={FRAMER_TWEEN}
+                className="w-[18px] h-[2px] bg-white rounded-full block"
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile & Tablet Drawer + Backdrop */}
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={FRAMER_TWEEN}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 top-[68px] md:top-[84px] bg-[#14261d]/70 z-30 xl:hidden"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={FRAMER_TWEEN}
+              className="relative z-40 xl:hidden bg-[#f4f0e5] border-b border-[rgba(20,38,29,0.1)] px-[20px] md:px-[30px] pt-[12px] pb-[28px]"
+            >
+              <nav className="flex flex-col gap-[16px]">
+                {NAV_LINKS.map((item) => {
+                  const active = isActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`bp-card-title transition-colors duration-300 ${
+                        active ? "text-[#e8722c]" : "text-[#14261d]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+                <div className="pt-[8px] md:hidden">
+                  <TactileButton href="/contact" variant="nav" fullWidth>
+                    Get started
+                  </TactileButton>
+                </div>
+              </nav>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
