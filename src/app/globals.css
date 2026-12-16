@@ -8,8 +8,8 @@
   --bp-forest: #14261d;
   --bp-forest-20: rgba(20, 38, 29, 0.2);
   --bp-forest-10: rgba(20, 38, 29, 0.1);
-  --bp-forest-card: #1b3428;
-  --bp-sage: #497e64;
+  --bp-forest-card: #103f91;
+  --bp-sage: #0866f5;
   --bp-sage-muted: #45564b;
   --bp-orange: #e8722c;
   --bp-orange-btn: #e8703a;
@@ -223,11 +223,19 @@ body {
     }
   }
 
-  .fp-gradient-text {
-    background: var(--fp-grad);
+  .fp-gradient-text,
+  .fp-gradient-text-readable {
+    /* Give tight letter spacing and glyph overhang room without changing text layout. */
+    padding: 0.06em 0.08em;
+    margin: -0.06em -0.08em;
+    background: var(--highlight-gradient, var(--fp-grad));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .fp-gradient-text-readable {
+    --highlight-gradient: linear-gradient(100deg, #006d91, #0753c2 48%, #681bca);
   }
 
   .fp-gradient-bg {

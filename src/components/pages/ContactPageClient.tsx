@@ -139,7 +139,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("parent")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium text-[15px] cursor-pointer transition-colors ${
             activeTab === "parent"
-              ? "bg-[#1b3428] text-white border-[#1b3428]"
+              ? "bg-[#103f91] text-white border-[#103f91]"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -153,7 +153,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("school")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium text-[15px] cursor-pointer transition-colors ${
             activeTab === "school"
-              ? "bg-[#1b3428] text-white border-[#1b3428]"
+              ? "bg-[#103f91] text-white border-[#103f91]"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -167,7 +167,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("general")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium text-[15px] cursor-pointer transition-colors ${
             activeTab === "general"
-              ? "bg-[#1b3428] text-white border-[#1b3428]"
+              ? "bg-[#103f91] text-white border-[#103f91]"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -303,7 +303,7 @@ function ContactFormsArea() {
                           onClick={() => toggleCourse(c.title)}
                           className={`rounded-full px-[12px] py-[6px] border text-[13px] font-medium cursor-pointer transition-colors ${
                             active
-                              ? "bg-[#1b3428] text-white border-[#1b3428]"
+                              ? "bg-[#103f91] text-white border-[#103f91]"
                               : "bg-[#f4f0e5] text-[#14261d] border-[rgba(20,38,29,0.14)] hover:border-[#14261d]"
                           }`}
                         >
@@ -543,7 +543,7 @@ export function ContactPageClient() {
                     key={office.label}
                     className="rounded-[16px] bg-white border border-[rgba(20,38,29,0.16)] p-[16px] flex flex-col gap-[4px]"
                   >
-                    <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#497e64]">
+                    <span className="text-[13px] font-semibold uppercase tracking-[0.06em] fp-gradient-text-readable">
                       {office.label}
                     </span>
                     <p className="bp-body text-[14px] text-[#14261d] m-0">

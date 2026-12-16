@@ -47,7 +47,7 @@ export function Footer() {
   return (
     <footer
       className="relative w-full overflow-hidden pt-[80px] md:pt-[100px] xl:pt-[130px] pb-[28px]"
-      style={{ backgroundColor: "#1b3428" }}
+      style={{ backgroundColor: "#103f91" }}
     >
       {/* Decorative botanical wave SVG */}
       <img

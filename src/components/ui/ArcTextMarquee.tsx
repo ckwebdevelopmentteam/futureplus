@@ -62,7 +62,7 @@ function extendPath(
 
 export function ArcTextMarquee({
   text = ARC_TICKER_TEXT,
-  bgColor = "#497e64",
+  bgColor = "#0866f5",
   textColor = "#f4f0e5",
   duration = 120,
   className = "",

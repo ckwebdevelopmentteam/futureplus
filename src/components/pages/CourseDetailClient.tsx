@@ -163,7 +163,7 @@ export function CourseDetailClient({
             <RevealOnScroll delay={0.18} className="lg:col-span-5">
               <div
                 className="rounded-[24px] p-[28px] md:p-[36px] text-[#f4f0e5] flex flex-col justify-between gap-[24px] h-full"
-                style={{ backgroundColor: "#1b3428" }}
+                style={{ backgroundColor: "#103f91" }}
               >
                 <div className="flex flex-col gap-[16px]">
                   <PillBadge text="Why This Field Matters" bg="#d6e59a" />

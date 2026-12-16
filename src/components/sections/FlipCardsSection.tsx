@@ -102,7 +102,7 @@ export function FlipCardsSection() {
                         {card.front}
                       </p>
 
-                      <span className="bp-body-medium text-[14px] text-[#497e64] inline-flex items-center gap-[6px]">
+                      <span className="bp-body-medium text-[14px] fp-gradient-text-readable inline-flex items-center gap-[6px]">
                         Tap to turn it around ↻
                       </span>
                     </div>

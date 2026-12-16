@@ -260,7 +260,7 @@ export function HomePageClient() {
             <RevealOnScroll delay={0.22}>
               <h2 className="bp-h3-lead m-0">
                 Why should children wait until college to{" "}
-                <span className="text-[#497e64]">discover their future?</span>
+                <span className="fp-gradient-text-readable">discover their future?</span>
               </h2>
             </RevealOnScroll>
             <RevealOnScroll delay={0.28} className="max-w-[700px]">
@@ -273,7 +273,7 @@ export function HomePageClient() {
               </p>
             </RevealOnScroll>
             <RevealOnScroll delay={0.32} className="flex flex-wrap justify-center gap-[12px]">
-              <TactileButton href="/parents" variant="white">
+              <TactileButton href="/parents" variant="primary">
                 For Parents
               </TactileButton>
               <TactileButton href="/about" variant="gray">
@@ -287,7 +287,7 @@ export function HomePageClient() {
             <RevealOnScroll
               delay={0.3}
               className="flex flex-col justify-between rounded-[20px] p-[24px] md:p-[36px] xl:p-[48px] gap-[40px]"
-              style={{ backgroundColor: "#1b3428" }}
+              style={{ backgroundColor: "#103f91" }}
             >
               <div className="flex flex-col gap-[28px] md:gap-[34px]">
                 <div className="flex items-center justify-between gap-[20px] pb-[14px] border-b border-white/10">
@@ -371,7 +371,7 @@ export function HomePageClient() {
           <RevealOnScroll delay={0.2}>
             <p className="bp-card-title text-center text-[#14261d] m-0 max-w-[780px] mx-auto">
               We cannot predict every child&apos;s future.{" "}
-              <span className="text-[#497e64]">
+              <span className="fp-gradient-text-readable">
                 But we can give every child more opportunities to prepare for it.
               </span>
             </p>
@@ -433,7 +433,7 @@ export function HomePageClient() {
                     </div>
 
                     <div className="flex flex-col gap-[8px] flex-1">
-                      <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#497e64]">
+                      <span className="text-[12px] font-semibold uppercase tracking-[0.06em] fp-gradient-text-readable">
                         {stage.eyebrow}
                       </span>
                       <div className="flex flex-wrap items-baseline gap-x-[8px]">
@@ -477,7 +477,7 @@ export function HomePageClient() {
                 <PillBadge text={BASIC_FOUNDATION_PROGRAMME.durationSub} bg="#ffffff" />
                 <h3 className="bp-card-title-lg text-[#14261d] m-0 text-[26px] md:text-[34px]">
                   {BASIC_FOUNDATION_PROGRAMME.title} —{" "}
-                  <span className="text-[#497e64]">
+                  <span className="fp-gradient-text-readable">
                     {BASIC_FOUNDATION_PROGRAMME.subtitle}
                   </span>
                 </h3>
@@ -667,10 +667,10 @@ export function HomePageClient() {
             {/* Principals / Schools Card */}
             <RevealOnScroll delay={0.35}>
               <div
-                className="rounded-[24px] p-[28px] md:p-[40px] border border-[#497e64] flex flex-col justify-between gap-[24px] h-full text-[#f4f0e5]"
+                className="rounded-[24px] p-[28px] md:p-[40px] border border-[#315ba4] flex flex-col justify-between gap-[24px] h-full text-[#f4f0e5]"
                 style={{
-                  backgroundColor: "#1b3428",
-                  boxShadow: "4px 6px 0px 0px #497e64",
+                  backgroundColor: "#103f91",
+                  boxShadow: "4px 6px 0px 0px #315ba4",
                 }}
               >
                 <div className="flex flex-col gap-[14px]">

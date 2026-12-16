@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, MessageCircle, Send, X } from "lucide-react";
+import { ArrowUpRight, Send, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { COURSES, buildWhatsAppUrl } from "@/data/site-data";
 import { assistantReply, type AssistantLanguage, type AssistantTopic } from "@/lib/assistant";
@@ -68,12 +69,22 @@ export function FloatingAssistant() {
     <>
       <button
         type="button"
+        aria-label="Open Future+ chat"
         aria-haspopup="dialog"
         aria-controls="futureplus-assistant"
         onClick={() => dialog.current?.showModal()}
-        className="fixed right-4 bottom-[4.8rem] z-50 inline-flex min-h-12 items-center gap-2 rounded-full border border-[#14261d] bg-[#1b3428] px-4 text-sm font-bold text-white shadow-[0px_4px_0px_0px_#14261d] hover:bg-[#14261d] md:right-6 md:bottom-[5.6rem]"
+        className={styles.launcher}
       >
-        <MessageCircle size={20} aria-hidden="true" /> Ask Future+
+        <span className={styles.invitation} aria-hidden="true">
+          <span className={styles.invitationTitle}>Curious about Future+?</span>
+          <span className={styles.invitationText}>
+            <span>Ask me about courses</span>{" "}
+            <span>and free guidance.</span>
+          </span>
+        </span>
+        <span className={styles.teacher}>
+          <Image src="/teachercartoon.jpg" alt="" width={667} height={1000} />
+        </span>
       </button>
 
       <dialog id="futureplus-assistant" ref={dialog} aria-labelledby="assistant-title" className={styles.dialog}>
@@ -96,7 +107,7 @@ export function FloatingAssistant() {
             <div className="flex flex-wrap gap-2">
               {PROMPTS.map((prompt) => (
                 <button key={prompt.topic} type="button" disabled={pending}
-                  className="rounded-full border border-[#14261d]/20 bg-white px-3 py-2 text-sm font-semibold text-[#1b3428] hover:border-[#497e64] disabled:opacity-60"
+                  className="rounded-full border border-[#14261d]/20 bg-white px-3 py-2 text-sm font-semibold text-[#103f91] hover:border-[#315ba4] disabled:opacity-60"
                   onClick={() => setExchanges((items) => [...items, { question: prompt[language], reply: assistantReply(prompt.topic, language) }])}>
                   {prompt[language]}
                 </button>
@@ -108,7 +119,7 @@ export function FloatingAssistant() {
                   <p className="m-0 max-w-[90%] justify-self-end rounded-2xl bg-[#e6f0ea] px-3 py-2 text-sm break-words">{message}</p>
                   <div className="max-w-[96%] rounded-2xl bg-white px-3 py-2 text-sm">
                     {reply?.text ?? (ml ? "ഉത്തരം തയ്യാറാക്കുന്നു…" : "Finding an answer…")}
-                    {reply?.href && <Link href={reply.href} onClick={() => dialog.current?.close()} className="mt-2 block font-semibold text-[#1b3428] underline underline-offset-4">{reply.label}</Link>}
+                    {reply?.href && <Link href={reply.href} onClick={() => dialog.current?.close()} className="mt-2 block font-semibold text-[#103f91] underline underline-offset-4">{reply.label}</Link>}
                   </div>
                 </div>
               ))}
@@ -120,7 +131,7 @@ export function FloatingAssistant() {
                 aria-label={ml ? "നിങ്ങളുടെ ചോദ്യം" : "Your question"} placeholder={ml ? "ഒരു ചോദ്യം ചോദിക്കൂ" : "Type a question"}
                 className="min-w-0 flex-1 rounded-xl border border-[#14261d]/25 px-3 py-2 text-base" />
               <button type="submit" aria-label={ml ? "ചോദ്യം അയക്കുക" : "Send question"} disabled={pending || !question.trim()}
-                className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#1b3428] text-white disabled:opacity-50">
+                className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#103f91] text-white disabled:opacity-50">
                 <Send size={17} aria-hidden="true" />
               </button>
             </div>
@@ -128,7 +139,7 @@ export function FloatingAssistant() {
               {ml ? "ചോദ്യത്തിൽ വ്യക്തിഗത വിവരങ്ങൾ ചേർക്കരുത്." : "Please leave personal details out of the chat."}
             </p>
             <a href={whatsapp} target="_blank" rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#1b3428] underline underline-offset-4">
+              className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#103f91] underline underline-offset-4">
               {ml ? "വാട്ട്‌സ്ആപ്പിൽ ബന്ധപ്പെടുക" : "Talk to our team on WhatsApp"} <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </form>

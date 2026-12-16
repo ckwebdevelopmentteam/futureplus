@@ -171,7 +171,7 @@ export function AboutPageClient() {
                     {stage.step}
                   </div>
                   <div className="flex flex-col gap-[6px]">
-                    <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#497e64]">
+                    <span className="text-[12px] font-semibold uppercase tracking-[0.06em] fp-gradient-text-readable">
                       {stage.eyebrow}
                     </span>
                     <h3 className="bp-card-title text-[#14261d] m-0">
@@ -206,7 +206,7 @@ export function AboutPageClient() {
             {OFFICES.map((office) => (
               <RevealOnScroll key={office.label} delay={0.22}>
                 <div className="rounded-[20px] bg-white border border-[rgba(20,38,29,0.16)] p-[24px] h-full flex flex-col gap-[8px]">
-                  <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#497e64]">
+                  <span className="text-[13px] font-semibold uppercase tracking-[0.06em] fp-gradient-text-readable">
                     {office.label}
                   </span>
                   <p className="bp-body m-0 text-[#14261d]">

@@ -71,7 +71,7 @@ export function FoundersMissionSection({
                     </div>
                   </div>
 
-                  <blockquote className="rounded-[16px] bg-[#f4f0e5] p-[18px] border-l-4 border-[#497e64] m-0">
+                  <blockquote className="rounded-[16px] bg-[#f4f0e5] p-[18px] border-l-4 border-[#0866f5] m-0">
                     <p className="bp-card-title text-[20px] text-[#14261d] m-0 leading-[1.3]">
                       “{founder.quoteHighlight}”
                     </p>
@@ -129,13 +129,13 @@ export function FoundersMissionSection({
         <RevealOnScroll delay={0.35}>
           <div
             className="rounded-[28px] p-[28px] md:p-[48px] xl:p-[56px] text-[#f4f0e5] grid grid-cols-1 lg:grid-cols-12 gap-[32px] items-center"
-            style={{ backgroundColor: "#1b3428" }}
+            style={{ backgroundColor: "#103f91" }}
           >
             <div className="lg:col-span-5 flex flex-col gap-[18px]">
               <PillBadge text={NATIONAL_MISSION.eyebrow} bg="#d6e59a" />
               <h2 className="font-display font-bold text-[42px] md:text-[62px] leading-[1.02] tracking-[-0.05em] m-0 text-[#f4f0e5]">
                 We Make India{" "}
-                <span className="text-[#FF9933]">No. 1</span>
+                <span className="block whitespace-nowrap text-[#FF9933]">No. 1</span>
               </h2>
               <p className="font-display font-medium text-[20px] text-[#d6e59a] m-0">
                 {NATIONAL_MISSION.tagline}

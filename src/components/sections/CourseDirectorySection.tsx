@@ -74,7 +74,7 @@ export function CourseDirectorySection({
             className="flex flex-col lg:flex-row lg:items-end justify-between gap-[24px]"
           >
             <div className="flex flex-col gap-[12px] max-w-[760px]">
-              <span className="bp-body-medium text-[#497e64] uppercase tracking-[0.06em] text-[13px]">
+              <span className="bp-body-medium fp-gradient-text-readable uppercase tracking-[0.06em] text-[13px]">
                 15 Industry Foundations
               </span>
               <h2 className="bp-h2 m-0 flex flex-wrap items-center gap-x-[12px] gap-y-1">
@@ -112,7 +112,7 @@ export function CourseDirectorySection({
               onClick={() => setSelectedTrack("all")}
               className={`rounded-full px-[18px] py-[9px] border bp-body-medium text-[14px] md:text-[15px] transition-colors cursor-pointer ${
                 selectedTrack === "all"
-                  ? "bg-[#1b3428] text-white border-[#1b3428]"
+                  ? "bg-[#103f91] text-white border-[#103f91]"
                   : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
               }`}
             >
@@ -129,7 +129,7 @@ export function CourseDirectorySection({
                   onClick={() => setSelectedTrack(track.id)}
                   className={`rounded-full px-[18px] py-[9px] border bp-body-medium text-[14px] md:text-[15px] transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#1b3428] text-white border-[#1b3428]"
+                      ? "bg-[#103f91] text-white border-[#103f91]"
                       : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
                   }`}
                 >

@@ -84,7 +84,7 @@ export function Navbar() {
               onClick={() => setOpen((prev) => !prev)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="xl:hidden w-[44px] h-[44px] rounded-full bg-[#1b3428] border border-[#497e64] flex flex-col items-center justify-center gap-[6px] cursor-pointer relative"
+              className="xl:hidden w-[44px] h-[44px] rounded-full bg-[#103f91] border border-[#315ba4] flex flex-col items-center justify-center gap-[6px] cursor-pointer relative"
             >
               <motion.span
                 animate={open ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}
