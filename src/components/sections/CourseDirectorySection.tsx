@@ -5,7 +5,6 @@ import {
   COURSE_TRACKS,
   CourseItem,
   COURSES,
-  SITE_CONFIG,
   TrackId,
 } from "@/data/site-data";
 import { RevealOnScroll } from "../motion/MotionPrimitives";
@@ -64,7 +63,7 @@ export function CourseDirectorySection({
   return (
     <section
       id="all-courses"
-      className="w-full py-[80px] md:py-[100px] xl:py-[140px]"
+      className="w-full pt-[80px] pb-[64px] md:pt-[100px] md:pb-[80px] xl:pt-[140px] xl:pb-[100px]"
       style={{ backgroundColor: bgColor }}
     >
       <div className="bp-container flex flex-col gap-[36px] md:gap-[48px]">
@@ -202,14 +201,6 @@ export function CourseDirectorySection({
             )}
           </div>
         )}
-
-        {/* Required Statistical Disclaimer */}
-        <p
-          className="bp-body text-[14px] m-0 max-w-[820px]"
-          style={{ color: "#45564b" }}
-        >
-          {SITE_CONFIG.disclaimer}
-        </p>
       </div>
     </section>
   );
