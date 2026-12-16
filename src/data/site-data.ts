@@ -82,6 +82,11 @@ export interface StemKitItem {
   badgeText: string;
   highlights: string[];
   image: string;
+  topImage: string;
+  spineBg: string;
+  boxWidth: number;
+  boxHeight: number;
+  boxDepth: number;
   cardBg: string;
   accentBorder: string;
 }
@@ -309,9 +314,8 @@ export const COURSES: CourseItem[] = [
     iconName: "chip",
     cardBg: "#c9e0f2",
     accentBorder: "#5488b2",
-    cardImage: "/images/futureplus/school_ai.jpg",
-    cardImagePosition: "object-[50%_20%]",
-    heroImage: "/images/futureplus/school_ai.jpg",
+    cardImage: "/images/futureplus/courses/ai-tech.jpg",
+    heroImage: "/images/futureplus/courses/ai-tech.jpg",
     bigStat: "$632B",
     bigCaption: "World AI spending by 2028",
     indiaFact: "AI market expected to pass $17 billion by 2027",
@@ -342,9 +346,8 @@ export const COURSES: CourseItem[] = [
     iconName: "rocket",
     cardBg: "#c9e0f2",
     accentBorder: "#5488b2",
-    cardImage: "/images/futureplus/school_planet.jpg",
-    cardImagePosition: "object-[50%_15%]",
-    heroImage: "/images/futureplus/school_planet.jpg",
+    cardImage: "/images/futureplus/courses/space-rockets.jpg",
+    heroImage: "/images/futureplus/courses/space-rockets.jpg",
     bigStat: "$613B",
     bigCaption: "World space economy (2024)",
     indiaFact: "$8.4 billion space economy, target $44 billion by 2033",
@@ -597,8 +600,8 @@ export const COURSES: CourseItem[] = [
     iconName: "exam",
     cardBg: "#f6d7e8",
     accentBorder: "#be8fa9",
-    cardImage: "/images/vgU03L1EVIQs7yRk2TT7xLUsrU.jpg",
-    heroImage: "/images/SvD1bnjktLvnBuYfC2hBIX6cXzM.jpg",
+    cardImage: "/images/futureplus/courses/entrance-exam.jpg",
+    heroImage: "/images/futureplus/courses/entrance-exam.jpg",
     bigStat: "$14.8B",
     bigCaption: "India's test-prep market",
     indiaFact:
@@ -631,9 +634,8 @@ export const COURSES: CourseItem[] = [
     iconName: "ship",
     cardBg: "#f6d7e8",
     accentBorder: "#be8fa9",
-    cardImage: "/images/futureplus/c_navy2.jpg",
-    cardImagePosition: "object-top",
-    heroImage: "/images/futureplus/c_navy2.jpg",
+    cardImage: "/images/futureplus/courses/indian-navy.jpg",
+    heroImage: "/images/futureplus/courses/indian-navy.jpg",
     bigStat: "95%",
     bigCaption: "of India's trade moves by sea",
     indiaFact:
@@ -666,9 +668,8 @@ export const COURSES: CourseItem[] = [
     iconName: "shield",
     cardBg: "#f6d7e8",
     accentBorder: "#be8fa9",
-    cardImage: "/images/futureplus/c_nda2.jpg",
-    cardImagePosition: "object-[50%_8%]",
-    heroImage: "/images/futureplus/c_nda2.jpg",
+    cardImage: "/images/futureplus/courses/explore-defence.jpg",
+    heroImage: "/images/futureplus/courses/explore-defence.jpg",
     bigStat: "₹7.85L Cr",
     bigCaption: "India's defence budget 2026-27",
     indiaFact: "₹7.85 lakh crore defence budget (2026-27)",
@@ -956,6 +957,11 @@ export const STEM_KITS: StemKitItem[] = [
       "Sustainable material",
     ],
     image: "/images/futureplus/stem_front_rocket.jpg",
+    topImage: "/images/futureplus/stem_top_rocket.jpg",
+    spineBg: "#064093",
+    boxWidth: 166,
+    boxHeight: 212,
+    boxDepth: 50,
     cardBg: "#c9e0f2",
     accentBorder: "#5488b2",
   },
@@ -970,6 +976,11 @@ export const STEM_KITS: StemKitItem[] = [
       "Sustainable material",
     ],
     image: "/images/futureplus/stem_front_plane.jpg",
+    topImage: "/images/futureplus/stem_top_plane.jpg",
+    spineBg: "#064dab",
+    boxWidth: 212,
+    boxHeight: 165,
+    boxDepth: 50,
     cardBg: "#f9d8c0",
     accentBorder: "#ba9275",
   },
@@ -985,6 +996,11 @@ export const STEM_KITS: StemKitItem[] = [
       "Ages 10+",
     ],
     image: "/images/futureplus/stem_front_scope.jpg",
+    topImage: "/images/futureplus/stem_top_scope.jpg",
+    spineBg: "#0f68c2",
+    boxWidth: 212,
+    boxHeight: 164,
+    boxDepth: 49,
     cardBg: "#d6e59a",
     accentBorder: "#a0af64",
   },
