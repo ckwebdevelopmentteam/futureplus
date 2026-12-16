@@ -171,7 +171,7 @@ export function ParentsPageClient() {
       <FlipCardsSection />
 
       {/* 4. PARENTS CLOSING CALLOUT + FAQS */}
-      <section className="w-full pt-[80px] bg-[#f4f0e5]">
+      <section className="w-full pt-[80px] pb-7 bg-[#f4f0e5]">
         <div className="bp-container text-center max-w-[820px] mx-auto flex flex-col items-center gap-[18px]">
           <RevealOnScroll delay={0.18}>
             <h2 className="bp-h2 m-0 text-[36px] md:text-[56px]">

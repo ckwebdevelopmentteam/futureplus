@@ -189,7 +189,7 @@ export function CourseDirectorySection({
           <div className="flex flex-col gap-[36px] md:gap-[44px]">
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-[24px] lg:gap-x-[32px] gap-y-[44px]">
               {displayedCourses.map((course) => (
-                <CourseCard key={course.slug} course={course} surface={bgColor} />
+                <CourseCard key={course.slug} course={course} />
               ))}
             </div>
 
@@ -215,13 +215,9 @@ export function CourseDirectorySection({
   );
 }
 
-export function CourseCard({
-  course,
-  surface = "#f4f0e5",
-}: {
-  course: CourseItem;
-  surface?: string;
-}) {
+export function CourseCard({ course }: { course: CourseItem }) {
+  const track = COURSE_TRACKS.find(({ id }) => id === course.trackId);
+
   return (
     <NotchedProjectCard
       href={`/courses/${course.slug}`}
@@ -231,12 +227,14 @@ export function CourseCard({
       imageAlt={course.title}
       imageClassName={course.cardImagePosition}
       badge={`${course.number} · ${course.shortName}`}
-      surface={surface}
       accent="#e8722c"
       accentForeground="#ffffff"
-      tags={[course.trackLabel, "4 live classes · 1 month"]}
+      tags={[
+        { label: course.trackLabel, backgroundColor: track?.cardBg, borderColor: track?.accentBorder },
+        { label: "4 live classes · 1 month" },
+      ]}
       statSlot={
-        <div className="rounded-[18px] bg-[#faf8f2] border border-[rgba(20,38,29,0.12)] px-4 py-3.5 transition-colors duration-300 group-hover:border-[rgba(232,114,44,0.35)]">
+        <div className="rounded-[18px] bg-[#eaf1ff] border border-[#103f91]/15 px-4 py-3.5 transition-colors duration-300 group-hover:border-[#103f91]/35">
           <div className="flex items-baseline justify-between gap-2 flex-wrap">
             <span className="font-display font-bold text-[22px] leading-none text-[#14261d]">
               {course.bigStat}

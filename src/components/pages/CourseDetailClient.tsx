@@ -273,7 +273,7 @@ export function CourseDetailClient({
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[24px] gap-y-[38px]">
                 {relatedCourses.map((rc) => (
-                  <CourseCard key={rc.slug} course={rc} surface="#eae4d3" />
+                  <CourseCard key={rc.slug} course={rc} />
                 ))}
               </div>
             </div>

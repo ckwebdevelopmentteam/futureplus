@@ -20,7 +20,7 @@ export interface NotchedProjectCardProps {
   imageAlt?: string;
   /** Pill at the top of the cover */
   badge?: string;
-  tags?: string[];
+  tags?: { label: string; backgroundColor?: string; borderColor?: string }[];
   /** Optional sleek stat/meta block below description */
   statSlot?: React.ReactNode;
   /** Optional product screen layered over the cover photo */
@@ -28,7 +28,7 @@ export interface NotchedProjectCardProps {
   /** Dark wash between the photo and the screen, 0 to 1 */
   dim?: number;
   monochrome?: boolean;
-  /** Surface color behind the card so the filleted notch blends seamlessly */
+  /** Surface color shared by the card and the filleted notch */
   surface?: string;
   /** Arrow disc fill on hover */
   accent?: string;
@@ -38,7 +38,7 @@ export interface NotchedProjectCardProps {
   className?: string;
 }
 
-const DISC = 64;
+const DISC = 52;
 const BLOCK = 80;
 const FILLET = 28;
 
@@ -54,7 +54,7 @@ export function NotchedProjectCard({
   screen,
   dim = screen ? 0.45 : 0,
   monochrome = false,
-  surface = "#f4f0e5",
+  surface = "#faf8f2",
   accent = "#e8722c",
   accentForeground = "#ffffff",
   imageClassName,
@@ -67,8 +67,9 @@ export function NotchedProjectCard({
   return (
     <Link
       href={href}
+      style={{ backgroundColor: surface }}
       className={cn(
-        "group flex h-full flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-[#0866F5] focus-visible:ring-offset-4",
+        "group flex h-full flex-col rounded-[28px] border border-[#14261d]/12 outline-none focus-visible:ring-2 focus-visible:ring-[#0866F5] focus-visible:ring-offset-4",
         className
       )}
     >
@@ -112,14 +113,14 @@ export function NotchedProjectCard({
           )}
         </div>
 
-        {/* Bottom-right filleted notch cutout in exact page surface colour */}
+        {/* Bottom-right filleted notch cutout in the card surface colour */}
         <div
           aria-hidden
           className="absolute bottom-0 right-0 pointer-events-none"
           style={{
             width: BLOCK,
             height: BLOCK,
-            borderTopLeftRadius: BLOCK - DISC / 2,
+            borderTopLeftRadius: 48,
             background: surface,
           }}
         />
@@ -145,7 +146,7 @@ export function NotchedProjectCard({
         {/* Arrow disc nested inside the notch */}
         <span
           aria-hidden
-          className="notched-arrow-disc absolute bottom-0 right-0 flex items-center justify-center rounded-full border border-[rgba(20,38,29,0.16)] bg-[#faf8f2] text-[#14261d] shadow-[0_2px_10px_rgba(20,38,29,0.06)] transition-[background-color,color,transform,border-color] duration-300 group-hover:scale-105 group-hover:bg-[var(--card-accent)] group-hover:text-[var(--card-accent-fg)] group-hover:border-[var(--card-accent)]"
+          className="notched-arrow-disc absolute bottom-2 right-2.5 flex items-center justify-center rounded-full border border-[rgba(20,38,29,0.16)] bg-[#faf8f2] text-[#14261d] shadow-[0_2px_10px_rgba(20,38,29,0.06)] transition-[background-color,color,transform,border-color] duration-300 group-hover:scale-105 group-hover:bg-[var(--card-accent)] group-hover:text-[var(--card-accent-fg)] group-hover:border-[var(--card-accent)]"
           style={
             {
               width: DISC,
@@ -160,7 +161,7 @@ export function NotchedProjectCard({
       </div>
 
       {/* Text Content */}
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col px-4 pb-5 sm:px-5">
         <h3 className="mt-5 mb-0 font-display text-[22px] md:text-[24px] font-semibold leading-[1.2] tracking-[-0.04em] text-[#14261d] group-hover:text-[#e8722c] transition-colors">
           {title}
         </h3>
@@ -176,12 +177,13 @@ export function NotchedProjectCard({
 
             {tags.length > 0 && (
               <ul className="list-none m-0 p-0 flex flex-wrap gap-2">
-                {tags.map((t, i) => (
+                {tags.map(({ label, backgroundColor, borderColor }) => (
                   <li
-                    key={`${t}-${i}`}
-                    className="rounded-full bg-[#faf8f2] border border-[rgba(20,38,29,0.12)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#14261d]"
+                    key={label}
+                    style={{ backgroundColor, borderColor }}
+                    className="rounded-full bg-white border border-[rgba(20,38,29,0.12)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#14261d]"
                   >
-                    {t}
+                    {label}
                   </li>
                 ))}
               </ul>
