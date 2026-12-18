@@ -29,7 +29,7 @@ export function FaqSection({
           delay={0.2}
           className="flex flex-col items-center text-center gap-[14px]"
         >
-          {badgeText && <PillBadge text={badgeText} bg="#f6d7e8" />}
+          {badgeText && <PillBadge text={badgeText} bg="#f0c9df" />}
           <h2 className="bp-h2 text-center m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
             {headingPrefix.map((word, idx) => (
               <span key={idx}>{word}</span>

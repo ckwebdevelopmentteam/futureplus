@@ -24,7 +24,7 @@ export function SchoolsPageClient() {
               <AppearOnMount delay={0.15} y={30}>
                 <PillBadge
                   text="For School Principals & Management"
-                  bg="#d6e59a"
+                  bg="#cddd8b"
                 />
               </AppearOnMount>
 
@@ -96,7 +96,7 @@ export function SchoolsPageClient() {
             <RevealOnScroll delay={0.18} className="lg:col-span-7">
               <div className="rounded-[24px] bg-white border border-[rgba(20,38,29,0.2)] p-[26px] md:p-[40px] flex flex-col justify-between gap-[24px] h-full">
                 <div className="flex flex-col gap-[14px]">
-                  <PillBadge text="Imagine what your school can offer" bg="#f6d7e8" />
+                  <PillBadge text="Imagine what your school can offer" bg="#f0c9df" />
                   <h2 className="bp-card-title-lg text-[#14261d] m-0 text-[28px] md:text-[36px]">
                     Why This Matters to Your School
                   </h2>
@@ -134,7 +134,7 @@ export function SchoolsPageClient() {
                 style={{ backgroundColor: "#103f91" }}
               >
                 <div className="flex flex-col gap-[16px]">
-                  <PillBadge text="A message to principals" bg="#d6e59a" />
+                  <PillBadge text="A message to principals" bg="#cddd8b" />
                   <h2 className="bp-card-title-lg text-[#f4f0e5] m-0 text-[26px] md:text-[32px]">
                     Your Responsibility Is Bigger Than Today&apos;s Education.
                   </h2>
@@ -167,7 +167,7 @@ export function SchoolsPageClient() {
 
           {/* 3. FULL 10-FIELD SCHOOL PARTNERSHIP FORM */}
           <RevealOnScroll delay={0.2}>
-            <SchoolEnquiryForm bgColor="#c9e0f2" />
+            <SchoolEnquiryForm bgColor="#bcd7ec" />
           </RevealOnScroll>
         </div>
       </section>

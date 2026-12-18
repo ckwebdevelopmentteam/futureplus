@@ -99,7 +99,7 @@ export function FoundersMissionSection({
 
         {/* Our Team Editorial Card */}
         <RevealOnScroll delay={0.28}>
-          <div className="rounded-[24px] bg-[#c9e0f2] border border-[#5488b2] p-[22px] md:p-[36px] grid grid-cols-1 lg:grid-cols-12 gap-[28px] lg:gap-[44px] items-center shadow-[4px_6px_0px_0px_#5488b2]">
+          <div className="rounded-[24px] bg-[#bcd7ec] border border-[#5488b2] p-[22px] md:p-[36px] grid grid-cols-1 lg:grid-cols-12 gap-[28px] lg:gap-[44px] items-center shadow-[4px_6px_0px_0px_#5488b2]">
             <div className="lg:col-span-6 rounded-[18px] overflow-hidden border border-[rgba(20,38,29,0.16)] bg-white">
               <img
                 src={TEAM_SHOWCASE.image}
@@ -135,7 +135,7 @@ export function FoundersMissionSection({
             style={{ backgroundColor: "#103f91" }}
           >
             <div className="lg:col-span-5 flex flex-col gap-[18px]">
-              <PillBadge text={NATIONAL_MISSION.eyebrow} bg="#d6e59a" />
+              <PillBadge text={NATIONAL_MISSION.eyebrow} bg="#cddd8b" />
               <h2 className="font-display font-bold text-[42px] md:text-[62px] leading-[1.02] tracking-[-0.05em] m-0 text-[#f4f0e5]">
                 We Make India{" "}
                 <span className="block whitespace-nowrap text-[#FF9933]">No. 1</span>

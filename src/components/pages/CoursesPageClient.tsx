@@ -93,7 +93,7 @@ export function CoursesPageClient() {
       >
         <div className="bp-container">
           <RevealOnScroll delay={0.2}>
-            <div className="rounded-[24px] bg-[#f6d7e8] border border-[#be8fa9] p-[24px] md:p-[40px] flex flex-col lg:flex-row lg:items-center justify-between gap-[24px]">
+            <div className="rounded-[24px] bg-[#f0c9df] border border-[#be8fa9] p-[24px] md:p-[40px] flex flex-col lg:flex-row lg:items-center justify-between gap-[24px]">
               <div className="flex flex-col gap-[10px] max-w-[760px]">
                 <PillBadge text={BASIC_FOUNDATION_PROGRAMME.durationSub} bg="#ffffff" />
                 <h2 className="bp-card-title-lg text-[#14261d] m-0">

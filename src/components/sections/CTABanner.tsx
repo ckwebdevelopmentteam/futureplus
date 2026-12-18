@@ -15,7 +15,7 @@ export function CTABanner({ variant = "home", courseTitle }: CTABannerProps) {
   return (
     <section
       className="relative w-full overflow-hidden py-[80px] md:py-[120px] xl:py-[150px]"
-      style={{ backgroundColor: "#f9d8c0" }}
+      style={{ backgroundColor: "#f5ccb0" }}
     >
       {/* Background decorative illustrations matching BrightPath */}
       {variant === "home" && (
@@ -100,7 +100,7 @@ export function CTABanner({ variant = "home", courseTitle }: CTABannerProps) {
                       ? "School Education + Future Education"
                       : "Start Early. Discover More. Build India's Future."
                 }
-                bg={variant === "home" ? "#ffffff" : "#f6d7e8"}
+                bg={variant === "home" ? "#ffffff" : "#f0c9df"}
               />
             </RevealOnScroll>
 
@@ -182,7 +182,7 @@ export function CTABanner({ variant = "home", courseTitle }: CTABannerProps) {
                 <div className="rounded-[20px] bg-[#f4f0e5] border border-[rgba(20,38,29,0.12)] px-[20px] md:px-[30px] py-[20px] flex flex-col md:flex-row items-center justify-between gap-[20px] md:gap-[24px]">
                   <div className="flex items-center gap-[16px] md:gap-[20px] flex-1 w-full">
                     <div
-                      className="w-[46px] h-[46px] md:w-[60px] md:h-[60px] rounded-[12px] bg-[#f6d7e8] border border-[#be8fa9] flex items-center justify-center shrink-0"
+                      className="w-[46px] h-[46px] md:w-[60px] md:h-[60px] rounded-[12px] bg-[#f0c9df] border border-[#be8fa9] flex items-center justify-center shrink-0"
                       style={{ boxShadow: "3px 4px 0px 0px #be8fa9" }}
                     >
                       <img

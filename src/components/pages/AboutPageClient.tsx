@@ -1,10 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowUpRight, Compass, MapPin, Video, Waypoints } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import {
+  FOUNDERS,
   OFFICES,
   PATHWAY_STAGES,
   SITE_CONFIG,
+  STEM_KITS,
 } from "@/data/site-data";
 import {
   AnimatedStat,
@@ -24,28 +29,57 @@ const ABOUT_COUNTERS = [
   {
     value: "15",
     label: "Industry foundations to explore",
-    bg: "#c9e0f2",
+    bg: "#bcd7ec",
     accent: "#5488b2",
   },
   {
     value: "5–10",
     label: "Built for school Classes 5–10",
-    bg: "#d6e59a",
+    bg: "#cddd8b",
     accent: "#a0af64",
   },
   {
     value: "4",
     label: "Progressive pathway stages",
-    bg: "#f6d7e8",
+    bg: "#f0c9df",
     accent: "#be8fa9",
   },
   {
     value: "4 Classes",
     label: "1-month Basic Foundation Discovery",
-    bg: "#f9d8c0",
+    bg: "#f5ccb0",
     accent: "#ba9275",
   },
 ];
+
+const FIRST_MONTH_STEPS = [
+  {
+    icon: Compass,
+    title: "Pick a field to explore",
+    description:
+      "Try Space, Satellites & Rockets, or choose another of our 15 foundations. If your child is unsure, free Future+ Scanning can help you decide where to start.",
+  },
+  {
+    icon: Video,
+    title: "Attend four live online classes",
+    description:
+      "Students meet once a week for 60 minutes. In the space course, they explore how rockets launch, what satellites do, and how India’s space missions work.",
+  },
+  {
+    icon: Waypoints,
+    title: "Choose what to explore next",
+    description:
+      "At the end of the month, ask what your child wants to learn more about. They can look into a deeper foundation or try another subject.",
+  },
+];
+
+const OFFICE_ACCENTS = [
+  { bg: "#bcd7ec", border: "#5488b2" },
+  { bg: "#cddd8b", border: "#a0af64" },
+  { bg: "#f0c9df", border: "#be8fa9" },
+];
+
+const telescope = STEM_KITS.find((kit) => kit.id === "telescope");
 
 export function AboutPageClient() {
   return (
@@ -59,38 +93,29 @@ export function AboutPageClient() {
           <div className="max-w-[920px] w-full flex flex-col items-center gap-[22px] md:gap-[28px] pb-[20px]">
             <AppearOnMount delay={0.15} y={30}>
               <PillBadge
-                text={`About ${SITE_CONFIG.name} · ${SITE_CONFIG.parentOrg}`}
+                text="Live online learning · Classes 5–10"
                 bg="#ffffff"
               />
             </AppearOnMount>
 
             <AppearOnMount delay={0.28} y={30}>
-              <h1 className="bp-h1 m-0 flex flex-wrap items-center justify-center gap-x-[14px] md:gap-x-[20px] gap-y-1">
-                <span>Every</span>
-                <span>Child</span>
-                <span>Has</span>
-                <HighlightWord>Potential</HighlightWord>
+              <h1 className="bp-h1 m-0 flex flex-col items-center gap-[8px]">
+                <span>{SITE_CONFIG.name}</span>
+                <span className="flex flex-wrap items-center justify-center gap-x-[14px] md:gap-x-[20px]">
+                  <span>Explore What’s</span>
+                  <HighlightWord>Possible.</HighlightWord>
+                </span>
               </h1>
             </AppearOnMount>
 
             <AppearOnMount
               delay={0.36}
               y={30}
-              className="max-w-[700px] flex flex-col gap-[12px]"
+              className="max-w-[680px]"
             >
               <p className="bp-body m-0" style={{ color: "#45564b" }}>
-                The world is changing rapidly, creating new industries, careers
-                and possibilities for the next generation. Future+ Foundery aims
-                to connect school education with the opportunities of tomorrow.
-              </p>
-              <p className="bp-body m-0" style={{ color: "#45564b" }}>
-                Our progressive learning journey takes students from{" "}
-                <strong className="text-[#14261d]">
-                  Discovery to Foundation, Advanced Learning and Real Industry
-                  Learning
-                </strong>{" "}
-                — contributing to a generation of curious, confident and
-                future-ready young Indians.
+                Give your child the chance to explore AI, space, aviation,
+                business and other fields while they are still in school.
               </p>
             </AppearOnMount>
 
@@ -114,9 +139,35 @@ export function AboutPageClient() {
         <WaveDivider variant="default" />
       </section>
 
-      {/* 2. COUNTERS */}
-      <section className="w-full py-[70px] md:py-[90px] xl:py-[120px] bg-[#f4f0e5]">
-        <div className="bp-container">
+      <section aria-labelledby="about-story" className="w-full bg-[#f4f0e5] py-[64px] md:py-[88px] xl:py-[108px]">
+        <div className="bp-container flex flex-col gap-[36px] md:gap-[50px]">
+          <div className="grid items-center gap-[28px] lg:grid-cols-2 lg:gap-[56px]">
+            <RevealOnScroll className="flex flex-col items-start gap-[14px]">
+              <PillBadge text="Why we started Future+" bg="#f0c9df" />
+              <h2 id="about-story" className="bp-h2 m-0">Give children time to explore before they choose.</h2>
+              <p className="bp-body m-0 text-[#45564b]">
+                School gives children an academic foundation. We started Future+
+                Foundery to give them a chance to try fields they might otherwise
+                discover only when it is time to choose what to study next.
+              </p>
+              <p className="bp-body m-0 text-[#45564b]">
+                That purpose guides our live online courses and school partnerships.
+                We want children to start with something they are curious about and
+                build on the interests they discover along the way.
+              </p>
+            </RevealOnScroll>
+            <RevealOnScroll delay={0.12}>
+              <figure className="m-0 rounded-[24px] bg-[#103f91] px-[24px] py-[30px] text-white md:px-[38px] md:py-[40px]">
+                <blockquote className="bp-card-title-lg m-0 text-white">
+                  “{FOUNDERS[0].quoteHighlight}”
+                </blockquote>
+                <figcaption className="bp-body-medium mt-[18px] text-[#d6e59a]">
+                  {FOUNDERS[0].name}, Founder
+                </figcaption>
+              </figure>
+            </RevealOnScroll>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[24px] md:gap-[30px]">
             {ABOUT_COUNTERS.map((stat, idx) => (
               <RevealOnScroll key={stat.label} delay={0.18 + idx * 0.08}>
@@ -146,7 +197,7 @@ export function AboutPageClient() {
       {/* 3. PROGRESSIVE LEARNING JOURNEY */}
       <section
         className="w-full py-[80px] md:py-[100px] xl:py-[130px]"
-        style={{ backgroundColor: "#c9e0f2" }}
+        style={{ backgroundColor: "#bcd7ec" }}
       >
         <div className="bp-container flex flex-col gap-[40px] md:gap-[50px]">
           <RevealOnScroll delay={0.18} className="text-center max-w-[820px] mx-auto">
@@ -180,6 +231,9 @@ export function AboutPageClient() {
                     <p className="bp-body text-[15px] m-0" style={{ color: "#45564b" }}>
                       {stage.description}
                     </p>
+                    <p className="bp-body-medium m-0 mt-2 text-[14px] text-[#103f91]">
+                      {stage.suffix.replace(/^— /, "")}
+                    </p>
                   </div>
                 </div>
               </RevealOnScroll>
@@ -188,33 +242,102 @@ export function AboutPageClient() {
         </div>
       </section>
 
-      {/* 4. FOUNDERS & NATIONAL MISSION */}
+      <section aria-labelledby="about-first-month" className="w-full bg-[#eef2d9] py-[64px] md:py-[88px] xl:py-[108px]">
+        <div className="bp-container grid items-center gap-[30px] lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:gap-[64px]">
+          <RevealOnScroll className="flex flex-col items-start gap-[16px]">
+            <h2 id="about-first-month" className="bp-h2 m-0">Your Child’s First Month</h2>
+            <p className="bp-body m-0 max-w-[470px] text-[#45564b]">
+              Basic Foundation gives students in Classes 5–10 a month to try
+              one subject. No previous experience is needed.
+            </p>
+            <div className="flex flex-wrap items-center gap-[14px]">
+              <TactileButton href="/contact?type=scanning" variant="primary">
+                Book Free Future+ Scanning
+              </TactileButton>
+              <Link href="/courses/space-satellites-and-rockets" className="bp-body-medium inline-flex items-center gap-1 text-[#103f91] underline underline-offset-4">
+                See the space course <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          </RevealOnScroll>
+          <RevealOnScroll delay={0.12}>
+            <ol className="m-0 list-none divide-y divide-[#14261d]/15 rounded-[24px] border border-[#a0af64] bg-white px-[20px] shadow-[4px_5px_0_#a0af64] md:px-[30px]" role="list">
+              {FIRST_MONTH_STEPS.map(({ icon: Icon, title, description }) => (
+                <li key={title} className="flex items-start gap-[14px] py-[20px] md:gap-[20px] md:py-[24px]">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-[#e9efcf] text-[#14261d]">
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="bp-card-title m-0">{title}</h3>
+                    <p className="bp-body m-0 mt-2 text-[#45564b]">{description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </RevealOnScroll>
+        </div>
+      </section>
+
       <FoundersMissionSection bgColor="#f4f0e5" />
 
-      {/* 5. OUR PRESENCE ACROSS INDIA */}
+      <section aria-labelledby="about-in-action" className="w-full bg-[#bcd7ec] py-[64px] md:py-[88px]">
+        <div className="bp-container grid items-center gap-[28px] lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:gap-[60px]">
+          <RevealOnScroll className="flex flex-col items-start gap-[14px]">
+            <PillBadge text="Sample STEM activity · Ages 10+" bg="#ffffff" />
+            <h2 id="about-in-action" className="bp-h2 m-0">Future+ in Action</h2>
+            <h3 className="bp-card-title-lg m-0">Build a telescope and compare what you see.</h3>
+            <p className="bp-body m-0 max-w-[540px] text-[#45564b]">
+              Assemble the Future+ telescope kit, then pick a distant object.
+              Look at it with and without the telescope and sketch a detail you
+              can see more clearly through the lens.
+            </p>
+            <TactileButton href="/#stem-kits" variant="white">
+              Explore the STEM kits
+            </TactileButton>
+          </RevealOnScroll>
+          {telescope && (
+            <RevealOnScroll delay={0.12} className="flex justify-center">
+              <Image src={telescope.image} alt="Future+ Foundery DIY telescope kit packaging" width={640} height={495} className="h-auto w-full max-w-[490px] rounded-[20px] border border-[#5488b2] shadow-[5px_6px_0_#5488b2]" />
+            </RevealOnScroll>
+          )}
+        </div>
+      </section>
+
       <section
-        className="w-full py-[70px] md:py-[90px]"
+        aria-labelledby="about-offices"
+        className="w-full py-[64px] md:py-[88px] xl:py-[108px]"
         style={{ backgroundColor: "#eae4d3" }}
       >
-        <div className="bp-container flex flex-col gap-[32px]">
+        <div className="bp-container flex flex-col gap-[30px] md:gap-[36px]">
           <RevealOnScroll delay={0.18}>
-            <h2 className="bp-card-title-lg text-[#14261d] m-0 text-[28px] md:text-[36px]">
-              Regional Offices Across India
+            <h2 id="about-offices" className="bp-h2 m-0 text-[#14261d]">
+              Our Offices Across India
             </h2>
           </RevealOnScroll>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[22px]">
-            {OFFICES.map((office) => (
-              <RevealOnScroll key={office.label} delay={0.22}>
-                <div className="rounded-[20px] bg-white border border-[rgba(20,38,29,0.16)] p-[24px] h-full flex flex-col gap-[8px]">
-                  <span className="text-[13px] font-semibold uppercase tracking-[0.06em] fp-gradient-text-readable">
-                    {office.label}
-                  </span>
-                  <p className="bp-body m-0 text-[#14261d]">
-                    {office.streetLines.join(", ")}
-                  </p>
-                </div>
-              </RevealOnScroll>
-            ))}
+          <div className="grid grid-cols-1 gap-[22px] md:grid-cols-2 lg:grid-cols-3">
+            {OFFICES.map((office, index) => {
+              const accent = OFFICE_ACCENTS[index % OFFICE_ACCENTS.length];
+              const mapQuery = encodeURIComponent(office.streetLines.join(", "));
+
+              return (
+                <RevealOnScroll key={office.label} delay={0.15 + index * 0.07}>
+                  <article className="flex h-full flex-col rounded-[24px] border bg-white p-[24px] md:p-[28px]" style={{ borderColor: accent.border, boxShadow: `4px 5px 0 ${accent.border}` }}>
+                    <span className="grid h-12 w-12 place-items-center rounded-[14px] text-[#14261d]" style={{ backgroundColor: accent.bg }}>
+                      <MapPin size={23} aria-hidden="true" />
+                    </span>
+                    <p className="m-0 mt-[16px] text-[13px] font-semibold uppercase tracking-[0.06em] text-[#103f91]">{office.label}</p>
+                    <h3 className="bp-card-title-lg m-0 mt-1">{office.city}</h3>
+                    <address className="bp-body m-0 mt-[14px] flex-1 not-italic text-[#45564b]">
+                      {office.streetLines.map((line) => (
+                        <span key={line} className="block">{line}</span>
+                      ))}
+                    </address>
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} aria-label={`Get directions to the ${office.city} office`} className="bp-body-medium mt-[18px] inline-flex items-center justify-between gap-2 border-t border-[#14261d]/15 pt-[14px] text-[#103f91] hover:underline">
+                      Get directions <ArrowUpRight size={18} aria-hidden="true" />
+                    </a>
+                  </article>
+                </RevealOnScroll>
+              );
+            })}
           </div>
         </div>
       </section>

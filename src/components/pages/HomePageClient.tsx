@@ -42,7 +42,7 @@ export function HomePageClient() {
         <div className="bp-container flex flex-col items-center text-center">
           <div className="max-w-[920px] w-full flex flex-col items-center gap-[22px] md:gap-[28px]">
             <AppearOnMount delay={0.15} y={30}>
-              <PillBadge text={SITE_CONFIG.classesBadge} bg="#f6d7e8" />
+              <PillBadge text={SITE_CONFIG.classesBadge} bg="#f0c9df" />
             </AppearOnMount>
 
             <AppearOnMount delay={0.28} y={30}>
@@ -469,7 +469,7 @@ export function HomePageClient() {
             <div
               className="rounded-[24px] p-[24px] md:p-[40px] border border-[#be8fa9] flex flex-col lg:flex-row lg:items-center justify-between gap-[30px]"
               style={{
-                backgroundColor: "#f6d7e8",
+                backgroundColor: "#f0c9df",
                 boxShadow: "4px 6px 0px 0px #be8fa9",
               }}
             >
@@ -527,7 +527,7 @@ export function HomePageClient() {
       <section
         id="scanning"
         className="w-full py-[80px] md:py-[100px] xl:py-[140px]"
-        style={{ backgroundColor: "#d6e59a" }}
+        style={{ backgroundColor: "#cddd8b" }}
       >
         <div className="bp-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[70px] items-center">
@@ -639,7 +639,7 @@ export function HomePageClient() {
               <div
                 className="rounded-[24px] p-[28px] md:p-[40px] border border-[#5488b2] flex flex-col justify-between gap-[24px] h-full"
                 style={{
-                  backgroundColor: "#c9e0f2",
+                  backgroundColor: "#bcd7ec",
                   boxShadow: "4px 6px 0px 0px #5488b2",
                 }}
               >
@@ -674,7 +674,7 @@ export function HomePageClient() {
                 }}
               >
                 <div className="flex flex-col gap-[14px]">
-                  <PillBadge text="For School Principals & Management" bg="#d6e59a" />
+                  <PillBadge text="For School Principals & Management" bg="#cddd8b" />
                   <h3 className="bp-card-title-lg text-[#f4f0e5] m-0 text-[28px] md:text-[34px]">
                     Dear Schools, Your “Yes” Could Become a Part of History.
                   </h3>

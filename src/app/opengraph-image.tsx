@@ -67,7 +67,7 @@ export default function OpenGraphImage() {
 
           <div
             style={{
-              backgroundColor: "#f6d7e8",
+              backgroundColor: "#f0c9df",
               border: "2px solid #be8fa9",
               borderRadius: "999px",
               padding: "10px 22px",

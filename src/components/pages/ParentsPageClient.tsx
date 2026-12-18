@@ -26,7 +26,7 @@ export function ParentsPageClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] items-center">
             <div className="lg:col-span-7 flex flex-col gap-[22px] md:gap-[28px]">
               <AppearOnMount delay={0.15} y={30}>
-                <PillBadge text="For Parents · Classes 5–10" bg="#f6d7e8" />
+                <PillBadge text="For Parents · Classes 5–10" bg="#f0c9df" />
               </AppearOnMount>
 
               <AppearOnMount delay={0.25} y={30}>
@@ -127,7 +127,7 @@ export function ParentsPageClient() {
             <div
               className="rounded-[24px] p-[28px] md:p-[44px] border border-[#be8fa9] grid grid-cols-1 lg:grid-cols-12 gap-[28px] items-center"
               style={{
-                backgroundColor: "#f6d7e8",
+                backgroundColor: "#f0c9df",
                 boxShadow: "4px 6px 0px 0px #be8fa9",
               }}
             >

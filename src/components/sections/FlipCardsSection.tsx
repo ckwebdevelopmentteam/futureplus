@@ -18,7 +18,7 @@ export function FlipCardsSection() {
   return (
     <section
       className="w-full py-[80px] md:py-[100px] xl:py-[140px]"
-      style={{ backgroundColor: "#c9e0f2" }}
+      style={{ backgroundColor: "#bcd7ec" }}
     >
       <div className="bp-container flex flex-col gap-[40px] md:gap-[56px]">
         {/* Header + Equation Badge */}

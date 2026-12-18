@@ -43,10 +43,10 @@ const GENERAL_TYPES = [
 ];
 
 const PROCESS_COLORS = [
-  { bg: "#c9e0f2", border: "#5488b2", shadow: "4px 4px 0px 0px #5488b2" },
-  { bg: "#d6e59a", border: "#a0af64", shadow: "4px 4px 0px 0px #a0af64" },
-  { bg: "#f6d7e8", border: "#be8fa9", shadow: "4px 4px 0px 0px #be8fa9" },
-  { bg: "#f9d8c0", border: "#ba9275", shadow: "4px 4px 0px 0px #ba9275" },
+  { bg: "#bcd7ec", border: "#5488b2", shadow: "4px 4px 0px 0px #5488b2" },
+  { bg: "#cddd8b", border: "#a0af64", shadow: "4px 4px 0px 0px #a0af64" },
+  { bg: "#f0c9df", border: "#be8fa9", shadow: "4px 4px 0px 0px #be8fa9" },
+  { bg: "#f5ccb0", border: "#ba9275", shadow: "4px 4px 0px 0px #ba9275" },
 ];
 
 function ContactFormsArea() {
@@ -179,7 +179,7 @@ function ContactFormsArea() {
       {activeTab === "parent" && (
         <div
           className="rounded-[24px] p-[22px] md:p-[40px] border border-[rgba(20,38,29,0.16)]"
-          style={{ backgroundColor: "#c9e0f2" }}
+          style={{ backgroundColor: "#bcd7ec" }}
         >
           <div className="flex flex-col gap-[24px]">
             <div className="flex flex-col gap-[6px]">
@@ -196,7 +196,7 @@ function ContactFormsArea() {
                 transition={FRAMER_TWEEN}
                 className="rounded-[18px] bg-[#f4f0e5] border border-[rgba(20,38,29,0.15)] p-[24px] md:p-[30px] flex flex-col gap-[16px]"
               >
-                <PillBadge text="Details ready" bg="#d6e59a" />
+                <PillBadge text="Details ready" bg="#cddd8b" />
                 <h3 className="bp-card-title text-[#14261d] m-0">
                   Thank you! Your enquiry for {studentName} ({currentClass}) is
                   ready.
@@ -328,7 +328,7 @@ function ContactFormsArea() {
       {activeTab === "general" && (
         <div
           className="rounded-[24px] p-[22px] md:p-[40px] border border-[#a0af64]"
-          style={{ backgroundColor: "#d6e59a" }}
+          style={{ backgroundColor: "#cddd8b" }}
         >
           <div className="flex flex-col gap-[24px]">
             <div className="flex flex-col gap-[6px]">
@@ -345,7 +345,7 @@ function ContactFormsArea() {
                 transition={FRAMER_TWEEN}
                 className="rounded-[18px] bg-[#f4f0e5] border border-[rgba(20,38,29,0.15)] p-[24px] md:p-[30px] flex flex-col gap-[16px]"
               >
-                <PillBadge text="Session details ready" bg="#c9e0f2" />
+                <PillBadge text="Session details ready" bg="#bcd7ec" />
                 <h3 className="bp-card-title text-[#14261d] m-0">
                   Thank you, {genName}! We&apos;ve prepared your {genType} request.
                 </h3>
@@ -441,7 +441,7 @@ function ContactFormsArea() {
       )}
 
       {/* Tab Panel 3: SCHOOL PARTNERSHIP */}
-      {activeTab === "school" && <SchoolEnquiryForm bgColor="#f6d7e8" />}
+      {activeTab === "school" && <SchoolEnquiryForm bgColor="#f0c9df" />}
     </div>
   );
 }
@@ -457,7 +457,7 @@ export function ContactPageClient() {
             <div className="lg:col-span-5 flex flex-col gap-[32px]">
               <div className="flex flex-col gap-[18px]">
                 <AppearOnMount delay={0.15} y={30}>
-                  <PillBadge text="Contact & enquiries" bg="#f6d7e8" />
+                  <PillBadge text="Contact & enquiries" bg="#f0c9df" />
                 </AppearOnMount>
 
                 <AppearOnMount delay={0.25} y={30}>
@@ -485,7 +485,7 @@ export function ContactPageClient() {
                   <div
                     className="w-[46px] h-[46px] rounded-[10px] border flex items-center justify-center shrink-0"
                     style={{
-                      backgroundColor: "#c9e0f2",
+                      backgroundColor: "#bcd7ec",
                       borderColor: "#5488b2",
                       boxShadow: "3px 4px 0px 0px #5488b2",
                     }}
@@ -511,7 +511,7 @@ export function ContactPageClient() {
                   <div
                     className="w-[46px] h-[46px] rounded-[10px] border flex items-center justify-center shrink-0"
                     style={{
-                      backgroundColor: "#d6e59a",
+                      backgroundColor: "#cddd8b",
                       borderColor: "#a0af64",
                       boxShadow: "3px 4px 0px 0px #a0af64",
                     }}

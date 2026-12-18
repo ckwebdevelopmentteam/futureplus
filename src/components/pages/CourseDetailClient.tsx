@@ -12,10 +12,10 @@ import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
 
 const FORMAT_BADGES = [
-  { value: "4 classes", label: "in this course", bg: "#c9e0f2", accent: "#5488b2" },
-  { value: "Online", label: "live learning", bg: "#d6e59a", accent: "#a0af64" },
-  { value: "Classes 5–10", label: "who it is for", bg: "#f6d7e8", accent: "#be8fa9" },
-  { value: "Beginner", label: "no experience needed", bg: "#f9d8c0", accent: "#ba9275" },
+  { value: "4 classes", label: "in this course", bg: "#bcd7ec", accent: "#5488b2" },
+  { value: "Online", label: "live learning", bg: "#cddd8b", accent: "#a0af64" },
+  { value: "Classes 5–10", label: "who it is for", bg: "#f0c9df", accent: "#be8fa9" },
+  { value: "Beginner", label: "no experience needed", bg: "#f5ccb0", accent: "#ba9275" },
 ];
 
 export function CourseDetailClient({
@@ -166,7 +166,7 @@ export function CourseDetailClient({
                 style={{ backgroundColor: "#103f91" }}
               >
                 <div className="flex flex-col gap-[16px]">
-                  <PillBadge text="Why This Field Matters" bg="#d6e59a" />
+                  <PillBadge text="Why This Field Matters" bg="#cddd8b" />
                   <div>
                     <span className="font-display font-bold text-[48px] md:text-[64px] leading-none text-[#f4f0e5]">
                       {course.bigStat}

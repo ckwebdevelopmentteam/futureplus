@@ -7,7 +7,7 @@ import { FRAMER_TWEEN } from "../motion/MotionPrimitives";
 import { PillBadge } from "../ui/PillBadge";
 import { TactileButton } from "../ui/TactileButton";
 
-export function SchoolEnquiryForm({ bgColor = "#c9e0f2" }: { bgColor?: string }) {
+export function SchoolEnquiryForm({ bgColor = "#bcd7ec" }: { bgColor?: string }) {
   const [schoolName, setSchoolName] = useState("");
   const [repName, setRepName] = useState("");
   const [designation, setDesignation] = useState("");
@@ -62,7 +62,7 @@ export function SchoolEnquiryForm({ bgColor = "#c9e0f2" }: { bgColor?: string })
             transition={FRAMER_TWEEN}
             className="rounded-[18px] bg-[#f4f0e5] border border-[rgba(20,38,29,0.16)] p-[24px] md:p-[32px] flex flex-col gap-[16px]"
           >
-            <PillBadge text="Partnership enquiry saved" bg="#d6e59a" />
+            <PillBadge text="Partnership enquiry saved" bg="#cddd8b" />
             <h3 className="bp-card-title text-[#14261d] m-0">
               Thank you, {repName}! We have prepared your request for{" "}
               {schoolName}.

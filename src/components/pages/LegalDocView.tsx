@@ -9,7 +9,7 @@ export function LegalDocView({ doc }: { doc: LegalDocumentData }) {
     <section className="w-full pt-[100px] md:pt-[130px] xl:pt-[146px] pb-[80px] md:pb-[120px] bg-[#f4f0e5]">
       <div className="bp-container max-w-[900px]">
         <AppearOnMount delay={0.15} y={30} className="flex flex-col gap-[18px]">
-          <PillBadge text={doc.badge} bg="#f6d7e8" />
+          <PillBadge text={doc.badge} bg="#f0c9df" />
           <h1 className="bp-h1 m-0">{doc.title}</h1>
           <p className="bp-body m-0" style={{ color: "#45564b" }}>
             Questions? Write to{" "}
