@@ -30,6 +30,7 @@ interface AppearProps {
  * Matches Framer's __framer__appearAnimationsContent on-mount stagger
  * (used for above-the-fold Hero elements).
  */
+
 export function AppearOnMount({
   children,
   delay = 0.2,

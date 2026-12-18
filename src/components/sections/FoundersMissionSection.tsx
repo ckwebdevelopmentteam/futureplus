@@ -34,19 +34,27 @@ export function FoundersMissionSection({
           </p>
         </RevealOnScroll>
 
-        {/* 2 Editorial Portrait + Quote Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] md:gap-[32px]">
-          {FOUNDERS.map((founder, idx) => (
-            <RevealOnScroll key={founder.name} delay={0.22 + idx * 0.12}>
-              <div
-                className="rounded-[24px] bg-white border border-[rgba(20,38,29,0.2)] p-[24px] md:p-[34px] flex flex-col justify-between gap-[24px] h-full"
-                style={{ boxShadow: `4px 6px 0px 0px ${founder.accent}` }}
-              >
-                <div className="flex flex-col gap-[20px]">
-                  {/* Founder Portrait Frame + Role */}
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-[18px]">
+        {/* Founder Cards */}
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-[24px] md:gap-[32px]">
+          {FOUNDERS.map((founder, idx) => {
+            const quoteBelowPortrait = idx === 1;
+            const quote = (
+              <blockquote className="rounded-[16px] bg-[#f4f0e5] p-[18px] border-l-4 border-[#0866f5] m-0">
+                <p className="bp-card-title text-[20px] text-[#14261d] m-0 leading-[1.3]">
+                  “{founder.quoteHighlight}”
+                </p>
+              </blockquote>
+            );
+
+            return (
+              <RevealOnScroll key={founder.name} delay={0.22 + idx * 0.12}>
+                <div
+                  className="rounded-[24px] bg-white border border-[rgba(20,38,29,0.2)] p-[24px] md:p-[34px] flex flex-col gap-[20px] h-full"
+                  style={{ boxShadow: `4px 6px 0px 0px ${founder.accent}` }}
+                >
+                  <div className="grid items-start gap-[24px] sm:grid-cols-[176px_minmax(0,1fr)] xl:grid-cols-[192px_minmax(0,1fr)] 2xl:grid-cols-[208px_minmax(0,1fr)]">
                     <div
-                      className="w-[116px] h-[116px] md:w-[132px] md:h-[132px] rounded-[20px] border overflow-hidden shrink-0 flex items-end justify-center pt-[8px]"
+                      className="mx-auto w-full max-w-[192px] aspect-square overflow-hidden rounded-[20px] border pt-[8px] sm:max-w-none"
                       style={{
                         backgroundColor: founder.badgeBg,
                         borderColor: founder.accent,
@@ -60,38 +68,33 @@ export function FoundersMissionSection({
                       />
                     </div>
 
-                    <div className="flex flex-col gap-[8px] items-start">
+                    <div className="flex flex-col gap-[12px]">
                       <PillBadge text={founder.label} bg={founder.badgeBg} />
-                      <h3 className="bp-card-title-lg text-[#14261d] m-0">
-                        {founder.name}
-                      </h3>
-                      <p className="bp-body text-[15px] text-[#45564b] m-0">
-                        {founder.role}
-                      </p>
+                      <div className="flex flex-col gap-[4px]">
+                        <h3 className="bp-card-title-lg text-[#14261d] m-0">
+                          {founder.name}
+                        </h3>
+                        <p className="bp-body text-[15px] text-[#45564b] m-0">
+                          {founder.role}
+                        </p>
+                      </div>
+                      {!quoteBelowPortrait && quote}
                     </div>
                   </div>
 
-                  <blockquote className="rounded-[16px] bg-[#f4f0e5] p-[18px] border-l-4 border-[#0866f5] m-0">
-                    <p className="bp-card-title text-[20px] text-[#14261d] m-0 leading-[1.3]">
-                      “{founder.quoteHighlight}”
-                    </p>
-                  </blockquote>
+                  {quoteBelowPortrait && quote}
 
                   <div className="flex flex-col gap-[12px]">
                     {founder.paragraphs.map((p, pIdx) => (
-                      <p
-                        key={pIdx}
-                        className="bp-body m-0"
-                        style={{ color: "#45564b" }}
-                      >
+                      <p key={pIdx} className="bp-body m-0" style={{ color: "#45564b" }}>
                         {p}
                       </p>
                     ))}
                   </div>
                 </div>
-              </div>
-            </RevealOnScroll>
-          ))}
+              </RevealOnScroll>
+            );
+          })}
         </div>
 
         {/* Our Team Editorial Card */}
