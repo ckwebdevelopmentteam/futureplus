@@ -4,7 +4,6 @@ import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { FloatingAssistant } from "@/components/ui/FloatingAssistant";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { OFFICES, SITE_CONFIG } from "@/data/site-data";
 
@@ -103,7 +102,6 @@ export default function RootLayout({
           <main className="flex-1 flex flex-col">{children}</main>
           <Footer />
           <FloatingWhatsApp />
-          <FloatingAssistant />
         </div>
       </body>
     </html>
