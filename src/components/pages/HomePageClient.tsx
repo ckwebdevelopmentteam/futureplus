@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import {
   BASIC_FOUNDATION_PROGRAMME,
   COURSE_TRACKS,
@@ -12,6 +13,7 @@ import {
   SITE_CONFIG,
   WHY_START_EARLY_PILLARS,
   courseDirectoryHref,
+  type TrackId,
 } from "@/data/site-data";
 import {
   AnimatedStat,
@@ -19,7 +21,6 @@ import {
   RevealOnScroll,
 } from "@/components/motion/MotionPrimitives";
 import { ArcTextMarquee } from "@/components/ui/ArcTextMarquee";
-import { CourseIcon } from "@/components/ui/CourseIcon";
 import { HighlightWord } from "@/components/ui/HighlightWord";
 import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
@@ -31,6 +32,13 @@ import { FlipCardsSection } from "@/components/sections/FlipCardsSection";
 import { FoundersMissionSection } from "@/components/sections/FoundersMissionSection";
 import { PartnerSchoolsMarquee } from "@/components/sections/PartnerSchoolsMarquee";
 import { StemKitsSection } from "@/components/sections/StemKitsSection";
+
+const trackSummaries: Record<TrackId, string> = {
+  technology: "Explore AI art, smart technology, rockets, and satellites.",
+  business: "Try a business pitch, digital storytelling, or online marketing.",
+  skills: "Practise faster mental maths or try English, French, or German.",
+  careers: "Explore aviation, the Indian Navy, defence pathways, and public service.",
+};
 
 export function HomePageClient() {
   return (
@@ -173,60 +181,21 @@ export function HomePageClient() {
             </TactileButton>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-[24px] md:gap-[30px]">
-            {COURSE_TRACKS.map((track, idx) => (
-              <RevealOnScroll key={track.id} delay={0.25 + idx * 0.12}>
-                <Link
-                  href={courseDirectoryHref(track.id)}
-                  className="flex flex-col rounded-[16px] overflow-hidden p-[18px] md:p-[20px] h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
-                  style={{ backgroundColor: track.cardBg }}
-                >
-                  <div className="flex flex-col justify-between pb-[22px]">
-                    <div className="flex items-start justify-between gap-2">
-                      <div
-                        className="w-[46px] h-[46px] rounded-[10px] pt-[1px] pl-[1px] flex items-start justify-start shrink-0"
-                        style={{ backgroundColor: track.accentShadow }}
-                      >
-                        <div className="w-[42px] h-[42px] rounded-[9px] bg-white flex items-center justify-center">
-                          <CourseIcon
-                            name={track.iconName}
-                            className="w-[20px] h-[20px]"
-                          />
-                        </div>
-                      </div>
-                      <span className="inline-flex rounded-full bg-white/85 px-[10px] py-[3px] text-[12px] font-semibold text-[#14261d]">
-                        {track.courseCountLabel}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-col gap-[8px] pt-[18px]">
-                      <h3 className="bp-card-title-lg text-[#14261d] m-0 leading-[1.15]">
-                        {track.title}
-                      </h3>
-                      <p
-                        className="bp-body m-0 line-clamp-3 text-[15px]"
-                        style={{ color: "#45564b" }}
-                      >
-                        {track.description}
-                      </p>
-                      <span className="text-[13px] font-semibold text-[#14261d] pt-[4px]">
-                        {track.headlineMetric}
-                      </span>
-                    </div>
-                  </div>
-
-                  <Image
-                    src={track.cardImage}
-                    alt=""
-                    width={870}
-                    height={600}
-                    className="mt-auto h-auto w-full shrink-0 rounded-[10px]"
-                  />
-                  <span className="bp-body-medium mt-4 inline-flex items-center gap-2 text-secondary underline underline-offset-4">
-                    View courses <span aria-hidden="true">→</span>
-                  </span>
-                </Link>
-              </RevealOnScroll>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {COURSE_TRACKS.map((track) => (
+              <Link
+                key={track.id}
+                href={courseDirectoryHref(track.id)}
+                style={{ backgroundColor: track.cardBg }}
+                className="group flex flex-col rounded-[20px] p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary md:p-5"
+              >
+                <Image src={track.cardImage} alt="" width={870} height={600} className="h-auto w-full rounded-xl" />
+                <h3 className="bp-card-title mt-4 mb-0 font-semibold">{track.title}</h3>
+                <p className="mt-2 mb-4 text-[15px] leading-relaxed text-[#34453b]">{trackSummaries[track.id]}</p>
+                <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#402063] group-hover:underline">
+                  {track.courseCountLabel} <ArrowRight size={15} aria-hidden="true" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>
