@@ -72,7 +72,7 @@ export function ParentsPageClient() {
             <AppearOnMount delay={0.32} y={30} className="lg:col-span-5">
               <div className="rounded-[24px] overflow-hidden aspect-[4/4.4] w-full shadow-sm">
                 <img
-                  src={SITE_ASSETS.heroRight}
+                  src={SITE_ASSETS.parentsHero}
                   alt="Parent and child exploring learning opportunities together"
                   className="w-full h-full object-cover"
                 />

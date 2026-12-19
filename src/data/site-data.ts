@@ -102,9 +102,10 @@ export const SITE_ASSETS = {
   logoOfficial: "/images/futureplus/logo.png",
   sparkle: "/images/AKsn6ZsWzZYFuQbOLWjDXQOBfU.svg",
   underline: "/images/JrJVDghR4XSfM4fEkVG4YlBTu0E.svg",
-  heroLeft: "/images/futureplus/early_girl.jpg",
-  heroCenter: "/images/futureplus/early_duo.jpg",
-  heroRight: "/images/futureplus/drone.jpg",
+  heroLeft: "/images/futureplus/hero/student-at-laptop.webp",
+  heroCenter: "/images/futureplus/hero/robotics-team.webp",
+  heroRight: "/images/futureplus/hero/student-at-microscope.webp",
+  parentsHero: "/images/futureplus/drone.jpg",
   heroSmiley: "/images/aA8bUrKmf4GfJNsY0xEjF5I75gs.svg",
   heroClover: "/images/AfZGN6DSouiNYotVm1vb4TQpbl8.svg",
   counterImage: "/images/futureplus/school_yes.jpg",
@@ -230,7 +231,7 @@ export const COURSE_TRACKS: CourseTrackMeta[] = [
     accentBorder: "#5488b2",
     accentShadow: "#5488b2",
     iconName: "chip",
-    cardImage: "/images/futureplus/school_ai.jpg",
+    cardImage: "/images/futureplus/tracks/technology.webp",
   },
   {
     id: "business",
@@ -244,7 +245,7 @@ export const COURSE_TRACKS: CourseTrackMeta[] = [
     accentBorder: "#ba9275",
     accentShadow: "#ba9275",
     iconName: "biz",
-    cardImage: "/images/2cA7usphZJ3x8tZnp6UntkxZXg.jpg",
+    cardImage: "/images/futureplus/tracks/business.webp",
   },
   {
     id: "skills",
@@ -258,7 +259,7 @@ export const COURSE_TRACKS: CourseTrackMeta[] = [
     accentBorder: "#a0af64",
     accentShadow: "#a0af64",
     iconName: "globe",
-    cardImage: "/images/8iAgcYrLcrHe4KWZAxR1z0L58.jpg",
+    cardImage: "/images/futureplus/tracks/skills.webp",
   },
   {
     id: "careers",
@@ -272,7 +273,7 @@ export const COURSE_TRACKS: CourseTrackMeta[] = [
     accentBorder: "#be8fa9",
     accentShadow: "#be8fa9",
     iconName: "plane",
-    cardImage: "/images/futureplus/c_navy2.jpg",
+    cardImage: "/images/futureplus/tracks/careers.webp",
   },
 ];
 

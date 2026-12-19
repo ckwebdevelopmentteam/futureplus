@@ -1,7 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   BASIC_FOUNDATION_PROGRAMME,
   COURSE_TRACKS,
@@ -16,7 +16,6 @@ import {
 import {
   AnimatedStat,
   AppearOnMount,
-  FRAMER_TWEEN,
   RevealOnScroll,
 } from "@/components/motion/MotionPrimitives";
 import { ArcTextMarquee } from "@/components/ui/ArcTextMarquee";
@@ -32,8 +31,6 @@ import { FlipCardsSection } from "@/components/sections/FlipCardsSection";
 import { FoundersMissionSection } from "@/components/sections/FoundersMissionSection";
 import { PartnerSchoolsMarquee } from "@/components/sections/PartnerSchoolsMarquee";
 import { StemKitsSection } from "@/components/sections/StemKitsSection";
-
-const MotionLink = motion.create(Link);
 
 export function HomePageClient() {
   return (
@@ -96,7 +93,7 @@ export function HomePageClient() {
                   <div className="rounded-[20px] overflow-hidden aspect-[259/313] -rotate-[5deg] md:-rotate-[4deg] shadow-sm">
                     <img
                       src={SITE_ASSETS.heroLeft}
-                      alt="School student exploring future-ready topics online"
+                      alt="Student working on a laptop in a classroom"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -108,7 +105,7 @@ export function HomePageClient() {
                 <div className="w-[min(56vw,15rem)] md:w-full md:max-w-[370px] rounded-[20px] overflow-hidden aspect-[553/662] -rotate-[4deg] shadow-md">
                   <img
                     src={SITE_ASSETS.heroCenter}
-                    alt="Two students holding their books"
+                    alt="Students assembling a robotics project together"
                     fetchPriority="high"
                     className="w-full h-full object-cover"
                   />
@@ -127,7 +124,7 @@ export function HomePageClient() {
                   <div className="rounded-[20px] overflow-hidden aspect-[259/313] rotate-[4deg] shadow-sm">
                     <img
                       src={SITE_ASSETS.heroRight}
-                      alt="Parent and child discovering interests together"
+                      alt="Student looking through a microscope"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -179,11 +176,9 @@ export function HomePageClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-[24px] md:gap-[30px]">
             {COURSE_TRACKS.map((track, idx) => (
               <RevealOnScroll key={track.id} delay={0.25 + idx * 0.12}>
-                <MotionLink
+                <Link
                   href={courseDirectoryHref(track.id)}
-                  initial="rest"
-                  whileHover="hover"
-                  className="group flex flex-col justify-between rounded-[16px] overflow-hidden p-[18px] md:p-[20px] h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+                  className="flex flex-col rounded-[16px] overflow-hidden p-[18px] md:p-[20px] h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
                   style={{ backgroundColor: track.cardBg }}
                 >
                   <div className="flex flex-col justify-between pb-[22px]">
@@ -220,22 +215,17 @@ export function HomePageClient() {
                     </div>
                   </div>
 
-                  <div className="relative rounded-[10px] overflow-hidden w-full aspect-[1.45/1]">
-                    <motion.img
-                      src={track.cardImage}
-                      alt={track.title}
-                      variants={{
-                        rest: { scale: 1 },
-                        hover: { scale: 1.06 },
-                      }}
-                      transition={FRAMER_TWEEN}
-                      className="w-full h-full object-cover rounded-[10px]"
-                    />
-                  </div>
+                  <Image
+                    src={track.cardImage}
+                    alt=""
+                    width={870}
+                    height={600}
+                    className="mt-auto h-auto w-full shrink-0 rounded-[10px]"
+                  />
                   <span className="bp-body-medium mt-4 inline-flex items-center gap-2 text-secondary underline underline-offset-4">
                     View courses <span aria-hidden="true">→</span>
                   </span>
-                </MotionLink>
+                </Link>
               </RevealOnScroll>
             ))}
           </div>
