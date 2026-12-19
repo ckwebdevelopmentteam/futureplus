@@ -269,11 +269,11 @@ export function HomePageClient() {
                 </div>
               </div>
 
-              <div>
-                <PillBadge
-                  text="Confident, curious and ready to explore — Classes 5–10"
-                  bg="#f4f0e5"
-                />
+              <div className="flex flex-col items-start gap-3 pb-1">
+                <TactileButton href="/contact?type=parent#enquiry" variant="white" className="max-w-full text-left whitespace-normal!">
+                  Enquire about the programme <ArrowRight className="ml-2 size-4 shrink-0" aria-hidden="true" />
+                </TactileButton>
+                <p className="m-0 text-sm text-white/90">Ask about course options and upcoming batches.</p>
               </div>
             </RevealOnScroll>
 
