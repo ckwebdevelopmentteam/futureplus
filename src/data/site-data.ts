@@ -1,5 +1,12 @@
 export type TrackId = "technology" | "business" | "skills" | "careers";
 
+export const COURSE_DIRECTORY_ID = "all-courses";
+
+export function courseDirectoryHref(track?: TrackId | "all") {
+  const query = track && track !== "all" ? `?track=${track}` : "";
+  return `/courses${query}#${COURSE_DIRECTORY_ID}`;
+}
+
 export type CourseIconName =
   | "art"
   | "chip"
@@ -145,7 +152,7 @@ export const SITE_CONFIG = {
   tagline: "Start Early. Discover More. Build India's Future.",
   subtitle:
     "Future+ Foundery helps students in Classes 5–10 explore future-oriented fields and progressively develop their potential.",
-  classesBadge: "Classes 5–10 · For every child. Not just the toppers.",
+  foundationClassRange: "Classes 5–10",
   email: "info@futureplusfoundery.com",
   phoneDisplay: "+91 9249186939",
   phoneHref: "tel:+919249186939",
@@ -275,7 +282,8 @@ export const COURSES: CourseItem[] = [
     slug: "ai-art-and-creative-studio",
     shortName: "AI Art",
     title: "AI Art & Creative Studio",
-    shortDescription: "Explore AI-assisted art and digital creativity.",
+    shortDescription:
+      "Write prompts and create an AI-assisted illustration that tells a visual story.",
     trackId: "technology",
     trackLabel: "Technology & Innovation",
     iconName: "art",
@@ -308,7 +316,7 @@ export const COURSES: CourseItem[] = [
     shortName: "AI Tech",
     title: "AI & Smart Technology",
     shortDescription:
-      "Discover artificial intelligence and smart technology.",
+      "See how AI recognises patterns and explore how robots and smart systems use them.",
     trackId: "technology",
     trackLabel: "Technology & Innovation",
     iconName: "chip",
@@ -340,7 +348,7 @@ export const COURSES: CourseItem[] = [
     shortName: "Space & Rocket Technology",
     title: "Space, Satellites & Rockets",
     shortDescription:
-      "Discover rockets, satellites and space missions.",
+      "Find out how rockets launch and how satellites help us track weather and communicate.",
     trackId: "technology",
     trackLabel: "Technology & Innovation",
     iconName: "rocket",
@@ -371,7 +379,8 @@ export const COURSES: CourseItem[] = [
     slug: "build-your-own-business",
     shortName: "Startup",
     title: "Build Your Own Business",
-    shortDescription: "Explore business ideas and entrepreneurship.",
+    shortDescription:
+      "Spot a problem, sketch a simple budget, and pitch your first business idea.",
     trackId: "business",
     trackLabel: "Business & Digital Opportunities",
     iconName: "biz",
@@ -404,7 +413,7 @@ export const COURSES: CourseItem[] = [
     shortName: "Influencer",
     title: "Become a Content Creator",
     shortDescription:
-      "Discover digital storytelling and content creation.",
+      "Write a short script and learn how framing and pacing help tell a story.",
     trackId: "business",
     trackLabel: "Business & Digital Opportunities",
     iconName: "cam",
@@ -436,7 +445,7 @@ export const COURSES: CourseItem[] = [
     shortName: "Digital Marketing & E-commerce",
     title: "Digital Business & Online Marketing",
     shortDescription:
-      "Explore online marketing and digital businesses.",
+      "Explore how online shops work and how brands build trust with customers.",
     trackId: "business",
     trackLabel: "Business & Digital Opportunities",
     iconName: "cart",
@@ -469,7 +478,8 @@ export const COURSES: CourseItem[] = [
     slug: "speed-maths-and-mind-skills",
     shortName: "Speed Math",
     title: "Speed Maths & Mind Skills",
-    shortDescription: "Develop calculation speed and mental agility.",
+    shortDescription:
+      "Try mental maths shortcuts, solve number puzzles, and practise everyday estimation.",
     trackId: "skills",
     trackLabel: "Skills & Languages",
     iconName: "bolt",
@@ -501,7 +511,8 @@ export const COURSES: CourseItem[] = [
     slug: "french-made-easy",
     shortName: "French",
     title: "French Made Easy",
-    shortDescription: "Learn introductory French.",
+    shortDescription:
+      "Practise French greetings, pronunciation, and simple conversations through listening games.",
     trackId: "skills",
     trackLabel: "Skills & Languages",
     iconName: "fr",
@@ -531,7 +542,8 @@ export const COURSES: CourseItem[] = [
     slug: "german-made-easy",
     shortName: "German",
     title: "German Made Easy",
-    shortDescription: "Learn introductory German.",
+    shortDescription:
+      "Practise everyday German phrases and build simple sentences for short conversations.",
     trackId: "skills",
     trackLabel: "Skills & Languages",
     iconName: "de",
@@ -562,7 +574,7 @@ export const COURSES: CourseItem[] = [
     shortName: "English",
     title: "English for a Global Future",
     shortDescription:
-      "Explore English skills for international education and opportunities.",
+      "Practise speaking clearly, writing with purpose, and presenting ideas in English.",
     trackId: "skills",
     trackLabel: "Skills & Languages",
     iconName: "globe",
@@ -594,7 +606,7 @@ export const COURSES: CourseItem[] = [
     shortName: "Entrance Exam",
     title: "Entrance Exam Explorer",
     shortDescription:
-      "Understand competitive examinations and preparation pathways.",
+      "Compare entrance exam pathways and see how they assess skills in maths, science, law, and design.",
     trackId: "careers",
     trackLabel: "Careers & Leadership",
     iconName: "exam",
@@ -628,7 +640,7 @@ export const COURSES: CourseItem[] = [
     shortName: "Naval Defence",
     title: "Discover the Indian Navy",
     shortDescription:
-      "Explore the Indian Navy and naval career pathways.",
+      "Explore how sailors navigate, what life at sea is like, and how to enter naval service.",
     trackId: "careers",
     trackLabel: "Careers & Leadership",
     iconName: "ship",
@@ -662,7 +674,7 @@ export const COURSES: CourseItem[] = [
     shortName: "Army & Defence",
     title: "Explore Defence Careers",
     shortDescription:
-      "Discover defence careers and the NDA pathway.",
+      "Explore Armed Forces roles, the NDA pathway, and the teamwork defence careers require.",
     trackId: "careers",
     trackLabel: "Careers & Leadership",
     iconName: "shield",
@@ -694,7 +706,7 @@ export const COURSES: CourseItem[] = [
     shortName: "Aviation & Pilot",
     title: "Discover Aviation & Flying",
     shortDescription:
-      "Explore aircraft, flight principles and aviation careers.",
+      "Learn what keeps aircraft in the air and explore cockpit instruments and flight planning.",
     trackId: "careers",
     trackLabel: "Careers & Leadership",
     iconName: "plane",
@@ -726,7 +738,7 @@ export const COURSES: CourseItem[] = [
     shortName: "UPSC & Civil Services",
     title: "Young Leaders of India",
     shortDescription:
-      "Understand public service and administration.",
+      "Explore how public institutions work and how civil servants make decisions and serve communities.",
     trackId: "careers",
     trackLabel: "Careers & Leadership",
     iconName: "gov",

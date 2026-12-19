@@ -11,6 +11,7 @@ import {
   SITE_ASSETS,
   SITE_CONFIG,
   WHY_START_EARLY_PILLARS,
+  courseDirectoryHref,
 } from "@/data/site-data";
 import {
   AnimatedStat,
@@ -37,72 +38,50 @@ const MotionLink = motion.create(Link);
 export function HomePageClient() {
   return (
     <>
-      {/* 1. HERO SECTION */}
-      <section className="relative w-full pt-[100px] md:pt-[130px] xl:pt-[146px] bg-[#f4f0e5] overflow-hidden">
-        <div className="bp-container flex flex-col items-center text-center">
-          <div className="max-w-[920px] w-full flex flex-col items-center gap-[22px] md:gap-[28px]">
-            <AppearOnMount delay={0.15} y={30}>
-              <PillBadge text={SITE_CONFIG.classesBadge} bg="#f0c9df" />
-            </AppearOnMount>
+      <section className="relative w-full overflow-hidden bg-[#f4f0e5] pt-[88px] md:pt-[120px] xl:pt-[136px]">
+        <div className="bp-container flex flex-col items-center gap-4 text-center md:gap-5">
+          <PillBadge
+            text={`Foundation courses · ${SITE_CONFIG.foundationClassRange}`}
+            bg="var(--bp-secondary-soft)"
+          />
 
-            <AppearOnMount delay={0.28} y={30}>
-              <h1 className="bp-h1 m-0 flex flex-wrap items-center justify-center gap-x-[14px] md:gap-x-[20px] gap-y-1">
-                <span>School</span>
-                <span>Education.</span>
-                <span>Is</span>
-                <span>It</span>
-                <HighlightWord>Enough?</HighlightWord>
-              </h1>
-            </AppearOnMount>
+          <h1 className="bp-h1 m-0 -mb-3 text-[clamp(1.875rem,8.5vw,2.5rem)] leading-[1.04] sm:text-[clamp(2.75rem,6.7vw,5.5rem)] md:-mb-2">
+            Help your child{" "}
+            <span className="block">
+              discover{" "}
+              <HighlightWord className="whitespace-nowrap">
+                what’s next.
+              </HighlightWord>
+            </span>
+          </h1>
 
-            <AppearOnMount delay={0.35} y={30} className="max-w-[680px]">
-              <p
-                className="bp-body m-0 text-[16px] md:text-[18px]"
-                style={{ color: "#45564b" }}
-              >
-                School education is important, but your child needs more than
-                preparation for examinations. Future+ Foundery helps students in{" "}
-                <strong className="text-[#14261d]">Classes 5–10</strong> explore
-                future-oriented fields and progressively develop their potential.
-              </p>
-            </AppearOnMount>
+          <p className="bp-body m-0 max-w-[43ch] text-pretty text-[16px] md:text-[18px]">
+            Explore future careers and build practical skills through live online
+            classes and hands-on projects.
+          </p>
 
-            <AppearOnMount
-              delay={0.42}
-              y={30}
-              className="flex flex-wrap items-center justify-center gap-[14px] md:gap-[16px]"
+          <div className="flex flex-col items-center gap-1 sm:flex-row sm:gap-4">
+            <TactileButton href="/contact?type=parent" variant="primary">
+              Enrol Your Child
+            </TactileButton>
+            <Link
+              href={courseDirectoryHref()}
+              className="bp-body-medium inline-flex min-h-11 items-center px-2 text-secondary underline underline-offset-4 hover:text-[var(--bp-secondary-hover)] focus-visible:outline-2 focus-visible:outline-offset-4"
             >
-              <TactileButton href="/contact?type=parent" variant="primary">
-                Enrol Your Child
-              </TactileButton>
-              <TactileButton href="/schools#partnership" variant="white">
-                Partner With Us
-              </TactileButton>
-              <Link
-                href="/courses"
-                className="bp-body-medium text-[#14261d] hover:text-[#e8722c] underline underline-offset-4 px-2 py-2 transition-colors"
-              >
-                Explore 15 Courses →
-              </Link>
-            </AppearOnMount>
+              Explore 15 Courses <span className="ml-1" aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
 
-        {/* Hero Photo Row + Curved ArcText Ribbon */}
-        <div className="relative w-full mt-[16px] md:mt-[24px]">
-          <motion.div
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 1 }}
-            transition={{ ...FRAMER_TWEEN, delay: 0.15 }}
-            className="absolute top-1/2 -translate-y-1/2 left-[-80px] right-[-80px] z-0 pointer-events-none"
-          >
-            <ArcTextMarquee height={220} />
-          </motion.div>
+        <div className="relative mt-2 w-full md:mt-6">
+          <div className="pointer-events-none absolute -inset-x-20 bottom-0 z-0 md:top-[60%] md:bottom-auto md:-translate-y-1/2">
+            <ArcTextMarquee bgColor="var(--bp-secondary)" height={220} />
+          </div>
 
           <AppearOnMount
-            delay={0.48}
-            y={30}
-            className="relative z-10 max-w-[1780px] mx-auto px-[20px] md:px-[30px] pt-[30px] md:pt-[50px] pb-[40px] md:pb-[60px]"
+            delay={0.08}
+            y={12}
+            className="relative z-10 mx-auto max-w-[1780px] px-[20px] pb-5 md:px-[30px] md:pt-6 md:pb-8"
           >
             <div className="grid grid-cols-2 md:flex items-center justify-between gap-[20px] md:gap-0">
               {/* Left Card */}
@@ -126,10 +105,11 @@ export function HomePageClient() {
 
               {/* Center Featured Card */}
               <div className="col-span-2 md:flex-1 flex justify-center order-1 md:order-2">
-                <div className="w-full max-w-[240px] md:max-w-[370px] rounded-[20px] overflow-hidden aspect-[553/662] -rotate-[4deg] shadow-md">
+                <div className="w-[min(56vw,15rem)] md:w-full md:max-w-[370px] rounded-[20px] overflow-hidden aspect-[553/662] -rotate-[4deg] shadow-md">
                   <img
                     src={SITE_ASSETS.heroCenter}
-                    alt="Confident learner in Future+ Foundery foundation classes"
+                    alt="Two students holding their books"
+                    fetchPriority="high"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -157,6 +137,15 @@ export function HomePageClient() {
           </AppearOnMount>
         </div>
 
+        <div className="bp-container relative z-10 flex justify-center pb-5 md:pb-8">
+          <Link
+            href="/schools#partnership"
+            className="bp-body-medium inline-flex min-h-11 items-center px-2 text-secondary underline underline-offset-4 hover:text-[var(--bp-secondary-hover)] focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            Partner With Us
+          </Link>
+        </div>
+
         <WaveDivider variant="gray" />
       </section>
 
@@ -182,7 +171,7 @@ export function HomePageClient() {
                 Classes 5–10 exploration.
               </p>
             </div>
-            <TactileButton href="/courses" variant="primary">
+            <TactileButton href={courseDirectoryHref()} variant="primary">
               All 15 courses
             </TactileButton>
           </RevealOnScroll>
@@ -191,10 +180,10 @@ export function HomePageClient() {
             {COURSE_TRACKS.map((track, idx) => (
               <RevealOnScroll key={track.id} delay={0.25 + idx * 0.12}>
                 <MotionLink
-                  href={`/courses?track=${track.id}`}
+                  href={courseDirectoryHref(track.id)}
                   initial="rest"
                   whileHover="hover"
-                  className="group flex flex-col justify-between rounded-[16px] overflow-hidden p-[18px] md:p-[20px] h-full"
+                  className="group flex flex-col justify-between rounded-[16px] overflow-hidden p-[18px] md:p-[20px] h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
                   style={{ backgroundColor: track.cardBg }}
                 >
                   <div className="flex flex-col justify-between pb-[22px]">
@@ -243,6 +232,9 @@ export function HomePageClient() {
                       className="w-full h-full object-cover rounded-[10px]"
                     />
                   </div>
+                  <span className="bp-body-medium mt-4 inline-flex items-center gap-2 text-secondary underline underline-offset-4">
+                    View courses <span aria-hidden="true">→</span>
+                  </span>
                 </MotionLink>
               </RevealOnScroll>
             ))}
@@ -287,7 +279,7 @@ export function HomePageClient() {
             <RevealOnScroll
               delay={0.3}
               className="flex flex-col justify-between rounded-[20px] p-[24px] md:p-[36px] xl:p-[48px] gap-[40px]"
-              style={{ backgroundColor: "#103f91" }}
+              style={{ backgroundColor: "var(--bp-secondary)" }}
             >
               <div className="flex flex-col gap-[28px] md:gap-[34px]">
                 <div className="flex items-center justify-between gap-[20px] pb-[14px] border-b border-white/10">
@@ -658,7 +650,7 @@ export function HomePageClient() {
                     Enrol Your Child
                   </TactileButton>
                   <TactileButton href="/parents" variant="white">
-                    For Parents — Discover More
+                    Explore for Parents
                   </TactileButton>
                 </div>
               </div>
@@ -667,10 +659,10 @@ export function HomePageClient() {
             {/* Principals / Schools Card */}
             <RevealOnScroll delay={0.35}>
               <div
-                className="rounded-[24px] p-[28px] md:p-[40px] border border-[#315ba4] flex flex-col justify-between gap-[24px] h-full text-[#f4f0e5]"
+                className="rounded-[24px] p-[28px] md:p-[40px] border border-secondary-edge flex flex-col justify-between gap-[24px] h-full text-[#f4f0e5]"
                 style={{
-                  backgroundColor: "#103f91",
-                  boxShadow: "4px 6px 0px 0px #315ba4",
+                  backgroundColor: "var(--bp-secondary)",
+                  boxShadow: "4px 6px 0px 0px var(--bp-secondary-edge)",
                 }}
               >
                 <div className="flex flex-col gap-[14px]">
@@ -688,12 +680,15 @@ export function HomePageClient() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-[12px]">
-                  <TactileButton href="/schools" variant="primary">
-                    For Principals — Partner With Us
+                  <TactileButton href="/schools" variant="white">
+                    School Partnerships
                   </TactileButton>
-                  <TactileButton href="/integrated" variant="white">
+                  <Link
+                    href="/integrated"
+                    className="bp-body-medium inline-flex min-h-11 items-center px-2 text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+                  >
                     Integrated Schools
-                  </TactileButton>
+                  </Link>
                 </div>
               </div>
             </RevealOnScroll>

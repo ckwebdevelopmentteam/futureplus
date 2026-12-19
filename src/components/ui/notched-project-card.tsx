@@ -173,8 +173,6 @@ export function NotchedProjectCard({
 
         {(statSlot || tags.length > 0) && (
           <div className="mt-auto pt-4 flex flex-col gap-3.5">
-            {statSlot}
-
             {tags.length > 0 && (
               <ul className="list-none m-0 p-0 flex flex-wrap gap-2">
                 {tags.map(({ label, backgroundColor, borderColor }) => (
@@ -188,6 +186,8 @@ export function NotchedProjectCard({
                 ))}
               </ul>
             )}
+
+            {statSlot}
           </div>
         )}
       </div>

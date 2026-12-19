@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CourseItem, GENERAL_FAQS, SITE_ASSETS, SITE_CONFIG } from "@/data/site-data";
+import { CourseItem, GENERAL_FAQS, SITE_ASSETS, SITE_CONFIG, courseDirectoryHref } from "@/data/site-data";
 import { AppearOnMount, RevealOnScroll } from "@/components/motion/MotionPrimitives";
 import { CourseCard } from "@/components/sections/CourseDirectorySection";
 import { CTABanner } from "@/components/sections/CTABanner";
@@ -47,14 +47,14 @@ export function CourseDetailClient({
               </Link>
               <span>→</span>
               <Link
-                href="/courses"
+                href={courseDirectoryHref()}
                 className="text-[#14261d] hover:text-[#e8722c] transition-colors font-medium"
               >
                 Courses
               </Link>
               <span>→</span>
               <Link
-                href={`/courses?track=${course.trackId}`}
+                href={courseDirectoryHref(course.trackId)}
                 className="text-[#14261d] hover:text-[#e8722c] transition-colors font-medium"
               >
                 {course.trackLabel}
@@ -163,7 +163,7 @@ export function CourseDetailClient({
             <RevealOnScroll delay={0.18} className="lg:col-span-5">
               <div
                 className="rounded-[24px] p-[28px] md:p-[36px] text-[#f4f0e5] flex flex-col justify-between gap-[24px] h-full"
-                style={{ backgroundColor: "#103f91" }}
+                style={{ backgroundColor: "var(--bp-secondary)" }}
               >
                 <div className="flex flex-col gap-[16px]">
                   <PillBadge text="Why This Field Matters" bg="#cddd8b" />
@@ -265,7 +265,7 @@ export function CourseDetailClient({
                   More in {course.trackLabel}
                 </h2>
                 <Link
-                  href="/courses"
+                  href={courseDirectoryHref()}
                   className="bp-body-medium text-[#14261d] hover:text-[#e8722c] underline underline-offset-4"
                 >
                   View all 15 courses →

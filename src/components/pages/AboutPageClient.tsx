@@ -157,7 +157,7 @@ export function AboutPageClient() {
               </p>
             </RevealOnScroll>
             <RevealOnScroll delay={0.12}>
-              <figure className="m-0 rounded-[24px] bg-[#103f91] px-[24px] py-[30px] text-white md:px-[38px] md:py-[40px]">
+              <figure className="m-0 rounded-[24px] bg-secondary px-[24px] py-[30px] text-white md:px-[38px] md:py-[40px]">
                 <blockquote className="bp-card-title-lg m-0 text-white">
                   “{FOUNDERS[0].quoteHighlight}”
                 </blockquote>
@@ -231,7 +231,7 @@ export function AboutPageClient() {
                     <p className="bp-body text-[15px] m-0" style={{ color: "#45564b" }}>
                       {stage.description}
                     </p>
-                    <p className="bp-body-medium m-0 mt-2 text-[14px] text-[#103f91]">
+                    <p className="bp-body-medium m-0 mt-2 text-[14px] text-secondary">
                       {stage.suffix.replace(/^— /, "")}
                     </p>
                   </div>
@@ -254,7 +254,7 @@ export function AboutPageClient() {
               <TactileButton href="/contact?type=scanning" variant="primary">
                 Book Free Future+ Scanning
               </TactileButton>
-              <Link href="/courses/space-satellites-and-rockets" className="bp-body-medium inline-flex items-center gap-1 text-[#103f91] underline underline-offset-4">
+              <Link href="/courses/space-satellites-and-rockets" className="bp-body-medium inline-flex items-center gap-1 text-secondary underline underline-offset-4">
                 See the space course <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -324,14 +324,14 @@ export function AboutPageClient() {
                     <span className="grid h-12 w-12 place-items-center rounded-[14px] text-[#14261d]" style={{ backgroundColor: accent.bg }}>
                       <MapPin size={23} aria-hidden="true" />
                     </span>
-                    <p className="m-0 mt-[16px] text-[13px] font-semibold uppercase tracking-[0.06em] text-[#103f91]">{office.label}</p>
+                    <p className="m-0 mt-[16px] text-[13px] font-semibold uppercase tracking-[0.06em] text-secondary">{office.label}</p>
                     <h3 className="bp-card-title-lg m-0 mt-1">{office.city}</h3>
                     <address className="bp-body m-0 mt-[14px] flex-1 not-italic text-[#45564b]">
                       {office.streetLines.map((line) => (
                         <span key={line} className="block">{line}</span>
                       ))}
                     </address>
-                    <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} aria-label={`Get directions to the ${office.city} office`} className="bp-body-medium mt-[18px] inline-flex items-center justify-between gap-2 border-t border-[#14261d]/15 pt-[14px] text-[#103f91] hover:underline">
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} aria-label={`Get directions to the ${office.city} office`} className="bp-body-medium mt-[18px] inline-flex items-center justify-between gap-2 border-t border-[#14261d]/15 pt-[14px] text-secondary hover:underline">
                       Get directions <ArrowUpRight size={18} aria-hidden="true" />
                     </a>
                   </article>

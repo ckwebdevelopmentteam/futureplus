@@ -2,10 +2,12 @@
 
 import { useMemo, useState } from "react";
 import {
+  COURSE_DIRECTORY_ID,
   COURSE_TRACKS,
   CourseItem,
   COURSES,
   TrackId,
+  courseDirectoryHref,
 } from "@/data/site-data";
 import { RevealOnScroll } from "../motion/MotionPrimitives";
 import { HighlightWord } from "../ui/HighlightWord";
@@ -13,7 +15,8 @@ import { NotchedProjectCard } from "../ui/notched-project-card";
 import { TactileButton } from "../ui/TactileButton";
 
 interface CourseDirectorySectionProps {
-  initialTrack?: TrackId | "all";
+  track?: TrackId | "all";
+  onTrackChange?: (track: TrackId | "all") => void;
   showHeader?: boolean;
   showSearch?: boolean;
   bgColor?: string;
@@ -21,15 +24,16 @@ interface CourseDirectorySectionProps {
 }
 
 export function CourseDirectorySection({
-  initialTrack = "all",
+  track,
+  onTrackChange,
   showHeader = true,
   showSearch = true,
   bgColor = "#eae4d3",
   maxCourses,
 }: CourseDirectorySectionProps) {
-  const [selectedTrack, setSelectedTrack] = useState<TrackId | "all">(
-    initialTrack
-  );
+  const [localTrack, setLocalTrack] = useState<TrackId | "all">("all");
+  const selectedTrack = track ?? localTrack;
+  const setSelectedTrack = onTrackChange ?? setLocalTrack;
   const [query, setQuery] = useState("");
 
   const filteredCourses = useMemo(() => {
@@ -62,11 +66,13 @@ export function CourseDirectorySection({
 
   return (
     <section
-      id="all-courses"
-      className="w-full pt-[80px] pb-[64px] md:pt-[100px] md:pb-[80px] xl:pt-[140px] xl:pb-[100px]"
+      id={COURSE_DIRECTORY_ID}
+      tabIndex={-1}
+      aria-label="Course directory"
+      className={`w-full pb-[64px] md:pb-[80px] xl:pb-[100px] ${showHeader ? "pt-[80px] md:pt-[100px] xl:pt-[140px]" : "pt-6 md:pt-8"}`}
       style={{ backgroundColor: bgColor }}
     >
-      <div className="bp-container flex flex-col gap-[36px] md:gap-[48px]">
+      <div className={`bp-container flex flex-col ${showHeader ? "gap-[36px] md:gap-[48px]" : "gap-5 md:gap-6"}`}>
         {showHeader && (
           <RevealOnScroll
             delay={0.15}
@@ -83,14 +89,13 @@ export function CourseDirectorySection({
                 <HighlightWord>Possibilities</HighlightWord>
               </h2>
               <p className="bp-body m-0 max-w-[640px]" style={{ color: "#45564b" }}>
-                Future+ Foundery offers students opportunities to explore a range
-                of fields through these 15 industry foundations. Each card shows
-                how big that field is in India and the world.
+                Explore 15 industry foundations and see what students will learn
+                in each course.
               </p>
             </div>
 
             <div className="shrink-0">
-              <TactileButton href="/courses" variant="white">
+              <TactileButton href={courseDirectoryHref()} variant="white">
                 Open Full Course Page
               </TactileButton>
             </div>
@@ -99,19 +104,32 @@ export function CourseDirectorySection({
 
         {/* Filter Chips + Search Bar */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-[16px]">
+          <select
+            aria-label="Filter courses by category"
+            value={selectedTrack}
+            onChange={(event) => setSelectedTrack(event.target.value as TrackId | "all")}
+            className="min-h-11 w-full rounded-full border border-[#14261d]/20 bg-white px-[20px] text-[14px] text-[#14261d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary md:hidden"
+          >
+            <option value="all">All 15 Courses</option>
+            {COURSE_TRACKS.map((courseTrack) => (
+              <option key={courseTrack.id} value={courseTrack.id}>
+                {courseTrack.title}
+              </option>
+            ))}
+          </select>
+
           <div
-            className="flex flex-wrap gap-[10px]"
-            role="tablist"
+            className="hidden flex-wrap gap-[10px] md:flex"
+            role="group"
             aria-label="Filter courses by category"
           >
             <button
               type="button"
-              role="tab"
-              aria-selected={selectedTrack === "all"}
+              aria-pressed={selectedTrack === "all"}
               onClick={() => setSelectedTrack("all")}
-              className={`rounded-full px-[18px] py-[9px] border bp-body-medium text-[14px] md:text-[15px] transition-colors cursor-pointer ${
+              className={`rounded-full min-h-11 px-[18px] py-[9px] border bp-body-medium text-[14px] md:text-[15px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${
                 selectedTrack === "all"
-                  ? "bg-[#103f91] text-white border-[#103f91]"
+                  ? "bg-secondary text-white border-secondary"
                   : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
               }`}
             >
@@ -123,12 +141,11 @@ export function CourseDirectorySection({
                 <button
                   key={track.id}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => setSelectedTrack(track.id)}
-                  className={`rounded-full px-[18px] py-[9px] border bp-body-medium text-[14px] md:text-[15px] transition-colors cursor-pointer ${
+                  className={`rounded-full min-h-11 px-[18px] py-[9px] border bp-body-medium text-[14px] md:text-[15px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${
                     active
-                      ? "bg-[#103f91] text-white border-[#103f91]"
+                      ? "bg-secondary text-white border-secondary"
                       : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
                   }`}
                 >
@@ -148,7 +165,7 @@ export function CourseDirectorySection({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search AI, space, aviation, maths, navy..."
+                placeholder="Search courses"
                 className="w-full rounded-full bg-white border border-[rgba(20,38,29,0.22)] px-[20px] py-[11px] pr-[42px] bp-body text-[#14261d] placeholder:text-[#45564b]/70 focus:outline-none focus:border-[#0866F5]"
               />
               {query && (
@@ -165,6 +182,12 @@ export function CourseDirectorySection({
           )}
         </div>
 
+        <p role="status" className="bp-body m-0 text-[14px]">
+          {hasMoreCourses
+            ? `Showing ${displayedCourses.length} of ${filteredCourses.length} courses`
+            : `${displayedCourses.length} ${displayedCourses.length === 1 ? "course" : "courses"}`}
+        </p>
+
         {/* Courses Grid */}
         {filteredCourses.length === 0 ? (
           <div className="rounded-[20px] bg-white border border-[rgba(20,38,29,0.18)] p-[36px] text-center flex flex-col items-center gap-[12px]">
@@ -172,17 +195,24 @@ export function CourseDirectorySection({
               No course matches that search.
             </p>
             <p className="bp-body text-[#45564b] m-0">
-              Try a shorter word, or clear the search to see all 15.
+              Try a different search or reset the filters to show all courses.
             </p>
-            <TactileButton
-              variant="white"
-              onClick={() => {
-                setQuery("");
-                setSelectedTrack("all");
-              }}
-            >
-              Show All 15 Courses
-            </TactileButton>
+            <div className="flex flex-wrap justify-center gap-3">
+              {isSearching && selectedTrack !== "all" && (
+                <TactileButton onClick={() => setSelectedTrack("all")}>
+                  Search all categories
+                </TactileButton>
+              )}
+              <TactileButton
+                variant="white"
+                onClick={() => {
+                  setQuery("");
+                  setSelectedTrack("all");
+                }}
+              >
+                Show All 15 Courses
+              </TactileButton>
+            </div>
           </div>
         ) : (
           <div className="flex flex-col gap-[36px] md:gap-[44px]">
@@ -194,7 +224,7 @@ export function CourseDirectorySection({
 
             {hasMoreCourses && (
               <div className="flex justify-center">
-                <TactileButton href="/courses" variant="primary">
+                <TactileButton href={courseDirectoryHref(selectedTrack)} variant="primary">
                   Show More Courses →
                 </TactileButton>
               </div>
@@ -221,26 +251,14 @@ export function CourseCard({ course }: { course: CourseItem }) {
       accent="#e8722c"
       accentForeground="#ffffff"
       tags={[
-        { label: course.trackLabel, backgroundColor: track?.cardBg, borderColor: track?.accentBorder },
         { label: "4 live classes · 1 month" },
+        { label: course.trackLabel, backgroundColor: track?.cardBg, borderColor: track?.accentBorder },
       ]}
       statSlot={
-        <div className="rounded-[18px] bg-[#eaf1ff] border border-[#103f91]/15 px-4 py-3.5 transition-colors duration-300 group-hover:border-[#103f91]/35">
-          <div className="flex items-baseline justify-between gap-2 flex-wrap">
-            <span className="font-display font-bold text-[22px] leading-none text-[#14261d]">
-              {course.bigStat}
-            </span>
-            <span className="text-[12px] font-medium text-[#45564b]">
-              {course.bigCaption}
-            </span>
-          </div>
-          <p className="text-[13px] font-medium text-[#14261d] mt-2 mb-0.5 leading-snug">
-            {course.oneLineStat}
-          </p>
-          <p className="text-[11px] text-[#45564b] m-0">
-            Source: {course.source}
-          </p>
-        </div>
+        <p className="m-0 border-t border-[#14261d]/10 pt-3 text-[13px] leading-snug text-[#45564b]">
+          <span className="font-semibold">Industry snapshot</span>
+          {" · "}{course.oneLineStat}
+        </p>
       }
     />
   );

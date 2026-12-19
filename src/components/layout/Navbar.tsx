@@ -60,8 +60,8 @@ export function Navbar() {
                   href={item.href}
                   className={`bp-body-medium underline decoration-2 underline-offset-4 whitespace-nowrap transition-colors duration-300 ${
                     active
-                      ? "text-[#e8722c] decoration-[#e8722c]"
-                      : "text-[#14261d] decoration-transparent hover:text-[#e8722c] hover:decoration-[#e8722c]"
+                      ? "text-secondary decoration-[#e8722c]"
+                      : "text-[#14261d] decoration-transparent hover:text-secondary hover:decoration-secondary"
                   }`}
                 >
                   {item.label}
@@ -84,7 +84,7 @@ export function Navbar() {
               onClick={() => setOpen((prev) => !prev)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="xl:hidden w-[44px] h-[44px] rounded-full bg-[#103f91] border border-[#315ba4] flex flex-col items-center justify-center gap-[6px] cursor-pointer relative"
+              className="xl:hidden w-[44px] h-[44px] rounded-full bg-secondary border border-secondary-edge flex flex-col items-center justify-center gap-[6px] cursor-pointer relative"
             >
               <motion.span
                 animate={open ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}
@@ -131,7 +131,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       className={`bp-card-title transition-colors duration-300 ${
-                        active ? "text-[#e8722c]" : "text-[#14261d]"
+                        active ? "text-secondary" : "text-[#14261d]"
                       }`}
                     >
                       {item.label}

@@ -8,7 +8,10 @@
   --bp-forest: #14261d;
   --bp-forest-20: rgba(20, 38, 29, 0.2);
   --bp-forest-10: rgba(20, 38, 29, 0.1);
-  --bp-forest-card: #103f91;
+  --bp-secondary: #6933a5;
+  --bp-secondary-edge: #8450bd;
+  --bp-secondary-hover: #542384;
+  --bp-secondary-soft: #f2eafa;
   --bp-sage: #0866f5;
   --bp-sage-muted: #45564b;
   --bp-orange: #e8722c;
@@ -31,6 +34,9 @@
 }
 
 @theme inline {
+  --color-secondary: var(--bp-secondary);
+  --color-secondary-edge: var(--bp-secondary-edge);
+  --color-secondary-soft: var(--bp-secondary-soft);
   --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
   --font-sans: var(--font-instrument), "Instrument Sans", sans-serif;
 }

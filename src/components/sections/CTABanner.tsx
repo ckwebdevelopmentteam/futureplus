@@ -229,7 +229,7 @@ export function CTABanner({ variant = "home", courseTitle }: CTABannerProps) {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center rounded-full border border-[#103f91] bg-white px-[22px] py-[12px] bp-body-medium text-[#14261d] hover:bg-[#eae4d3] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center rounded-full border border-secondary bg-white px-[22px] py-[12px] bp-body-medium text-[#14261d] hover:bg-[#eae4d3] transition-colors whitespace-nowrap"
                     >
                       WhatsApp Desk
                     </a>

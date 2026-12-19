@@ -7,6 +7,15 @@ import { FRAMER_TWEEN } from "../motion/MotionPrimitives";
 
 export type ButtonVariant = "default" | "primary" | "white" | "nav" | "gray";
 
+const FILLED_STYLES = {
+  bg: "var(--bp-secondary)",
+  border: "var(--bp-secondary-edge)",
+  shadow: "0px 4px 0px 0px var(--bp-secondary-edge)",
+  hoverBg: "var(--bp-secondary-hover)",
+  hoverShadow: "0px 7px 0px 0px var(--bp-secondary-edge)",
+  text: "#ffffff",
+};
+
 const VARIANT_STYLES: Record<
   ButtonVariant,
   {
@@ -20,47 +29,32 @@ const VARIANT_STYLES: Record<
   }
 > = {
   default: {
-    bg: "#103f91",
-    border: "#315ba4",
-    shadow: "0px 4px 0px 0px #315ba4",
-    hoverBg: "#cf610c",
-    hoverShadow: "0px 7px 0px 0px #315ba4",
-    text: "#ffffff",
+    ...FILLED_STYLES,
     padding: "px-[30px] py-[12px] md:py-[16px]",
   },
   nav: {
-    bg: "#103f91",
-    border: "#315ba4",
-    shadow: "0px 4px 0px 0px #315ba4",
-    hoverBg: "#0c306e",
-    hoverShadow: "0px 7px 0px 0px #315ba4",
-    text: "#ffffff",
+    ...FILLED_STYLES,
     padding: "px-[30px] py-[10px] md:py-[12px]",
   },
   primary: {
-    bg: "#e8722c",
-    border: "#b26e45",
-    shadow: "0px 4px 0px 0px #b26e45",
-    hoverBg: "#cf610c",
-    hoverShadow: "0px 7px 0px 0px #b26e45",
-    text: "#ffffff",
+    ...FILLED_STYLES,
     padding: "px-[30px] py-[10px] md:py-[16px]",
   },
   white: {
     bg: "#f4f0e5",
-    border: "#103f91",
-    shadow: "0px 4px 0px 0px #103f91",
+    border: "var(--bp-secondary)",
+    shadow: "0px 4px 0px 0px var(--bp-secondary)",
     hoverBg: "#ffffff",
-    hoverShadow: "0px 7px 0px 0px #103f91",
+    hoverShadow: "0px 7px 0px 0px var(--bp-secondary)",
     text: "#14261d",
     padding: "px-[30px] py-[10px] md:py-[16px]",
   },
   gray: {
     bg: "#eae4d3",
-    border: "#103f91",
-    shadow: "0px 4px 0px 0px #103f91",
+    border: "var(--bp-secondary)",
+    shadow: "0px 4px 0px 0px var(--bp-secondary)",
     hoverBg: "#ffffff",
-    hoverShadow: "0px 7px 0px 0px #103f91",
+    hoverShadow: "0px 7px 0px 0px var(--bp-secondary)",
     text: "#14261d",
     padding: "px-[30px] py-[12px] md:py-[16px]",
   },
@@ -90,7 +84,7 @@ export function TactileButton({
   disabled = false,
 }: TactileButtonProps) {
   const s = VARIANT_STYLES[variant];
-  const baseClasses = `inline-flex items-center justify-center rounded-full border border-solid bp-body-medium whitespace-nowrap select-none cursor-pointer ${s.padding} ${fullWidth ? "w-full" : "w-fit"} ${className}`;
+  const baseClasses = `inline-flex items-center justify-center rounded-full border border-solid bp-body-medium whitespace-nowrap select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14261d] ${s.padding} ${fullWidth ? "w-full" : "w-fit"} ${className}`;
 
   const styleProps = {
     backgroundColor: s.bg,

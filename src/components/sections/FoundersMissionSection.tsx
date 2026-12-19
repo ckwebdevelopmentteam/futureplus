@@ -132,7 +132,7 @@ export function FoundersMissionSection({
         <RevealOnScroll delay={0.35}>
           <div
             className="rounded-[28px] p-[28px] md:p-[48px] xl:p-[56px] text-[#f4f0e5] grid grid-cols-1 lg:grid-cols-12 gap-[32px] items-center"
-            style={{ backgroundColor: "#103f91" }}
+            style={{ backgroundColor: "var(--bp-secondary)" }}
           >
             <div className="lg:col-span-5 flex flex-col gap-[18px]">
               <PillBadge text={NATIONAL_MISSION.eyebrow} bg="#cddd8b" />

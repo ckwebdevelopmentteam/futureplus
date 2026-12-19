@@ -139,7 +139,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("parent")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium text-[15px] cursor-pointer transition-colors ${
             activeTab === "parent"
-              ? "bg-[#103f91] text-white border-[#103f91]"
+              ? "bg-secondary text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -153,7 +153,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("school")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium text-[15px] cursor-pointer transition-colors ${
             activeTab === "school"
-              ? "bg-[#103f91] text-white border-[#103f91]"
+              ? "bg-secondary text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -167,7 +167,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("general")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium text-[15px] cursor-pointer transition-colors ${
             activeTab === "general"
-              ? "bg-[#103f91] text-white border-[#103f91]"
+              ? "bg-secondary text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -183,10 +183,13 @@ function ContactFormsArea() {
         >
           <div className="flex flex-col gap-[24px]">
             <div className="flex flex-col gap-[6px]">
-              <PillBadge text="Parent Enquiry · Classes 5–12" bg="#ffffff" />
+              <PillBadge text="Parent Enquiry" bg="#ffffff" />
               <h2 className="bp-card-title-lg text-[#14261d] m-0">
                 Enquire for Your Child
               </h2>
+              <p className="bp-body m-0">
+                Foundation courses are designed for {SITE_CONFIG.foundationClassRange}.
+              </p>
             </div>
 
             {parentSubmitted ? (
@@ -303,7 +306,7 @@ function ContactFormsArea() {
                           onClick={() => toggleCourse(c.title)}
                           className={`rounded-full px-[12px] py-[6px] border text-[13px] font-medium cursor-pointer transition-colors ${
                             active
-                              ? "bg-[#103f91] text-white border-[#103f91]"
+                              ? "bg-secondary text-white border-secondary"
                               : "bg-[#f4f0e5] text-[#14261d] border-[rgba(20,38,29,0.14)] hover:border-[#14261d]"
                           }`}
                         >

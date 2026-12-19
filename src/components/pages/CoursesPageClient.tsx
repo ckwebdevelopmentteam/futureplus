@@ -1,7 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { BASIC_FOUNDATION_PROGRAMME, TrackId } from "@/data/site-data";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import {
+  BASIC_FOUNDATION_PROGRAMME,
+  COURSE_DIRECTORY_ID,
+  COURSE_TRACKS,
+  type TrackId,
+} from "@/data/site-data";
 import { AppearOnMount, RevealOnScroll } from "@/components/motion/MotionPrimitives";
 import { CourseDirectorySection } from "@/components/sections/CourseDirectorySection";
 import { CTABanner } from "@/components/sections/CTABanner";
@@ -11,19 +17,32 @@ import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 
-const VALID_TRACKS: TrackId[] = ["technology", "business", "skills", "careers"];
+const DIRECTORY_PROPS = { bgColor: "#f4f0e5", showHeader: false };
+
+function FilteredCourseDirectory() {
+  const requestedTrack = useSearchParams().get("track");
+  const track = COURSE_TRACKS.find(({ id }) => id === requestedTrack)?.id ?? "all";
+
+  function updateTrack(nextTrack: TrackId | "all") {
+    const url = new URL(window.location.href);
+    if (nextTrack === "all") {
+      url.searchParams.delete("track");
+    } else {
+      url.searchParams.set("track", nextTrack);
+    }
+    window.history.replaceState(null, "", url);
+  }
+
+  return (
+    <CourseDirectorySection
+      track={track}
+      onTrackChange={updateTrack}
+      {...DIRECTORY_PROPS}
+    />
+  );
+}
 
 export function CoursesPageClient() {
-  const [initialTrack, setInitialTrack] = useState<TrackId | "all">("all");
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const track = params.get("track") as TrackId | null;
-    if (track && VALID_TRACKS.includes(track)) {
-      setInitialTrack(track);
-    }
-  }, []);
-
   return (
     <>
       {/* 1. COURSES HERO */}
@@ -51,8 +70,8 @@ export function CoursesPageClient() {
 
             <AppearOnMount delay={0.32} y={18} className="max-w-[700px]">
               <p className="bp-body m-0" style={{ color: "#45564b" }}>
-                15 industry foundations for Classes 5–10, each with the real size
-                of its industry in India and the world. Pick any one for the{" "}
+                Explore 15 industry foundations for Classes 5–10. Pick a course
+                based on what your child wants to learn in the{" "}
                 <strong className="text-[#14261d]">
                   Basic Foundation Programme
                 </strong>
@@ -79,12 +98,9 @@ export function CoursesPageClient() {
       </section>
 
       {/* 2. FILTERABLE & SEARCHABLE 15-COURSE GRID (SSG ready) */}
-      <CourseDirectorySection
-        key={initialTrack}
-        initialTrack={initialTrack}
-        bgColor="#f4f0e5"
-        showHeader={false}
-      />
+      <Suspense fallback={<CourseDirectorySection {...DIRECTORY_PROPS} />}>
+        <FilteredCourseDirectory />
+      </Suspense>
 
       {/* 3. BASIC FOUNDATION SUMMARY STRIP */}
       <section
@@ -104,7 +120,7 @@ export function CoursesPageClient() {
                 </p>
               </div>
               <div className="shrink-0">
-                <TactileButton href="/contact?type=parent" variant="primary">
+                <TactileButton href={`#${COURSE_DIRECTORY_ID}`} variant="primary">
                   Choose Your First Course
                 </TactileButton>
               </div>

@@ -170,7 +170,7 @@ export function StemKitsSection({ bgColor = "#eae4d3" }: { bgColor?: string }) {
                     <span className="inline-flex rounded-full bg-white px-[14px] py-[4px] text-[13px] font-semibold text-[#14261d]">
                       {kit.badgeText}
                     </span>
-                    <span className="inline-flex rounded-full bg-[#103f91] text-[#f4f0e5] px-[12px] py-[4px] text-[12px] font-semibold">
+                    <span className="inline-flex rounded-full bg-secondary text-[#f4f0e5] px-[12px] py-[4px] text-[12px] font-semibold">
                       DIY Kit
                     </span>
                   </div>
