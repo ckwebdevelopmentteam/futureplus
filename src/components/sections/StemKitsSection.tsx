@@ -3,10 +3,10 @@
 import { buildWhatsAppUrl, STEM_KITS, type StemKitItem } from "@/data/site-data";
 import { motion } from "framer-motion";
 import { useState, type CSSProperties } from "react";
+import { MessageCircle } from "lucide-react";
 import { FRAMER_TWEEN, RevealOnScroll } from "../motion/MotionPrimitives";
 import { HighlightWord } from "../ui/HighlightWord";
 import { PillBadge } from "../ui/PillBadge";
-import { TactileButton } from "../ui/TactileButton";
 
 function KitSpine({ kit }: { kit: StemKitItem }) {
   return (
@@ -136,16 +136,6 @@ export function StemKitsSection({ bgColor = "#eae4d3" }: { bgColor?: string }) {
             </p>
           </div>
 
-          <div className="shrink-0">
-            <TactileButton
-              href={buildWhatsAppUrl(
-                "Hi Future+ Foundery! I'd like to enquire about the 3 Hands-on STEM Kits (Rocket Launcher, Hydraulic Plane Launcher, Telescope)."
-              )}
-              variant="primary"
-            >
-              Enquire STEM Kits
-            </TactileButton>
-          </div>
         </RevealOnScroll>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px] md:gap-[30px]">
@@ -190,7 +180,7 @@ export function StemKitsSection({ bgColor = "#eae4d3" }: { bgColor?: string }) {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-[8px]">
+                <div className="mt-5 flex flex-wrap gap-[8px]">
                   {kit.highlights.map((tag) => (
                     <span
                       key={tag}
@@ -200,6 +190,16 @@ export function StemKitsSection({ bgColor = "#eae4d3" }: { bgColor?: string }) {
                     </span>
                   ))}
                 </div>
+                <a
+                  href={buildWhatsAppUrl(`Hi Future+ Foundery! Could you share the price and availability of the ${kit.title} STEM kit?`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Ask about the ${kit.title} kit on WhatsApp`}
+                  onClick={(event) => event.stopPropagation()}
+                  className="mt-4 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-[#14261d]/20 bg-white/90 px-4 text-sm font-semibold text-[#14261d] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+                >
+                  <MessageCircle size={16} aria-hidden="true" /> Ask about this kit
+                </a>
               </motion.div>
             </RevealOnScroll>
           ))}

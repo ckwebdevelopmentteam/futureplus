@@ -125,7 +125,7 @@ function ContactFormsArea() {
 • Mobile: ${genMobile}${genMessage ? `\n• Message: ${genMessage}` : ""}`;
 
   return (
-    <div className="flex flex-col gap-[20px]">
+    <div id="enquiry" className="flex scroll-mt-5 flex-col gap-[20px]">
       {/* 3 Tab Buttons */}
       <div
         role="tablist"

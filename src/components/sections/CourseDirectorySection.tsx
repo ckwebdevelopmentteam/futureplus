@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import {
   COURSE_DIRECTORY_ID,
   COURSE_TRACKS,
@@ -259,6 +261,15 @@ export function CourseCard({ course }: { course: CourseItem }) {
           <span className="font-semibold">Industry snapshot</span>
           {" · "}{course.oneLineStat}
         </p>
+      }
+      actionSlot={
+        <Link
+          href={{ pathname: "/contact", query: { type: "parent", course: course.title }, hash: "enquiry" }}
+          aria-label={`Enquire about ${course.title}`}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-secondary px-4 text-sm font-semibold text-white transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+        >
+          Enquire about this course <ArrowRight size={15} aria-hidden="true" />
+        </Link>
       }
     />
   );
