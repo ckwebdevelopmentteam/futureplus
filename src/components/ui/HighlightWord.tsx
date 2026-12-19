@@ -14,7 +14,7 @@ export function HighlightWord({
   return (
     <span className="relative inline-flex items-start pr-[24px] md:pr-[30px] pb-[14px] md:pb-[22px]">
       <Tag
-        className={`inline-block rotate-[5deg] fp-gradient-text ${className}`}
+        className={`inline-block rotate-[5deg] fp-gradient-text-readable ${className}`}
       >
         {children}
       </Tag>

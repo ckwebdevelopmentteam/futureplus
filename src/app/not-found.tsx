@@ -6,7 +6,7 @@ import { TactileButton } from "@/components/ui/TactileButton";
 
 export default function NotFound() {
   return (
-    <section className="relative w-full min-h-[82vh] pt-[120px] pb-[100px] bg-[#f4f0e5] flex items-center justify-center overflow-hidden">
+    <section className="relative w-full min-h-[82vh] pt-[120px] pb-[100px] bg-page flex items-center justify-center overflow-hidden">
       {/* Floating school doodle PNGs */}
       <div
         className="pointer-events-none select-none hidden md:block"

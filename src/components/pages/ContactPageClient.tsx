@@ -453,7 +453,7 @@ export function ContactPageClient() {
   return (
     <>
       {/* 1. CONTACT HERO + 3-TAB FORM */}
-      <section className="w-full pt-[100px] md:pt-[130px] xl:pt-[146px] pb-[80px] md:pb-[100px] xl:pb-[140px] bg-[#f4f0e5]">
+      <section className="w-full pt-[100px] md:pt-[130px] xl:pt-[146px] pb-[80px] md:pb-[100px] xl:pb-[140px] bg-page">
         <div className="bp-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[44px] lg:gap-[60px] items-start">
             {/* Left Contact Info & Offices Column (5 cols) */}
@@ -568,7 +568,7 @@ export function ContactPageClient() {
       {/* 2. PROCESS SECTION (WARM STONE) */}
       <section
         className="w-full py-[80px] md:py-[100px] xl:py-[130px]"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-cream)" }}
       >
         <div className="bp-container flex flex-col gap-[40px] md:gap-[50px]">
           <RevealOnScroll

@@ -30,7 +30,7 @@ export function CourseDirectorySection({
   onTrackChange,
   showHeader = true,
   showSearch = true,
-  bgColor = "#eae4d3",
+  bgColor = "var(--bp-cream)",
   maxCourses,
 }: CourseDirectorySectionProps) {
   const [localTrack, setLocalTrack] = useState<TrackId | "all">("all");

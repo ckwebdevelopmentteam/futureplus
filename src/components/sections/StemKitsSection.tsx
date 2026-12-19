@@ -104,7 +104,7 @@ function KitBox3D({ kit, index }: { kit: StemKitItem; index: number }) {
   );
 }
 
-export function StemKitsSection({ bgColor = "#eae4d3" }: { bgColor?: string }) {
+export function StemKitsSection({ bgColor = "var(--bp-cream)" }: { bgColor?: string }) {
   const [rotatedId, setRotatedId] = useState<string | null>(null);
 
   return (

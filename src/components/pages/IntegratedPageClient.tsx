@@ -14,7 +14,7 @@ export function IntegratedPageClient() {
       {/* 1. INTEGRATED SCHOOLS HERO */}
       <section
         className="relative w-full pt-[100px] md:pt-[130px] xl:pt-[146px] overflow-hidden"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-cream)" }}
       >
         <div className="bp-container flex flex-col items-center text-center pb-[36px] md:pb-[50px]">
           <div className="max-w-[920px] w-full flex flex-col items-center gap-[22px] md:gap-[28px]">
@@ -51,7 +51,7 @@ export function IntegratedPageClient() {
       </section>
 
       {/* 2. SEARCHABLE PARTNER SCHOOLS DIRECTORY */}
-      <PartnerSchoolsMarquee mode="searchable" bgColor="#f4f0e5" />
+      <PartnerSchoolsMarquee mode="searchable" bgColor="var(--bp-cream)" />
 
       {/* 3. CTA */}
       <CTABanner variant="school" />

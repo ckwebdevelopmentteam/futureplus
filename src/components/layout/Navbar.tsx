@@ -34,7 +34,7 @@ export function Navbar() {
   return (
     <header
       className="absolute top-0 left-0 right-0 z-40 transition-colors duration-300"
-      style={{ backgroundColor: open ? "#f4f0e5" : "transparent" }}
+      style={{ backgroundColor: open ? "var(--bp-cream)" : "transparent" }}
     >
       <div className="bp-container py-[12px] md:py-[20px]">
         <div className="flex items-center justify-between gap-4">
@@ -118,7 +118,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={FRAMER_TWEEN}
-              className="relative z-40 xl:hidden bg-[#f4f0e5] border-b border-[rgba(20,38,29,0.1)] px-[20px] md:px-[30px] pt-[12px] pb-[28px]"
+              className="relative z-40 xl:hidden bg-page border-b border-[rgba(20,38,29,0.1)] px-[20px] md:px-[30px] pt-[12px] pb-[28px]"
             >
               <nav
                 aria-label="Mobile navigation"

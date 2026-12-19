@@ -16,7 +16,7 @@ export function SchoolsPageClient() {
       {/* 1. SCHOOLS HERO */}
       <section
         className="relative w-full pt-[100px] md:pt-[130px] xl:pt-[146px] overflow-hidden"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-cream)" }}
       >
         <div className="bp-container pb-[40px] md:pb-[60px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] items-center">
@@ -89,7 +89,7 @@ export function SchoolsPageClient() {
       </section>
 
       {/* 2. SCHOOL BENEFITS + PRINCIPAL MESSAGE */}
-      <section className="w-full py-[80px] md:py-[100px] xl:py-[130px] bg-[#f4f0e5]">
+      <section className="w-full py-[80px] md:py-[100px] xl:py-[130px] bg-page">
         <div className="bp-container flex flex-col gap-[44px] md:gap-[60px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[32px] items-stretch">
             {/* Left Benefits Card */}
@@ -173,7 +173,7 @@ export function SchoolsPageClient() {
       </section>
 
       {/* 4. KERALA PARTNER SCHOOLS MARQUEE */}
-      <PartnerSchoolsMarquee mode="marquee" bgColor="#eae4d3" />
+      <PartnerSchoolsMarquee mode="marquee" bgColor="var(--bp-cream)" />
 
       {/* 5. CTA */}
       <CTABanner variant="home" />

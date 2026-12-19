@@ -95,7 +95,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${bricolage.variable} ${instrument.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#f4f0e5] text-[#14261d]">
+      <body className="min-h-screen flex flex-col bg-page text-[#14261d]">
         <JsonLd data={ORGANIZATION_SCHEMA} />
         <div className="relative flex flex-col min-h-screen">
           <Navbar />

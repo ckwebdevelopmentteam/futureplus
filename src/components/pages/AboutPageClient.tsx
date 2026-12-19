@@ -87,7 +87,7 @@ export function AboutPageClient() {
       {/* 1. ABOUT HERO */}
       <section
         className="relative w-full pt-[100px] md:pt-[130px] xl:pt-[146px] overflow-hidden"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-cream)" }}
       >
         <div className="bp-container flex flex-col items-center text-center">
           <div className="max-w-[920px] w-full flex flex-col items-center gap-[22px] md:gap-[28px] pb-[20px]">
@@ -139,7 +139,7 @@ export function AboutPageClient() {
         <WaveDivider variant="default" />
       </section>
 
-      <section aria-labelledby="about-story" className="w-full bg-[#f4f0e5] py-[64px] md:py-[88px] xl:py-[108px]">
+      <section aria-labelledby="about-story" className="w-full bg-page py-[64px] md:py-[88px] xl:py-[108px]">
         <div className="bp-container flex flex-col gap-[36px] md:gap-[50px]">
           <div className="grid items-center gap-[28px] lg:grid-cols-2 lg:gap-[56px]">
             <RevealOnScroll className="flex flex-col items-start gap-[14px]">
@@ -277,7 +277,7 @@ export function AboutPageClient() {
         </div>
       </section>
 
-      <FoundersMissionSection bgColor="#f4f0e5" />
+      <FoundersMissionSection bgColor="var(--bp-cream)" />
 
       <section aria-labelledby="about-in-action" className="w-full bg-[#bcd7ec] py-[64px] md:py-[88px]">
         <div className="bp-container grid items-center gap-[28px] lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:gap-[60px]">
@@ -305,7 +305,7 @@ export function AboutPageClient() {
       <section
         aria-labelledby="about-offices"
         className="w-full py-[64px] md:py-[88px] xl:py-[108px]"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-cream)" }}
       >
         <div className="bp-container flex flex-col gap-[30px] md:gap-[36px]">
           <RevealOnScroll delay={0.18}>

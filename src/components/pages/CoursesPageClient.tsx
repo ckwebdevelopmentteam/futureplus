@@ -17,7 +17,7 @@ import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 
-const DIRECTORY_PROPS = { bgColor: "#f4f0e5", showHeader: false };
+const DIRECTORY_PROPS = { bgColor: "var(--bp-cream)", showHeader: false };
 
 function FilteredCourseDirectory() {
   const requestedTrack = useSearchParams().get("track");
@@ -48,7 +48,7 @@ export function CoursesPageClient() {
       {/* 1. COURSES HERO */}
       <section
         className="relative w-full pt-[100px] md:pt-[130px] xl:pt-[146px] overflow-hidden"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-cream)" }}
       >
         <div className="bp-container flex flex-col items-center text-center pb-[36px] md:pb-[50px]">
           <div className="max-w-[900px] w-full flex flex-col items-center gap-[22px] md:gap-[28px]">
@@ -105,7 +105,7 @@ export function CoursesPageClient() {
       {/* 3. BASIC FOUNDATION SUMMARY STRIP */}
       <section
         id="pathway"
-        className="w-full py-[60px] md:py-[80px] bg-[#eae4d3]"
+        className="w-full py-[60px] md:py-[80px] bg-page"
       >
         <div className="bp-container">
           <RevealOnScroll delay={0.2}>
@@ -130,7 +130,7 @@ export function CoursesPageClient() {
       </section>
 
       {/* 4. STEM KITS */}
-      <StemKitsSection bgColor="#f4f0e5" />
+      <StemKitsSection bgColor="var(--bp-cream)" />
 
       {/* 5. HOME CONVERSION CTA */}
       <CTABanner variant="home" />

@@ -43,7 +43,7 @@ const trackSummaries: Record<TrackId, string> = {
 export function HomePageClient() {
   return (
     <>
-      <section className="relative w-full overflow-hidden bg-[#f4f0e5] pt-[88px] md:pt-[120px] xl:pt-[136px]">
+      <section className="relative w-full overflow-hidden bg-page pt-[88px] md:pt-[120px] xl:pt-[136px]">
         <div className="bp-container flex flex-col items-center gap-4 text-center md:gap-5">
           <PillBadge
             text={`Foundation courses · ${SITE_CONFIG.foundationClassRange}`}
@@ -157,7 +157,7 @@ export function HomePageClient() {
       {/* 2. FOUR FUTURE TRACKS OVERVIEW (WARM STONE) */}
       <section
         className="w-full py-[80px] md:py-[100px] xl:py-[140px]"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-stone)" }}
       >
         <div className="bp-container flex flex-col gap-[40px] md:gap-[50px]">
           <RevealOnScroll
@@ -202,7 +202,7 @@ export function HomePageClient() {
       </section>
 
       {/* 3. WHY START EARLY + IMPACT COUNTER SECTION (CREAM) */}
-      <section className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-[#f4f0e5]">
+      <section className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-page">
         <div className="bp-container flex flex-col gap-[40px] md:gap-[54px]">
           <div className="flex flex-col items-center text-center gap-[20px] md:gap-[26px] max-w-[960px] mx-auto">
             <RevealOnScroll delay={0.15}>
@@ -336,7 +336,7 @@ export function HomePageClient() {
       {/* 5. 4-STAGE LEARNING PATHWAY + BASIC FOUNDATION PROGRAMME */}
       <section
         id="pathway"
-        className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-[#f4f0e5]"
+        className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-page"
       >
         <div className="bp-container flex flex-col gap-[44px] md:gap-[60px]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-[40px] lg:gap-[80px] items-start">
@@ -562,13 +562,13 @@ export function HomePageClient() {
       </section>
 
       {/* 7. 15 COURSE CARDS SEARCHABLE EXPLORER */}
-      <CourseDirectorySection bgColor="#f4f0e5" maxCourses={6} />
+      <CourseDirectorySection bgColor="var(--bp-cream)" maxCourses={6} />
 
       {/* 8. 3 HANDS-ON STEM KITS */}
-      <StemKitsSection bgColor="#eae4d3" />
+      <StemKitsSection bgColor="var(--bp-cream)" />
 
       {/* 9. PARENTS & PRINCIPALS SPLIT + PARTNER SCHOOLS */}
-      <section className="w-full py-[80px] md:py-[100px] xl:py-[130px] bg-[#f4f0e5]">
+      <section className="w-full py-[80px] md:py-[100px] xl:py-[130px] bg-page">
         <div className="bp-container flex flex-col gap-[36px] md:gap-[48px]">
           <RevealOnScroll
             delay={0.15}
@@ -656,10 +656,10 @@ export function HomePageClient() {
       </section>
 
       {/* 10. KERALA PARTNER SCHOOLS MARQUEE */}
-      <PartnerSchoolsMarquee mode="marquee" bgColor="#eae4d3" />
+      <PartnerSchoolsMarquee mode="marquee" bgColor="var(--bp-cream)" />
 
       {/* 11. FOUNDERS & NATIONAL MISSION */}
-      <FoundersMissionSection bgColor="#f4f0e5" />
+      <FoundersMissionSection bgColor="var(--bp-cream)" />
 
       {/* 12. FAQS */}
       <FaqSection items={GENERAL_FAQS} />

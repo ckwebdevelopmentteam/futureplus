@@ -9,6 +9,13 @@ const WAVE_SRC: Record<WaveVariant, string> = {
   green: SITE_ASSETS.waveGreen,
 };
 
+const WAVE_COLOR: Record<WaveVariant, string> = {
+  default: "var(--bp-cream)",
+  gray: "var(--bp-stone)",
+  "light-green": "#0866f5",
+  green: "#103f91",
+};
+
 export function WaveDivider({
   variant = "gray",
   className = "",
@@ -24,10 +31,11 @@ export function WaveDivider({
       <div
         className="absolute inset-x-0 bottom-0 h-[56px] md:h-[76px]"
         style={{
-          backgroundImage: `url(${WAVE_SRC[variant]})`,
-          backgroundRepeat: "repeat-x",
-          backgroundPosition: "center top",
-          backgroundSize: "1920px auto",
+          backgroundColor: WAVE_COLOR[variant],
+          maskImage: `url(${WAVE_SRC[variant]})`,
+          maskRepeat: "repeat-x",
+          maskPosition: "center top",
+          maskSize: "1920px auto",
         }}
       />
     </div>

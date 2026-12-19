@@ -32,7 +32,7 @@ export function CourseDetailClient({
   return (
     <>
       {/* 1. COURSE HERO */}
-      <section className="w-full pt-[100px] md:pt-[130px] xl:pt-[146px] pb-[70px] md:pb-[100px] bg-[#f4f0e5]">
+      <section className="w-full pt-[100px] md:pt-[130px] xl:pt-[146px] pb-[70px] md:pb-[100px] bg-page">
         <div className="bp-container flex flex-col gap-[28px] md:gap-[36px]">
           <AppearOnMount delay={0.12} y={20}>
             <nav
@@ -155,7 +155,7 @@ export function CourseDetailClient({
       {/* 2. INDUSTRY SCALE + WHAT YOU EXPLORE (WARM STONE) */}
       <section
         className="w-full py-[80px] md:py-[100px] xl:py-[130px]"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-cream)" }}
       >
         <div className="bp-container flex flex-col gap-[44px] md:gap-[60px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[30px] items-stretch">
