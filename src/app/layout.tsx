@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { SiteFrame } from "@/components/layout/SiteFrame";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { OFFICES, SITE_CONFIG } from "@/data/site-data";
 
 const bricolage = Bricolage_Grotesque({
@@ -97,12 +95,7 @@ export default function RootLayout({
     <html lang="en" className={`${bricolage.variable} ${instrument.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#f4f0e5] text-[#14261d]">
         <JsonLd data={ORGANIZATION_SCHEMA} />
-        <div className="relative flex flex-col min-h-screen">
-          <Navbar />
-          <main className="flex-1 flex flex-col">{children}</main>
-          <Footer />
-          <FloatingWhatsApp />
-        </div>
+        <SiteFrame>{children}</SiteFrame>
       </body>
     </html>
   );
