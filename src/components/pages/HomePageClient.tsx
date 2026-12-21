@@ -517,10 +517,7 @@ export function HomePageClient() {
                 <p className="bp-body m-0" style={{ color: "#14261d" }}>
                   {FUTURE_SCANNING.lead}
                 </p>
-                <p
-                  className="bp-body-medium m-0 rounded-[16px] bg-white/80 p-[18px] border border-[rgba(20,38,29,0.12)]"
-                  style={{ color: "#14261d" }}
-                >
+                <p className="bp-body-medium m-0 rounded-[16px] border-l-4 border-(--bp-orange) bg-(--bp-cream) p-[18px] text-(--bp-forest)">
                   {FUTURE_SCANNING.highlight}
                 </p>
               </RevealOnScroll>
@@ -533,15 +530,12 @@ export function HomePageClient() {
                 {FUTURE_SCANNING.outcomes.map((out) => (
                   <div
                     key={out.title}
-                    className="rounded-[16px] bg-[#f4f0e5] border border-[rgba(20,38,29,0.14)] p-[16px] flex flex-col gap-[4px]"
+                    className="flex flex-col gap-[6px] rounded-[16px] border-l-4 p-[18px] odd:border-(--bp-orange) odd:bg-[#fff1e5] odd:text-[#a04413] even:border-secondary even:bg-secondary-soft even:text-secondary"
                   >
-                    <h3 className="bp-label-display text-[#14261d] m-0">
+                    <h3 className="bp-label-display m-0 text-inherit">
                       {out.title}
                     </h3>
-                    <p
-                      className="bp-body text-[14px] m-0"
-                      style={{ color: "#45564b" }}
-                    >
+                    <p className="bp-body m-0 text-[14px]">
                       {out.description}
                     </p>
                   </div>

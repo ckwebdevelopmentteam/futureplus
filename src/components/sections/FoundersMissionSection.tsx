@@ -144,7 +144,7 @@ export function FoundersMissionSection({
                 {NATIONAL_MISSION.tagline}
               </p>
               <div className="flex flex-wrap gap-[12px] pt-[8px]">
-                <TactileButton href="/courses" variant="primary">
+                <TactileButton href="/courses" variant="orange" className="focus-visible:outline-white!">
                   Explore Our Courses
                 </TactileButton>
                 <TactileButton href="/schools" variant="white">
@@ -164,13 +164,13 @@ export function FoundersMissionSection({
                 </p>
               ))}
               <div className="pt-[8px] flex flex-wrap gap-[10px]">
-                <span className="inline-flex rounded-full border border-white/20 px-[16px] py-[6px] text-[14px] text-[#f4f0e5]">
+                <span className="inline-flex rounded-full bg-(--bp-peach) px-[16px] py-[6px] text-[14px] text-(--bp-forest)">
                   One child at a time.
                 </span>
-                <span className="inline-flex rounded-full border border-white/20 px-[16px] py-[6px] text-[14px] text-[#f4f0e5]">
+                <span className="inline-flex rounded-full bg-(--bp-peach) px-[16px] py-[6px] text-[14px] text-(--bp-forest)">
                   One school at a time.
                 </span>
-                <span className="inline-flex rounded-full border border-white/20 px-[16px] py-[6px] text-[14px] text-[#d6e59a]">
+                <span className="inline-flex rounded-full bg-[#ff9933] px-[16px] py-[6px] text-[14px] text-(--bp-forest)">
                   One stronger India.
                 </span>
               </div>
