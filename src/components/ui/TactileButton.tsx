@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ReactNode } from "react";
 import { FRAMER_TWEEN } from "../motion/MotionPrimitives";
 
-export type ButtonVariant = "default" | "primary" | "white" | "nav" | "gray";
+export type ButtonVariant = "default" | "primary" | "orange" | "white" | "nav" | "gray";
 
 const FILLED_STYLES = {
   bg: "var(--bp-secondary)",
@@ -38,6 +38,15 @@ const VARIANT_STYLES: Record<
   },
   primary: {
     ...FILLED_STYLES,
+    padding: "px-[30px] py-[10px] md:py-[16px]",
+  },
+  orange: {
+    bg: "#ff9933",
+    border: "#ff9933",
+    shadow: "0px 4px 0px 0px var(--bp-orange-shadow)",
+    hoverBg: "var(--bp-peach)",
+    hoverShadow: "0px 7px 0px 0px var(--bp-orange-shadow)",
+    text: "var(--bp-forest)",
     padding: "px-[30px] py-[10px] md:py-[16px]",
   },
   white: {

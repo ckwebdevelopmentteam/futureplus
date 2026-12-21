@@ -157,23 +157,20 @@ export function Footer() {
           </div>
         </RevealOnScroll>
 
-        {/* Bottom Dark Pill Bar + THYNCK Credit */}
+        {/* Copyright, credit, and policies */}
         <RevealOnScroll delay={0.42}>
-          <div
-            className="rounded-[24px] md:rounded-full px-[20px] md:px-[30px] py-[16px] flex flex-col md:flex-row items-center justify-between gap-[14px]"
-            style={{ backgroundColor: "#14261d" }}
-          >
-            <p className="bp-body text-[14px] text-[#f4f0e5]/85 m-0 text-center md:text-left">
+          <div className="rounded-[24px] md:rounded-full bg-white px-[20px] md:px-[30px] py-[16px] flex flex-col md:flex-row items-center justify-between gap-[14px]">
+            <p className="bp-body text-[14px] text-slate-800 m-0 text-center md:text-left">
               © futureplusfoundery.com. All rights reserved.
             </p>
 
-            <p className="bp-body text-[14px] text-[#f4f0e5]/85 m-0 text-center">
+            <p className="bp-body text-[14px] text-slate-800 m-0 text-center">
               Designed and developed by{" "}
               <a
                 href="https://www.thynck.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#d6e59a] hover:text-[#e8722c] font-semibold underline underline-offset-4 transition-colors"
+                className="text-secondary hover:text-(--bp-secondary-hover) font-semibold underline underline-offset-4 transition-colors"
               >
                 THYNCK
               </a>
@@ -182,19 +179,19 @@ export function Footer() {
             <div className="flex flex-wrap items-center justify-center gap-[20px]">
               <Link
                 href="/terms"
-                className="bp-body text-[14px] text-[#f4f0e5]/85 hover:text-[#e8722c] transition-colors"
+                className="bp-body text-[14px] text-slate-800 hover:text-secondary transition-colors"
               >
                 Terms &amp; Conditions
               </Link>
               <Link
                 href="/privacy"
-                className="bp-body text-[14px] text-[#f4f0e5]/85 hover:text-[#e8722c] transition-colors"
+                className="bp-body text-[14px] text-slate-800 hover:text-secondary transition-colors"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/refund"
-                className="bp-body text-[14px] text-[#f4f0e5]/85 hover:text-[#e8722c] transition-colors"
+                className="bp-body text-[14px] text-slate-800 hover:text-secondary transition-colors"
               >
                 Cancellation &amp; Refund
               </Link>
