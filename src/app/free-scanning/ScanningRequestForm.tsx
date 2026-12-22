@@ -40,7 +40,7 @@ export function ScanningRequestForm({ placement }: { placement: string }) {
       requestMessage,
       "",
       `Parent / guardian: ${parentName}`,
-      `WhatsApp number: ${phone}`,
+      `Phone number: ${phone}`,
       `Child's current class: ${grade}`,
       `Source: Future+ Foundery Early Career Discovery landing page${campaignLabel ? ` (${campaignLabel})` : ""}`,
     ].join("\n");
@@ -103,20 +103,20 @@ export function ScanningRequestForm({ placement }: { placement: string }) {
           />
         </label>
         <label className="grid gap-1.5 text-sm font-semibold">
-          WhatsApp number
+          Phone number
           <input
             className={fieldClass}
             type="tel"
             name="phone"
             autoComplete="tel"
-            placeholder="+91  Enter mobile number"
+            placeholder="+91  Enter phone number"
             pattern={"\\+?(?:[0-9][ ]?){10,15}"}
             title="Enter 10 to 15 digits, with an optional country code."
             maxLength={30}
             required
           />
         </label>
-        <button type="submit" disabled={status === "sending"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-secondary px-5 py-3 font-bold text-white transition-colors hover:bg-(--bp-secondary-hover) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary disabled:opacity-60">
+        <button type="submit" disabled={status === "sending"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-linear-to-r from-[#6933a5] to-[#5551a9] px-5 py-3 font-bold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary disabled:opacity-60">
           {status === "sending" ? "Sending enquiry…" : "Submit enquiry"}
           {status !== "sending" && <ArrowUpRight size={18} aria-hidden="true" />}
         </button>

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Noto_Sans_Malayalam, Reddit_Sans } from "next/font/google";
-import { BookOpen, CalendarCheck, Check, Compass, GraduationCap, MessageCircle, Phone, Route, Sparkles } from "lucide-react";
+import { BookOpen, CalendarCheck, Check, GraduationCap, MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { buildWhatsAppUrl, COURSES, COURSE_TRACKS, FUTURE_SCANNING, SITE_CONFIG, TEAM_SHOWCASE } from "@/data/site-data";
+import { buildWhatsAppUrl, COURSES, COURSE_TRACKS, SITE_CONFIG, TEAM_SHOWCASE } from "@/data/site-data";
 import { ScanningRequestButton, ScanningRequestProvider } from "./ScanningRequestDialog";
 import { GUIDANCE_CLASS_RANGE } from "./guidance";
 
@@ -23,7 +23,24 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [banner] },
 };
 
-const outcomeIcons = [Sparkles, Compass, GraduationCap, Route];
+const sessionStory = [
+  {
+    title: "We begin by listening to you and your child.",
+    description: "Tell us what your child loves, what they are curious about and what questions you have about their future. This conversation helps us understand their interests and aspirations.",
+  },
+  {
+    title: "Together, we open up new possibilities.",
+    description: "We introduce future career fields and learning opportunities your child may not have explored yet. They can begin to imagine what they could become.",
+  },
+  {
+    title: "We find a starting point that feels right.",
+    description: "Our specialists discuss which Future+ learning areas could suit your child, helping you choose where they can begin exploring.",
+  },
+  {
+    title: "You leave with a clearer direction.",
+    description: "Together, we plan a suitable next step, from exploring interests through Discovery to building foundational skills in a field your child enjoys.",
+  },
+];
 const sessionSteps = [
   { title: "Enquire about Future+ Foundery", description: "Share your contact details and your child’s class. Our team will arrange a time to speak with you." },
   { title: "Understand your child’s potential", description: "Discuss your child’s interests, strengths, curiosity and aspirations with a specialist." },
@@ -39,8 +56,10 @@ const questions = [
 ];
 
 const panel = "rounded-2xl border border-[#e8e5ed] bg-white shadow-[0_3px_12px_rgba(43,25,64,0.045)]";
+const softGradient = "bg-linear-to-br from-[#faf6ff] via-white to-[#eef7ff]";
+const tileGradient = "bg-linear-to-br from-[#f0e8fb] to-[#eef6fc]";
 const sectionTitle = "text-[clamp(1.45rem,2.5vw,1.9rem)] leading-tight font-bold tracking-[-0.025em] text-[#252231]";
-const cta = "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-secondary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-(--bp-secondary-hover) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary";
+const cta = "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-linear-to-r from-[#6933a5] to-[#5551a9] px-5 py-3 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary";
 
 function SessionLink({ placement, className = cta }: { placement: string; className?: string }) {
   return <ScanningRequestButton placement={placement} className={className} />;
@@ -48,7 +67,7 @@ function SessionLink({ placement, className = cta }: { placement: string; classN
 
 export default function FreeScanningPage() {
   return (
-    <div className={`${reddit.className} flex min-h-screen flex-1 flex-col bg-white text-[#252231]`}>
+    <div className={`${reddit.className} flex min-h-screen flex-1 flex-col bg-linear-to-b from-white via-[#fdfbff] to-white text-[#252231]`}>
       <ScanningRequestProvider buttonClassName={`${cta} w-full`}>
       <header className="border-b border-[#efedf2] bg-white">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
@@ -80,8 +99,8 @@ export default function FreeScanningPage() {
         </section>
 
         <div className="mt-5 grid items-start gap-5 min-[900px]:grid-cols-[minmax(0,1fr)_350px] min-[900px]:grid-rows-[auto_1fr] xl:grid-cols-[minmax(0,1fr)_390px] xl:gap-7">
-          <section aria-labelledby="scanning-title" className={`${panel} p-5 sm:p-7`}>
-            <div className="flex items-center gap-2 text-sm font-bold text-secondary"><Sparkles size={18} aria-hidden="true" /> Early Career Discovery Programme</div>
+          <section aria-labelledby="scanning-title" className={`${panel} ${softGradient} p-5 sm:p-7`}>
+            <p className="text-sm font-bold text-secondary">Early Career Discovery Programme</p>
             <h1 id="scanning-title" className="mt-3 max-w-[24ch] text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.14] font-extrabold tracking-[-0.035em]">Give your child’s future <span className="text-secondary">the right direction.</span></h1>
             <p lang="ml" className={`${malayalam.className} mt-4 text-[16px] leading-[1.85] font-semibold text-[#4c355e] sm:text-[17px]`}>
               നിങ്ങളുടെ കുട്ടിയുടെ ഭാവിക്ക് ഇന്നേ ശരിയായ ദിശ കണ്ടെത്താം. ഞങ്ങളുടെ വിദഗ്ധരുമായി സംസാരിക്കാം.
@@ -93,7 +112,7 @@ export default function FreeScanningPage() {
                 { icon: GraduationCap, label: "Who can join", value: GUIDANCE_CLASS_RANGE },
                 { icon: BookOpen, label: "Explore", value: `${COURSES.length} learning areas` },
               ].map(({ icon: Icon, label, value }, index) => (
-                <div key={label} className={`rounded-xl bg-[#f6f2fa] p-3.5 ${index === 2 ? "col-span-2 sm:col-span-1" : ""}`}>
+                <div key={label} className={`rounded-xl border border-white/70 ${tileGradient} p-3.5 ${index === 2 ? "col-span-2 sm:col-span-1" : ""}`}>
                   <Icon size={20} className="mb-2 text-secondary" aria-hidden="true" />
                   <p className="text-xs font-medium text-[#6f6479]">{label}</p>
                   <p className="mt-1 text-base leading-tight font-bold text-[#34213f] sm:text-[17px]">{value}</p>
@@ -104,7 +123,7 @@ export default function FreeScanningPage() {
           </section>
 
           <aside className="min-[900px]:sticky min-[900px]:top-5 min-[900px]:col-start-2 min-[900px]:row-start-1 min-[900px]:row-span-2">
-            <section id="book" aria-labelledby="book-title" className={`${panel} scroll-mt-5 overflow-hidden`}>
+            <section id="book" aria-labelledby="book-title" className={`${panel} ${softGradient} scroll-mt-5 overflow-hidden`}>
               <div className="px-5 pt-5 pb-3 sm:px-5">
                 <h2 id="book-title" className="text-[23px] leading-tight font-extrabold tracking-tight">What is Future+ Foundery?</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-[#625c6d]">An early career discovery and development programme for students in {GUIDANCE_CLASS_RANGE.toLowerCase()}. We help children discover their interests, explore future career fields and develop their potential from an early age.</p>
@@ -132,51 +151,65 @@ export default function FreeScanningPage() {
           </aside>
 
           <div className="min-w-0 space-y-5 xl:space-y-7">
-            <section aria-labelledby="scanning-outcomes" className={`${panel} overflow-hidden p-5 sm:p-7`}>
-              <h2 id="scanning-outcomes" className={sectionTitle}>What to expect from your guidance session</h2>
-              <p className="mt-2 text-[15px] text-[#625c6d]">Personal guidance to help your child take the next step with confidence.</p>
-              <div className="mt-4 grid items-center gap-4 sm:grid-cols-[1fr_0.8fr] min-[900px]:grid-cols-1 xl:grid-cols-[1fr_0.8fr]">
-                <ul className="space-y-3">
-                  {FUTURE_SCANNING.outcomes.map((outcome, index) => {
-                    const Icon = outcomeIcons[index];
-                    return (
-                      <li key={outcome.title} className="flex items-start gap-3">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#f3ebf9] text-secondary"><Icon size={19} aria-hidden="true" /></span>
-                        <div><h3 className="text-[15px] leading-snug font-bold">{outcome.title}</h3><p className="mt-1 text-[14px] leading-snug text-[#625c6d]">{outcome.description}</p></div>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <div className="relative mx-auto aspect-[4/3] w-full max-w-[300px] overflow-hidden rounded-2xl bg-linear-to-br from-[#f6f1fc] to-[#eaf6fc]">
-                  <Image src="/posters/scanning-career-avatars.webp" alt="Young students imagining themselves in different future careers" fill sizes="(min-width: 640px) 300px, 90vw" className="object-contain object-bottom" />
-                </div>
+            <section aria-labelledby="scanning-outcomes" className={`${panel} ${softGradient} overflow-hidden p-5 sm:p-7`}>
+              <h2 id="scanning-outcomes" className={sectionTitle}>What to expect from our session</h2>
+              <p className="mt-3 max-w-[55ch] text-[15px] leading-relaxed text-[#625c6d]">Every parent wonders, “What could my child become?” Our session begins with that question and helps your family find a direction to explore together.</p>
+              <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-2xl border border-[#e8e2ef] bg-[#f4eef9]">
+                <Image
+                  src="/posters/future-plus-guidance-session.webp"
+                  alt="A parent and child talking with a career guidance specialist about future learning possibilities"
+                  fill
+                  sizes="(min-width: 1024px) 740px, 100vw"
+                  className="object-cover"
+                />
               </div>
-              <SessionLink placement="session-benefits" className={`${cta} mt-5 w-full sm:w-auto`} />
+              <ol className="relative mt-6 space-y-5 before:absolute before:top-4 before:bottom-4 before:left-[15px] before:w-px before:bg-linear-to-b before:from-[#d7bdeb] before:to-[#b9cde9]">
+                {sessionStory.map((chapter, index) => (
+                  <li key={chapter.title} className="relative flex items-start gap-3">
+                    <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-linear-to-br from-[#eee2fb] to-[#ddeefa] text-sm font-bold text-secondary ring-2 ring-white">
+                      {index + 1}
+                    </span>
+                    <div className="min-w-0 flex-1 rounded-xl border border-[#ebe5f1] bg-white/85 p-4">
+                      <h3 className="text-[16px] leading-snug font-bold text-[#34213f]">{chapter.title}</h3>
+                      <p className="mt-2 text-[14px] leading-relaxed text-[#625c6d] sm:text-[15px]">{chapter.description}</p>
+                      {index === 1 && (
+                        <div className="relative mx-auto mt-3 aspect-[3/2] w-full max-w-[250px] overflow-hidden rounded-xl bg-linear-to-br from-[#f6f1fc] to-[#eaf6fc]">
+                          <Image src="/posters/scanning-career-avatars.webp" alt="Students imagining their future careers in aerospace, science and robotics" fill sizes="250px" className="object-contain object-bottom" />
+                        </div>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e4d9f1] bg-linear-to-r from-[#efe5fa] to-[#e9f3fd] p-4">
+                <p className="min-w-[12rem] flex-1 text-sm font-semibold leading-relaxed text-[#49345f]">Start the conversation about your child’s future today.</p>
+                <SessionLink placement="session-benefits" className={`${cta} w-full shrink-0 sm:w-auto`} />
+              </div>
             </section>
 
             <section aria-labelledby="discovery-title" className={`${panel} overflow-hidden`}>
               <div className="relative aspect-[16/9] overflow-hidden bg-[#f6f1fa]">
                 <Image src="/posters/scanning-future-boy.webp" alt="An aspiring schoolboy sees his future as an aerospace engineer in a mirror" fill sizes="(min-width: 1024px) 740px, 100vw" className="object-cover" />
               </div>
-              <div className="p-5 sm:p-7">
+              <div className={`${softGradient} p-5 sm:p-7`}>
                 <p lang="ml" className={`${malayalam.className} mb-2 text-sm leading-relaxed font-semibold text-secondary`}>ഇഷ്ടമുള്ള മേഖലകൾ പരീക്ഷിച്ചറിയാം</p>
                 <h2 id="discovery-title" className={sectionTitle}>The Discovery Programme</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-[#625c6d]">Give your child time to explore different subjects through hands-on learning and discover what truly interests them.</p>
                 <div className="mt-4 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-[#f6f2fa] p-4"><p className="text-2xl font-extrabold text-secondary">2 courses</p><p className="mt-1 text-sm text-[#625c6d]">Choose from {COURSES.length} learning areas</p></div>
-                  <div className="rounded-xl bg-[#f6f2fa] p-4"><p className="text-2xl font-extrabold text-secondary">2 months</p><p className="mt-1 text-sm text-[#625c6d]">Explore, learn and find a direction</p></div>
+                  <div className={`rounded-xl ${tileGradient} p-4`}><p className="text-2xl font-extrabold text-secondary">2 courses</p><p className="mt-1 text-sm text-[#625c6d]">Choose from {COURSES.length} learning areas</p></div>
+                  <div className={`rounded-xl ${tileGradient} p-4`}><p className="text-2xl font-extrabold text-secondary">2 months</p><p className="mt-1 text-sm text-[#625c6d]">Explore, learn and find a direction</p></div>
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-[#625c6d]">Children can progress to Level 1 Foundation in an area they enjoy or explore another course. Ask our team about Discovery during your session.</p>
                 <SessionLink placement="discovery" className={`${cta} mt-4 w-full sm:w-auto`} />
               </div>
             </section>
 
-            <section aria-labelledby="scanning-courses-title" className={`${panel} p-5 sm:p-7`}>
+            <section aria-labelledby="scanning-courses-title" className={`${panel} ${softGradient} p-5 sm:p-7`}>
               <h2 id="scanning-courses-title" className={sectionTitle}>Explore {COURSES.length} future learning areas</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-[#625c6d]">Future+ Foundery runs alongside school, giving children opportunities to explore industries, technologies, languages and career pathways.</p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {COURSE_TRACKS.map((track) => (
-                  <section key={track.id} aria-labelledby={`track-${track.id}`} className="overflow-hidden rounded-xl border border-[#eae5ef]">
+                  <section key={track.id} aria-labelledby={`track-${track.id}`} className="overflow-hidden rounded-xl border border-[#eae5ef] bg-white/90">
                     <div className="relative aspect-[5/2] bg-[#f6f2fa]"><Image src={track.cardImage} alt="" fill sizes="(min-width: 640px) 350px, 90vw" className="object-cover" /></div>
                     <div className="p-3.5">
                       <h3 id={`track-${track.id}`} className="font-bold text-secondary">{track.shortTitle}</h3>
@@ -194,7 +227,7 @@ export default function FreeScanningPage() {
 
             <section aria-labelledby="scanning-steps" className={`${panel} overflow-hidden`}>
               <div className="relative aspect-[16/9] bg-[#f6f1fa]"><Image src="/posters/scanning-parents.webp" alt="Parents watching their daughter explore a science project" fill sizes="(min-width: 1024px) 740px, 100vw" className="object-cover" /></div>
-              <div className="p-5 sm:p-7">
+              <div className={`${softGradient} p-5 sm:p-7`}>
                 <h2 id="scanning-steps" className={sectionTitle}>Help your child start early, with confidence</h2>
                 <p className="mt-2 text-[15px] text-[#625c6d]">A personal session to help parents and children make informed decisions about the future.</p>
                 <ol className="mt-5 space-y-4">
@@ -206,7 +239,7 @@ export default function FreeScanningPage() {
               </div>
             </section>
 
-            <section aria-labelledby="scanning-team" className={`${panel} p-5 sm:p-7`}>
+            <section aria-labelledby="scanning-team" className={`${panel} ${softGradient} p-5 sm:p-7`}>
               <div className="grid items-center gap-5 sm:grid-cols-[1fr_1fr] min-[900px]:grid-cols-1 xl:grid-cols-[1fr_1fr]">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#f5f0f9]"><Image src={TEAM_SHOWCASE.image} alt="The Future+ Foundery team" fill sizes="(min-width: 640px) 350px, 90vw" className="object-cover" /></div>
                 <div><h2 id="scanning-team" className={sectionTitle}>Meet the Future+ team</h2><p className="mt-3 text-[15px] leading-relaxed text-[#625c6d]">{TEAM_SHOWCASE.description}</p><p className="mt-4 flex items-center gap-2 text-sm font-bold text-secondary"><Check size={18} aria-hidden="true" /> Personal guidance from our specialists</p></div>
