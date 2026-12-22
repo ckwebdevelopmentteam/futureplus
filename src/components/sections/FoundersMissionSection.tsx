@@ -7,7 +7,7 @@ import { PillBadge } from "../ui/PillBadge";
 import { TactileButton } from "../ui/TactileButton";
 
 export function FoundersMissionSection({
-  bgColor = "#f4f0e5",
+  bgColor = "var(--bp-cream)",
 }: {
   bgColor?: string;
 }) {

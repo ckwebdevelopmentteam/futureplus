@@ -30,7 +30,7 @@ export function CourseDirectorySection({
   onTrackChange,
   showHeader = true,
   showSearch = true,
-  bgColor = "#eae4d3",
+  bgColor = "var(--bp-stone)",
   maxCourses,
 }: CourseDirectorySectionProps) {
   const [localTrack, setLocalTrack] = useState<TrackId | "all">("all");
@@ -85,10 +85,8 @@ export function CourseDirectorySection({
                 15 Industry Foundations
               </span>
               <h2 className="bp-h2 m-0 flex flex-wrap items-center gap-x-[12px] gap-y-1">
-                <span>A</span>
-                <span>World</span>
-                <span>of</span>
-                <HighlightWord>Possibilities</HighlightWord>
+                <span>Explore</span>
+                <HighlightWord>Courses</HighlightWord>
               </h2>
               <p className="bp-body m-0 max-w-[640px]" style={{ color: "#45564b" }}>
                 Explore 15 industry foundations and see what students will learn
@@ -256,12 +254,6 @@ export function CourseCard({ course }: { course: CourseItem }) {
         { label: "4 live classes · 1 month" },
         { label: course.trackLabel, backgroundColor: track?.cardBg, borderColor: track?.accentBorder },
       ]}
-      statSlot={
-        <p className="m-0 border-t border-[#14261d]/10 pt-3 text-[13px] leading-snug text-[#45564b]">
-          <span className="font-semibold">Industry snapshot</span>
-          {" · "}{course.oneLineStat}
-        </p>
-      }
       actionSlot={
         <Link
           href={{ pathname: "/contact", query: { type: "parent", course: course.title }, hash: "enquiry" }}

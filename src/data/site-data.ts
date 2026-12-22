@@ -86,7 +86,6 @@ export interface StemKitItem {
   id: "rocket" | "plane" | "telescope";
   title: string;
   subtitle: string;
-  badgeText: string;
   highlights: string[];
   image: string;
   topImage: string;
@@ -94,8 +93,6 @@ export interface StemKitItem {
   boxWidth: number;
   boxHeight: number;
   boxDepth: number;
-  cardBg: string;
-  accentBorder: string;
 }
 
 export const SITE_ASSETS = {
@@ -105,15 +102,14 @@ export const SITE_ASSETS = {
   heroLeft: "/images/futureplus/hero/student-at-laptop.webp",
   heroCenter: "/images/futureplus/hero/robotics-team.webp",
   heroRight: "/images/futureplus/hero/student-at-microscope.webp",
-  parentsHero: "/images/futureplus/drone.jpg",
+  parentsHero: "/images/futureplus/parents-workshop.webp",
   heroSmiley: "/images/aA8bUrKmf4GfJNsY0xEjF5I75gs.svg",
   heroClover: "/images/AfZGN6DSouiNYotVm1vb4TQpbl8.svg",
-  counterImage: "/images/futureplus/school_yes.jpg",
+  counterImage: "/images/futureplus/school-workshop.webp",
   stepImage: "/images/futureplus/pathway_students.jpg",
   courseCardBg: "/images/futureplus/course_card_bg.jpg",
   stepIcon: "/images/KnuAAevL4eKiiHfDiUtsXamYOls.svg",
   onlineImage: "/images/futureplus/scanning.jpg",
-  stemBannerImage: "/images/futureplus/school_yes.jpg",
   teamImage: "/images/futureplus/team.jpg",
   arrowRightDark: "/images/zDghtJzVbGnh324Wtha558i72c.svg",
   arrowRightLight: "/images/CAbS9gkiotvmVlJ57grEiwkR3A.svg",
@@ -962,11 +958,9 @@ export const STEM_KITS: StemKitItem[] = [
   {
     id: "rocket",
     title: "Rocket Launcher",
-    subtitle: "Build!! & Launch to the Stars and Beyond!",
-    badgeText: "Future+ Foundery · 10+",
+    subtitle: "Build a model rocket, send it skyward with the included launcher, and see how far it goes.",
     highlights: [
       "Dynamic Launcher Included",
-      "Ages 10+",
       "Sustainable material",
     ],
     image: "/images/futureplus/stem_front_rocket.jpg",
@@ -975,17 +969,13 @@ export const STEM_KITS: StemKitItem[] = [
     boxWidth: 166,
     boxHeight: 212,
     boxDepth: 50,
-    cardBg: "#bcd7ec",
-    accentBorder: "#5488b2",
   },
   {
     id: "plane",
     title: "Hydraulic Plane Launcher",
-    subtitle: "Build. Launch. Play",
-    badgeText: "Future+ Foundery · 10+",
+    subtitle: "Build a model plane, then see how hydraulic power sends it into flight.",
     highlights: [
       "Fly Planes with Hydraulic Power",
-      "Ages 10+",
       "Sustainable material",
     ],
     image: "/images/futureplus/stem_front_plane.jpg",
@@ -994,19 +984,15 @@ export const STEM_KITS: StemKitItem[] = [
     boxWidth: 212,
     boxHeight: 165,
     boxDepth: 50,
-    cardBg: "#f5ccb0",
-    accentBorder: "#ba9275",
   },
   {
     id: "telescope",
     title: "Telescope",
-    subtitle: "Discover new secrets through the lens of curiosity!",
-    badgeText: "Future+ Foundery · 10+",
+    subtitle: "Assemble your own telescope and take a closer look at objects in the distance.",
     highlights: [
-      "Up to 8X zoom",
+      "Up to 8× zoom",
       "Measure height & distance",
       "Simple DIY, easy steps",
-      "Ages 10+",
     ],
     image: "/images/futureplus/stem_front_scope.jpg",
     topImage: "/images/futureplus/stem_top_scope.jpg",
@@ -1014,8 +1000,6 @@ export const STEM_KITS: StemKitItem[] = [
     boxWidth: 212,
     boxHeight: 164,
     boxDepth: 49,
-    cardBg: "#cddd8b",
-    accentBorder: "#a0af64",
   },
 ];
 

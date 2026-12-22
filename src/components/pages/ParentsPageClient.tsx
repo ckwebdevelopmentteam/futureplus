@@ -20,7 +20,7 @@ export function ParentsPageClient() {
       {/* 1. PARENTS HERO */}
       <section
         className="relative w-full pt-[100px] md:pt-[130px] xl:pt-[146px] overflow-hidden"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-stone)" }}
       >
         <div className="bp-container pb-[40px] md:pb-[60px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] items-center">
@@ -73,7 +73,7 @@ export function ParentsPageClient() {
               <div className="rounded-[24px] overflow-hidden aspect-[4/4.4] w-full shadow-sm">
                 <img
                   src={SITE_ASSETS.parentsHero}
-                  alt="Parent and child exploring learning opportunities together"
+                  alt="A father and son working together on a small drone at home"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -85,7 +85,7 @@ export function ParentsPageClient() {
       </section>
 
       {/* 2. 4 CORE PILLARS FOR PARENTS */}
-      <section className="w-full py-[80px] md:py-[100px] xl:py-[130px] bg-[#f4f0e5]">
+      <section className="w-full py-[80px] md:py-[100px] xl:py-[130px] bg-(--bp-cream)">
         <div className="bp-container flex flex-col gap-[40px] md:gap-[50px]">
           <RevealOnScroll delay={0.18} className="text-center max-w-[820px] mx-auto">
             <h2 className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[12px] gap-y-1">
@@ -171,7 +171,7 @@ export function ParentsPageClient() {
       <FlipCardsSection />
 
       {/* 4. PARENTS CLOSING CALLOUT + FAQS */}
-      <section className="w-full pt-[80px] pb-7 bg-[#f4f0e5]">
+      <section className="w-full pt-[80px] pb-7 bg-(--bp-cream)">
         <div className="bp-container text-center max-w-[820px] mx-auto flex flex-col items-center gap-[18px]">
           <RevealOnScroll delay={0.18}>
             <h2 className="bp-h2 m-0 text-[36px] md:text-[56px]">

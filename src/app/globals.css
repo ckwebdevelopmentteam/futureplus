@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bp-cream: #f4f0e5;
+  --bp-cream: var(--bp-cream-light);
   --bp-cream-soft: #f2eee8;
   --bp-cream-light: #faf7f3;
-  --bp-stone: #eae4d3;
+  --bp-stone: #f2ede4;
+  --bp-section-blue: #e7f1f8;
+  --bp-section-green: #f2f6e5;
+  --bp-section-pink: #faedf5;
+  --bp-section-peach: #fff0e5;
+  --bp-section-lavender: #f7f1fb;
   --bp-forest: #14261d;
   --bp-forest-20: rgba(20, 38, 29, 0.2);
   --bp-forest-10: rgba(20, 38, 29, 0.1);
@@ -302,34 +307,25 @@ body {
   animation-play-state: paused;
 }
 
-@keyframes fp-kit-float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
+.fp-kit-card {
+  border-color: color-mix(in srgb, var(--bp-secondary) 26%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--fp-purple) 21%, transparent),
+    color-mix(in srgb, var(--bp-secondary) 14%, transparent)
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%), 0 10px 28px color-mix(in srgb, var(--bp-secondary) 11%, transparent);
+  backdrop-filter: blur(14px);
 }
 
 .fp-kit-stage {
-  background: radial-gradient(65% 58% at 50% 10%, rgba(8, 102, 245, 0.34), transparent 72%), #071426;
+  border-color: color-mix(in srgb, var(--bp-secondary) 16%, transparent);
+  background: radial-gradient(ellipse at 50% 24%, rgb(255 255 255 / 65%), transparent 75%),
+    linear-gradient(160deg, rgb(255 255 255 / 60%), color-mix(in srgb, var(--fp-purple) 11%, white 66%));
   perspective: 1200px;
 }
 
-.fp-kit-stars {
-  background-image:
-    radial-gradient(1.5px 1.5px at 14% 22%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(1px 1px at 34% 72%, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(1.5px 1.5px at 72% 28%, rgba(204, 238, 255, 0.85), transparent),
-    radial-gradient(1px 1px at 86% 78%, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(1px 1px at 56% 52%, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(1.5px 1.5px at 20% 86%, rgba(255, 255, 255, 0.75), transparent),
-    radial-gradient(1px 1px at 90% 16%, rgba(255, 255, 255, 0.7), transparent);
-}
-
-.fp-kit-float {
-  animation: fp-kit-float 6s ease-in-out infinite;
+.fp-kit-model {
   transform-style: preserve-3d;
 }
 
@@ -342,8 +338,13 @@ body {
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.fp-kit-card:hover .fp-kit-box,
-.fp-kit-card[data-rotated="true"] .fp-kit-box {
+@media (hover: hover) {
+  .fp-kit-stage:hover .fp-kit-box {
+    --kit-ry: 28deg;
+  }
+}
+
+.fp-kit-stage[data-rotated="true"] .fp-kit-box {
   --kit-ry: 28deg;
 }
 
@@ -448,14 +449,17 @@ body {
 }
 
 .fp-kit-shadow {
-  background: radial-gradient(closest-side, rgba(5, 185, 245, 0.38), transparent);
+  background: radial-gradient(closest-side, rgb(48 34 62 / 24%), transparent);
   filter: blur(3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fp-marquee-track,
-  .fp-marquee-track-reverse,
-  .fp-kit-float {
+  .fp-marquee-track-reverse {
     animation: none;
+  }
+
+  .fp-kit-box {
+    transition: none;
   }
 }

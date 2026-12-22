@@ -21,8 +21,6 @@ export interface NotchedProjectCardProps {
   /** Pill at the top of the cover */
   badge?: string;
   tags?: { label: string; backgroundColor?: string; borderColor?: string }[];
-  /** Optional sleek stat/meta block below description */
-  statSlot?: React.ReactNode;
   actionSlot?: React.ReactNode;
   /** Optional product screen layered over the cover photo */
   screen?: { src: string; alt: string; className?: string };
@@ -51,7 +49,6 @@ export function NotchedProjectCard({
   imageAlt = "",
   badge,
   tags = [],
-  statSlot,
   actionSlot,
   screen,
   dim = screen ? 0.45 : 0,
@@ -176,24 +173,18 @@ export function NotchedProjectCard({
             </p>
           )}
 
-          {(statSlot || tags.length > 0) && (
-            <div className="mt-auto pt-4 flex flex-col gap-3.5">
-              {tags.length > 0 && (
-                <ul className="list-none m-0 p-0 flex flex-wrap gap-2">
-                  {tags.map(({ label, backgroundColor, borderColor }) => (
-                    <li
-                      key={label}
-                      style={{ backgroundColor, borderColor }}
-                      className="rounded-full bg-white border border-[rgba(20,38,29,0.12)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#14261d]"
-                    >
-                      {label}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {statSlot}
-            </div>
+          {tags.length > 0 && (
+            <ul className="mt-auto mb-0 list-none p-0 pt-4 flex flex-wrap gap-2">
+              {tags.map(({ label, backgroundColor, borderColor }) => (
+                <li
+                  key={label}
+                  style={{ backgroundColor, borderColor }}
+                  className="rounded-full bg-white border border-[rgba(20,38,29,0.12)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#14261d]"
+                >
+                  {label}
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </Link>

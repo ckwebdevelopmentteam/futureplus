@@ -92,8 +92,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${instrument.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#f4f0e5] text-[#14261d]">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${bricolage.variable} ${instrument.variable}`}
+    >
+      <body className="min-h-screen flex flex-col bg-(--bp-cream) text-[#14261d]">
         <JsonLd data={ORGANIZATION_SCHEMA} />
         <SiteFrame>{children}</SiteFrame>
       </body>

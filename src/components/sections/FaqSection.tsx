@@ -22,7 +22,7 @@ export function FaqSection({
   return (
     <section
       id="faqs"
-      className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-[#f4f0e5]"
+      className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-(--bp-cream)"
     >
       <div className="bp-container flex flex-col items-center gap-[36px] md:gap-[50px]">
         <RevealOnScroll

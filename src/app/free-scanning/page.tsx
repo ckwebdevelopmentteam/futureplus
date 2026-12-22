@@ -141,7 +141,7 @@ export default function FreeScanningPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="scanning-steps" className="bg-secondary-soft">
+        <section aria-labelledby="scanning-steps" className="bg-(--bp-section-lavender)">
           <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
             <h2 id="scanning-steps" className="bp-h2 m-0 mb-6 text-[clamp(2rem,5vw,3.5rem)]">How Future+ Scanning works</h2>
             <ol className="grid gap-4 md:grid-cols-3">
@@ -184,7 +184,7 @@ export default function FreeScanningPage() {
           <SessionLink className={`${violetCta} mt-6`} />
         </section>
 
-        <section aria-labelledby="scanning-team" className="bg-secondary-soft">
+        <section aria-labelledby="scanning-team" className="bg-(--bp-section-lavender)">
           <div className="mx-auto grid max-w-7xl items-center gap-6 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:px-12">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] border border-secondary/20">
               <Image src={TEAM_SHOWCASE.image} alt="The Future+ Foundery team" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />

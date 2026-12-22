@@ -6,7 +6,7 @@ import { PillBadge } from "@/components/ui/PillBadge";
 
 export function LegalDocView({ doc }: { doc: LegalDocumentData }) {
   return (
-    <section className="w-full pt-[100px] md:pt-[130px] xl:pt-[146px] pb-[80px] md:pb-[120px] bg-[#f4f0e5]">
+    <section className="w-full pt-[100px] md:pt-[130px] xl:pt-[146px] pb-[80px] md:pb-[120px] bg-(--bp-cream)">
       <div className="bp-container max-w-[900px]">
         <AppearOnMount delay={0.15} y={30} className="flex flex-col gap-[18px]">
           <PillBadge text={doc.badge} bg="#f0c9df" />
