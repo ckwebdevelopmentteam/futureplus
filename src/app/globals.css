@@ -45,6 +45,16 @@ html {
   scroll-behavior: smooth;
 }
 
+html:has([data-site-navbar]) {
+  scroll-padding-top: 76px;
+}
+
+@media (min-width: 768px) {
+  html:has([data-site-navbar]) {
+    scroll-padding-top: 96px;
+  }
+}
+
 body {
   background-color: var(--bp-cream);
   color: var(--bp-forest);

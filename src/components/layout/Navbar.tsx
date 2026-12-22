@@ -21,6 +21,17 @@ const NAV_LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    function updateScrollState() {
+      setScrolled(window.scrollY > 0);
+    }
+
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -33,8 +44,10 @@ export function Navbar() {
 
   return (
     <header
-      className="absolute top-0 left-0 right-0 z-40 transition-colors duration-300"
-      style={{ backgroundColor: open ? "#f4f0e5" : "transparent" }}
+      data-site-navbar
+      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
+        open || scrolled ? "bg-(--bp-cream) shadow-sm" : "bg-transparent"
+      }`}
     >
       <div className="bp-container py-[12px] md:py-[20px]">
         <div className="flex items-center justify-between gap-4">
@@ -118,7 +131,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={FRAMER_TWEEN}
-              className="relative z-40 xl:hidden bg-[#f4f0e5] border-b border-[rgba(20,38,29,0.1)] px-[20px] md:px-[30px] pt-[12px] pb-[28px]"
+              className="relative z-40 max-h-[calc(100dvh-68px)] overflow-y-auto xl:hidden bg-[#f4f0e5] border-b border-[rgba(20,38,29,0.1)] px-[20px] md:px-[30px] md:max-h-[calc(100dvh-90px)] pt-[12px] pb-[28px]"
             >
               <nav
                 aria-label="Mobile navigation"
