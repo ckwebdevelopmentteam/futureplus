@@ -247,7 +247,6 @@ export function CourseCard({ course }: { course: CourseItem }) {
       image={course.cardImage}
       imageAlt={course.title}
       imageClassName={course.cardImagePosition}
-      badge={`${course.number} · ${course.shortName}`}
       accent="#e8722c"
       accentForeground="#ffffff"
       tags={[
