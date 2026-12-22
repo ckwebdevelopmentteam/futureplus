@@ -13,7 +13,9 @@ export function SiteFrame({ children }: { children: ReactNode }) {
     return (
       <>
         {children}
-        <FloatingContact scanning />
+        <div className="hidden lg:contents">
+          <FloatingContact scanning />
+        </div>
       </>
     );
   }
