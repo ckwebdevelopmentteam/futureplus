@@ -8,6 +8,7 @@ import { buildWhatsAppUrl, COURSES, COURSE_TRACKS, SITE_CONFIG, TEAM_SHOWCASE } 
 import { ScanningRequestButton, ScanningRequestProvider } from "./ScanningRequestDialog";
 import { GUIDANCE_CLASS_RANGE } from "./guidance";
 import { ProgrammePosterCarousel } from "./ProgrammePosterCarousel";
+import { FounderMessageCarousel } from "./FounderMessageCarousel";
 
 const reddit = Reddit_Sans({ subsets: ["latin"], display: "swap" });
 const malayalam = Noto_Sans_Malayalam({ subsets: ["malayalam"], display: "swap" });
@@ -104,7 +105,7 @@ export default function FreeScanningPage() {
             <p className="text-sm font-bold text-secondary">Early Career Discovery Programme</p>
             <h1 id="scanning-title" className="mt-3 max-w-[24ch] text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.14] font-extrabold tracking-[-0.035em]">Give your child’s future <span className="text-secondary">the right direction.</span></h1>
             <p lang="ml" className={`${malayalam.className} mt-4 text-[16px] leading-[1.85] font-semibold text-[#4c355e] sm:text-[17px]`}>
-              നിങ്ങളുടെ കുട്ടിയുടെ ഭാവിക്ക് ഇന്നേ ശരിയായ ദിശ കണ്ടെത്താം. ഞങ്ങളുടെ വിദഗ്ധരുമായി സംസാരിക്കാം.
+              നിങ്ങളുടെ കുട്ടിയുടെ ഭാവിക്ക് ഇന്നേ ശരിയായ ദിശ കണ്ടെത്താം.
             </p>
             <p className="mt-3 text-[15px] leading-relaxed text-[#625c6d] sm:text-base">Help your child discover their strengths, explore what they could become, and take the first step towards a future that suits them. Our specialists will guide you and your child through a personal session.</p>
             <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -229,6 +230,12 @@ export default function FreeScanningPage() {
                 </ol>
                 <SessionLink placement="guidance-steps" className={`${cta} mt-5 w-full sm:w-auto`} />
               </div>
+            </section>
+
+            <section aria-labelledby="scanning-founders" className={`${panel} ${softGradient} p-5 sm:p-7`}>
+              <h2 id="scanning-founders" className={sectionTitle}>A message from our founders</h2>
+              <FounderMessageCarousel />
+              <SessionLink placement="founders" className={`${cta} mt-5 w-full sm:w-auto`} />
             </section>
 
             <section aria-labelledby="scanning-team" className={`${panel} ${softGradient} p-5 sm:p-7`}>
