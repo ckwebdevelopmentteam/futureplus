@@ -54,6 +54,12 @@ html:has([data-site-navbar]) {
   scroll-padding-top: 76px;
 }
 
+@media (width < 768px) {
+  html:has([data-site-navbar]) {
+    scroll-padding-bottom: calc(3rem + 1px + env(safe-area-inset-bottom));
+  }
+}
+
 @media (min-width: 768px) {
   html:has([data-site-navbar]) {
     scroll-padding-top: 96px;

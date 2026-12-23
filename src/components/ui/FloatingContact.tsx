@@ -30,7 +30,10 @@ export function FloatingContact({ scanning = false }: { scanning?: boolean }) {
   return (
     <nav
       aria-label="Quick contact"
-      className="fixed right-[max(0.5rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 grid gap-2 md:right-[max(1rem,env(safe-area-inset-right))] md:top-1/2 md:bottom-auto md:-translate-y-1/2 md:gap-2.5"
+      className="sticky bottom-0 z-30 grid grid-cols-3 border-t border-secondary/15 bg-(--bp-cream-light)
+        pr-[max(0.5rem,env(safe-area-inset-right))] pb-[env(safe-area-inset-bottom)] pl-[max(0.5rem,env(safe-area-inset-left))]
+        shadow-[0_-3px_12px_rgba(33,19,49,0.08)] md:fixed md:top-1/2 md:right-[max(1rem,env(safe-area-inset-right))]
+        md:bottom-auto md:-translate-y-1/2 md:grid-cols-1 md:gap-2.5 md:border-0 md:bg-transparent md:p-0 md:shadow-none"
     >
       {actions.map(({ label, href, icon, target, rel }) => (
         <Link
@@ -39,12 +42,19 @@ export function FloatingContact({ scanning = false }: { scanning?: boolean }) {
           target={target}
           rel={rel}
           aria-label={label}
-          className="group relative grid size-11 place-items-center rounded-full border border-secondary/20 bg-(--bp-cream-light) text-secondary shadow-[0_3px_12px_rgba(33,19,49,0.18)] transition-colors hover:border-secondary hover:bg-secondary-soft focus-visible:bg-secondary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary md:size-12"
+          className="group relative flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-secondary
+            transition-colors hover:bg-secondary-soft focus-visible:bg-secondary-soft focus-visible:outline-2
+            focus-visible:-outline-offset-2 focus-visible:outline-secondary md:size-12 md:rounded-full md:border
+            md:border-secondary/20 md:bg-(--bp-cream-light) md:shadow-[0_3px_12px_rgba(33,19,49,0.18)]
+            md:hover:border-secondary md:hover:bg-secondary-soft md:focus-visible:outline-offset-2"
         >
           {icon}
           <span
             aria-hidden="true"
-            className="pointer-events-none invisible absolute top-1/2 right-full mr-2 -translate-y-1/2 whitespace-nowrap rounded-full bg-secondary px-3 py-1.5 text-sm font-semibold text-white opacity-0 transition-opacity group-focus-visible:visible group-focus-visible:opacity-100 md:group-hover:visible md:group-hover:opacity-100"
+            className="text-xs font-semibold md:pointer-events-none md:invisible md:absolute md:top-1/2 md:right-full
+              md:mr-2 md:-translate-y-1/2 md:rounded-full md:bg-secondary md:px-3 md:py-1.5 md:text-sm md:text-white
+              md:opacity-0 md:transition-opacity md:group-focus-visible:visible md:group-focus-visible:opacity-100
+              md:group-hover:visible md:group-hover:opacity-100"
           >
             {label}
           </span>
