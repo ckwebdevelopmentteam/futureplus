@@ -16,7 +16,7 @@ export function SchoolsPageClient() {
       {/* 1. SCHOOLS HERO */}
       <section
         className="relative w-full pt-[100px] md:pt-[130px] xl:pt-[146px] overflow-hidden"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-stone)" }}
       >
         <div className="bp-container pb-[40px] md:pb-[60px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] items-center">
@@ -76,8 +76,8 @@ export function SchoolsPageClient() {
             <AppearOnMount delay={0.32} y={30} className="lg:col-span-5">
               <div className="rounded-[24px] overflow-hidden aspect-[4/4.2] w-full shadow-sm">
                 <img
-                  src={SITE_ASSETS.stemBannerImage}
-                  alt="Students exploring future technology alongside academics"
+                  src={SITE_ASSETS.counterImage}
+                  alt="Students work on a robotics project with two teachers nearby"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -89,7 +89,7 @@ export function SchoolsPageClient() {
       </section>
 
       {/* 2. SCHOOL BENEFITS + PRINCIPAL MESSAGE */}
-      <section className="w-full py-[80px] md:py-[100px] xl:py-[130px] bg-[#f4f0e5]">
+      <section className="w-full py-[80px] md:py-[100px] xl:py-[130px] bg-(--bp-cream)">
         <div className="bp-container flex flex-col gap-[44px] md:gap-[60px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[32px] items-stretch">
             {/* Left Benefits Card */}
@@ -167,13 +167,13 @@ export function SchoolsPageClient() {
 
           {/* 3. FULL 10-FIELD SCHOOL PARTNERSHIP FORM */}
           <RevealOnScroll delay={0.2}>
-            <SchoolEnquiryForm bgColor="#bcd7ec" />
+            <SchoolEnquiryForm bgColor="var(--bp-section-blue)" />
           </RevealOnScroll>
         </div>
       </section>
 
       {/* 4. KERALA PARTNER SCHOOLS MARQUEE */}
-      <PartnerSchoolsMarquee mode="marquee" bgColor="#eae4d3" />
+      <PartnerSchoolsMarquee mode="marquee" bgColor="var(--bp-stone)" />
 
       {/* 5. CTA */}
       <CTABanner variant="home" />

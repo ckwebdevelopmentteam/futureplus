@@ -56,7 +56,7 @@ function SchoolTile({ school }: { school: PartnerSchool }) {
 
 export function PartnerSchoolsMarquee({
   mode = "marquee",
-  bgColor = "#eae4d3",
+  bgColor = "var(--bp-stone)",
 }: {
   mode?: "marquee" | "searchable";
   bgColor?: string;

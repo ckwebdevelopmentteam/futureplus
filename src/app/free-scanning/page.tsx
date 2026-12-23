@@ -7,6 +7,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { buildWhatsAppUrl, COURSES, COURSE_TRACKS, SITE_CONFIG, TEAM_SHOWCASE } from "@/data/site-data";
 import { ScanningRequestButton, ScanningRequestProvider } from "./ScanningRequestDialog";
 import { GUIDANCE_CLASS_RANGE } from "./guidance";
+import { ProgrammePosterCarousel } from "./ProgrammePosterCarousel";
 
 const reddit = Reddit_Sans({ subsets: ["latin"], display: "swap" });
 const malayalam = Noto_Sans_Malayalam({ subsets: ["malayalam"], display: "swap" });
@@ -130,21 +131,12 @@ export default function FreeScanningPage() {
                 <SessionLink placement="sticky-card" className={`${cta} mt-4 w-full`} />
               </div>
               <div className="px-5">
-                <ScanningRequestButton placement="programme-poster" ariaLabel="Enquire about the Early Career Discovery Programme" className="block w-full overflow-hidden rounded-xl border border-[#ede8f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
-                  <Image
-                    src="/posters/future-plus-early-career-discovery.webp"
-                    alt="Future+ Foundery Early Career Discovery Programme. A boy in an astronaut suit explores space. Guidance for Classes 5–12, with 15+ future career fields to explore."
-                    width={1000}
-                    height={1250}
-                    sizes="(min-width: 1280px) 348px, (min-width: 900px) 308px, (min-width: 640px) 540px, 90vw"
-                    className="h-auto w-full"
-                  />
-                </ScanningRequestButton>
+                <ProgrammePosterCarousel />
               </div>
               <div className="px-5 pt-4 pb-5">
                 <div className="grid grid-cols-2 gap-2 text-sm font-semibold text-secondary">
-                  <a href={SITE_CONFIG.phoneHref} className="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#e9e0f1] hover:bg-[#f7f2fb]"><Phone size={16} aria-hidden="true" /> Call us</a>
-                  <a href={buildWhatsAppUrl("Hi Future+ Foundery! I'd like to enquire about the Early Career Discovery Programme for my child.")} className="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#e9e0f1] hover:bg-[#f7f2fb]"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
+                  <a href={SITE_CONFIG.phoneHref} className="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#cfe5fb] bg-[#eaf5ff] text-[#285f9c] transition-colors hover:bg-[#dceeff]"><Phone size={16} aria-hidden="true" /> Call us</a>
+                  <a href={buildWhatsAppUrl("Hi Future+ Foundery! I'd like to enquire about the Early Career Discovery Programme for my child.")} className="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#cdebd9] bg-[#e8f8ee] text-[#227448] transition-colors hover:bg-[#d9f2e3]"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
                 </div>
               </div>
             </section>

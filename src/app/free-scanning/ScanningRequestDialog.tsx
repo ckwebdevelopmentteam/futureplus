@@ -12,17 +12,19 @@ export function ScanningRequestButton({
   className,
   children,
   ariaLabel,
+  tabIndex,
 }: {
   placement: string;
   className: string;
   children?: ReactNode;
   ariaLabel?: string;
+  tabIndex?: number;
 }) {
   const openRequest = useContext(RequestContext);
   if (!openRequest) throw new Error("Scanning request buttons require ScanningRequestProvider");
 
   return (
-    <button type="button" aria-haspopup="dialog" aria-controls="scanning-request-dialog" aria-label={ariaLabel} data-cta-placement={placement} className={className} onClick={() => openRequest(placement)}>
+    <button type="button" aria-haspopup="dialog" aria-controls="scanning-request-dialog" aria-label={ariaLabel} tabIndex={tabIndex} data-cta-placement={placement} className={className} onClick={() => openRequest(placement)}>
       {children ?? <>Enquire now <ArrowUpRight size={17} aria-hidden="true" /></>}
     </button>
   );

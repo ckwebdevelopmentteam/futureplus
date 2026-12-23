@@ -1,0 +1,215 @@
+.hero {
+  display: grid;
+  min-height: 100svh;
+  align-items: start;
+  padding-block: 7rem clamp(4.25rem, 8svh, 5.25rem);
+  background: var(--bp-cream-light);
+  color: #211331;
+}
+
+.layout {
+  display: grid;
+  gap: clamp(1rem, 2.75vw, 2.75rem);
+}
+
+.content {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  color: var(--bp-secondary-hover);
+  font-size: clamp(0.75rem, 1.08vw, 0.875rem);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: min(14.2cqi, 6.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.title > span {
+  display: block;
+}
+
+.titleAccent {
+  font-size: min(13.25cqi, 1em);
+  white-space: nowrap;
+}
+
+.description {
+  max-width: 48ch;
+  margin: 1rem 0 0;
+  color: #4d4655;
+  font-size: clamp(1.0625rem, 1.58vw, 1.4375rem);
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.125rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem clamp(0.7rem, 2vw, 1.35rem);
+  border: 1px solid transparent;
+  border-radius: 100vw;
+  font-size: clamp(0.875rem, 1.15vw, 1rem);
+  font-weight: 650;
+  transition: background-color 150ms, border-color 150ms;
+}
+
+.primaryAction {
+  background: var(--bp-secondary);
+  color: white;
+}
+
+.primaryAction:hover {
+  background: var(--bp-secondary-hover);
+}
+
+.secondaryAction {
+  border-color: #6933a570;
+  color: var(--bp-secondary-hover);
+}
+
+.secondaryAction:hover {
+  border-color: var(--bp-secondary);
+  background: var(--bp-secondary-soft);
+}
+
+.schoolLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--bp-secondary-hover);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+.schoolLink:hover {
+  text-decoration: underline;
+}
+
+.hero a:focus-visible {
+  outline: 2px solid var(--bp-secondary);
+  outline-offset: 4px;
+}
+
+.artwork {
+  min-width: 0;
+  width: min(100%, 38rem);
+  margin: 0;
+}
+
+.composition {
+  position: relative;
+  isolation: isolate;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.25rem;
+  background: var(--bp-secondary-soft);
+  object-fit: cover;
+  object-position: center;
+}
+
+.detailPhoto {
+  display: none;
+}
+
+@media (max-width: 359px) {
+  .actions {
+    gap: 0.5rem;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    padding-inline: 0.4rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block-start: clamp(9rem, 14svh, 10rem);
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    align-items: center;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .description {
+    margin-top: 1.25rem;
+  }
+
+  .actions {
+    margin-top: 1.35rem;
+  }
+
+  .artwork {
+    width: min(calc(100% - 2.75rem), 35rem);
+    justify-self: center;
+    padding: 0.75rem 0.75rem 0 1.5rem;
+  }
+
+  .composition {
+    padding-bottom: 2.5rem;
+    padding-left: 1.35rem;
+  }
+
+  .composition::before {
+    position: absolute;
+    z-index: -1;
+    inset: -0.75rem -0.75rem 1.75rem 2.1rem;
+    border-radius: 2rem 2rem 5rem 2rem;
+    background: #eae0f4;
+    content: "";
+  }
+
+  .photo {
+    aspect-ratio: 10 / 9;
+    border-radius: 2rem 2rem 5rem 2rem;
+    object-position: 58% center;
+  }
+
+  .detailPhoto {
+    position: absolute;
+    inset: auto auto 0 -0.75rem;
+    display: block;
+    width: 42%;
+    aspect-ratio: 4 / 3;
+    border: 0.4rem solid var(--bp-cream-light);
+    border-radius: 1.45rem;
+    box-shadow: 0 10px 30px #321e4824;
+    object-fit: cover;
+  }
+}

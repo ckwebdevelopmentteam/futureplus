@@ -17,18 +17,16 @@ import {
 } from "@/data/site-data";
 import {
   AnimatedStat,
-  AppearOnMount,
   RevealOnScroll,
 } from "@/components/motion/MotionPrimitives";
-import { ArcTextMarquee } from "@/components/ui/ArcTextMarquee";
 import { HighlightWord } from "@/components/ui/HighlightWord";
 import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
-import { WaveDivider } from "@/components/ui/WaveDivider";
 import { CourseDirectorySection } from "@/components/sections/CourseDirectorySection";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FlipCardsSection } from "@/components/sections/FlipCardsSection";
+import { FounderyHero } from "@/components/sections/FounderyHero";
 import { FoundersMissionSection } from "@/components/sections/FoundersMissionSection";
 import { PartnerSchoolsMarquee } from "@/components/sections/PartnerSchoolsMarquee";
 import { StemKitsSection } from "@/components/sections/StemKitsSection";
@@ -43,121 +41,12 @@ const trackSummaries: Record<TrackId, string> = {
 export function HomePageClient() {
   return (
     <>
-      <section className="relative w-full overflow-hidden bg-[#f4f0e5] pt-[88px] md:pt-[120px] xl:pt-[136px]">
-        <div className="bp-container flex flex-col items-center gap-4 text-center md:gap-5">
-          <PillBadge
-            text={`Foundation courses · ${SITE_CONFIG.foundationClassRange}`}
-            bg="var(--bp-secondary-soft)"
-          />
-
-          <h1 className="bp-h1 m-0 -mb-3 text-[clamp(1.875rem,8.5vw,2.5rem)] leading-[1.04] sm:text-[clamp(2.75rem,6.7vw,5.5rem)] md:-mb-2">
-            Help your child{" "}
-            <span className="block">
-              discover{" "}
-              <HighlightWord className="whitespace-nowrap">
-                what’s next.
-              </HighlightWord>
-            </span>
-          </h1>
-
-          <p className="bp-body m-0 max-w-[43ch] text-pretty text-[16px] md:text-[18px]">
-            Explore future careers and build practical skills through live online
-            classes and hands-on projects.
-          </p>
-
-          <div className="flex flex-col items-center gap-1 sm:flex-row sm:gap-4">
-            <TactileButton href="/contact?type=parent" variant="primary">
-              Enrol Your Child
-            </TactileButton>
-            <Link
-              href={courseDirectoryHref()}
-              className="bp-body-medium inline-flex min-h-11 items-center px-2 text-secondary underline underline-offset-4 hover:text-[var(--bp-secondary-hover)] focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              Explore 15 Courses <span className="ml-1" aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-
-        <div className="relative mt-2 w-full md:mt-6">
-          <div className="pointer-events-none absolute -inset-x-20 bottom-0 z-0 md:top-[60%] md:bottom-auto md:-translate-y-1/2">
-            <ArcTextMarquee bgColor="var(--bp-secondary)" height={220} />
-          </div>
-
-          <AppearOnMount
-            delay={0.08}
-            y={12}
-            className="relative z-10 mx-auto max-w-[1780px] px-[20px] pb-5 md:px-[30px] md:pt-6 md:pb-8"
-          >
-            <div className="grid grid-cols-2 md:flex items-center justify-between gap-[20px] md:gap-0">
-              {/* Left Card */}
-              <div className="relative flex justify-center md:justify-start md:flex-1 md:pt-[110px] md:pl-[10px] order-2 md:order-1">
-                <div className="relative w-full max-w-[150px] md:max-w-[180px]">
-                  <img
-                    src={SITE_ASSETS.heroSmiley}
-                    alt=""
-                    aria-hidden="true"
-                    className="hidden md:block pointer-events-none select-none absolute -top-[70px] right-[-40px] w-[80px] h-auto z-20"
-                  />
-                  <div className="rounded-[20px] overflow-hidden aspect-[259/313] -rotate-[5deg] md:-rotate-[4deg] shadow-sm">
-                    <img
-                      src={SITE_ASSETS.heroLeft}
-                      alt="Student working on a laptop in a classroom"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Center Featured Card */}
-              <div className="col-span-2 md:flex-1 flex justify-center order-1 md:order-2">
-                <div className="w-[min(56vw,15rem)] md:w-full md:max-w-[370px] rounded-[20px] overflow-hidden aspect-[553/662] -rotate-[4deg] shadow-md">
-                  <img
-                    src={SITE_ASSETS.heroCenter}
-                    alt="Students assembling a robotics project together"
-                    fetchPriority="high"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-
-              {/* Right Card */}
-              <div className="relative flex justify-center md:justify-end md:flex-1 md:pr-[10px] order-3">
-                <div className="relative w-full max-w-[150px] md:max-w-[180px]">
-                  <img
-                    src={SITE_ASSETS.heroClover}
-                    alt=""
-                    aria-hidden="true"
-                    className="hidden md:block pointer-events-none select-none absolute -top-[46px] -left-[28px] w-[80px] h-auto -z-10 rotate-[4deg]"
-                  />
-                  <div className="rounded-[20px] overflow-hidden aspect-[259/313] rotate-[4deg] shadow-sm">
-                    <img
-                      src={SITE_ASSETS.heroRight}
-                      alt="Student looking through a microscope"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </AppearOnMount>
-        </div>
-
-        <div className="bp-container relative z-10 flex justify-center pb-5 md:pb-8">
-          <Link
-            href="/schools#partnership"
-            className="bp-body-medium inline-flex min-h-11 items-center px-2 text-secondary underline underline-offset-4 hover:text-[var(--bp-secondary-hover)] focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            Partner With Us
-          </Link>
-        </div>
-
-        <WaveDivider variant="gray" />
-      </section>
+      <FounderyHero />
 
       {/* 2. FOUR FUTURE TRACKS OVERVIEW (WARM STONE) */}
       <section
         className="w-full py-[80px] md:py-[100px] xl:py-[140px]"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-stone)" }}
       >
         <div className="bp-container flex flex-col gap-[40px] md:gap-[50px]">
           <RevealOnScroll
@@ -202,7 +91,7 @@ export function HomePageClient() {
       </section>
 
       {/* 3. WHY START EARLY + IMPACT COUNTER SECTION (CREAM) */}
-      <section className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-[#f4f0e5]">
+      <section className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-(--bp-cream)">
         <div className="bp-container flex flex-col gap-[40px] md:gap-[54px]">
           <div className="flex flex-col items-center text-center gap-[20px] md:gap-[26px] max-w-[960px] mx-auto">
             <RevealOnScroll delay={0.15}>
@@ -281,10 +170,10 @@ export function HomePageClient() {
               delay={0.4}
               className="lg:-ml-[20px] lg:my-[20px] z-10"
             >
-              <div className="rounded-[20px] overflow-hidden w-full h-full min-h-[320px] aspect-[800/910] lg:aspect-auto">
+              <div className="rounded-[20px] overflow-hidden w-full h-full aspect-[4/3] lg:min-h-[320px] lg:aspect-auto">
                 <img
                   src={SITE_ASSETS.counterImage}
-                  alt="Mentor guiding school student during live foundation learning"
+                  alt="Four students work on a robotics project while two teachers watch"
                   className="w-full h-full object-cover rounded-[20px]"
                 />
               </div>
@@ -336,7 +225,7 @@ export function HomePageClient() {
       {/* 5. 4-STAGE LEARNING PATHWAY + BASIC FOUNDATION PROGRAMME */}
       <section
         id="pathway"
-        className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-[#f4f0e5]"
+        className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-(--bp-cream)"
       >
         <div className="bp-container flex flex-col gap-[44px] md:gap-[60px]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-[40px] lg:gap-[80px] items-start">
@@ -478,7 +367,7 @@ export function HomePageClient() {
       <section
         id="scanning"
         className="w-full py-[80px] md:py-[100px] xl:py-[140px]"
-        style={{ backgroundColor: "#cddd8b" }}
+        style={{ backgroundColor: "var(--bp-section-green)" }}
       >
         <div className="bp-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[70px] items-center">
@@ -556,13 +445,13 @@ export function HomePageClient() {
       </section>
 
       {/* 7. 15 COURSE CARDS SEARCHABLE EXPLORER */}
-      <CourseDirectorySection bgColor="#f4f0e5" maxCourses={6} />
+      <CourseDirectorySection bgColor="var(--bp-cream)" maxCourses={6} />
 
       {/* 8. 3 HANDS-ON STEM KITS */}
-      <StemKitsSection bgColor="#eae4d3" />
+      <StemKitsSection bgColor="var(--bp-stone)" />
 
       {/* 9. PARENTS & PRINCIPALS SPLIT + PARTNER SCHOOLS */}
-      <section className="w-full py-[80px] md:py-[100px] xl:py-[130px] bg-[#f4f0e5]">
+      <section className="w-full py-[80px] md:py-[100px] xl:py-[130px] bg-(--bp-cream)">
         <div className="bp-container flex flex-col gap-[36px] md:gap-[48px]">
           <RevealOnScroll
             delay={0.15}
@@ -650,10 +539,10 @@ export function HomePageClient() {
       </section>
 
       {/* 10. KERALA PARTNER SCHOOLS MARQUEE */}
-      <PartnerSchoolsMarquee mode="marquee" bgColor="#eae4d3" />
+      <PartnerSchoolsMarquee mode="marquee" bgColor="var(--bp-stone)" />
 
       {/* 11. FOUNDERS & NATIONAL MISSION */}
-      <FoundersMissionSection bgColor="#f4f0e5" />
+      <FoundersMissionSection bgColor="var(--bp-cream)" />
 
       {/* 12. FAQS */}
       <FaqSection items={GENERAL_FAQS} />

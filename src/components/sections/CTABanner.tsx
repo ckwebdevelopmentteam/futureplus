@@ -15,7 +15,7 @@ export function CTABanner({ variant = "home", courseTitle }: CTABannerProps) {
   return (
     <section
       className="relative w-full overflow-hidden py-[80px] md:py-[120px] xl:py-[150px]"
-      style={{ backgroundColor: "#f5ccb0" }}
+      style={{ backgroundColor: "var(--bp-section-peach)" }}
     >
       {/* Background decorative illustrations matching BrightPath */}
       {variant === "home" && (
@@ -31,7 +31,7 @@ export function CTABanner({ variant = "home", courseTitle }: CTABannerProps) {
           <img
             src={SITE_ASSETS.ctaHomeLeftBooks}
             alt=""
-            className="absolute -left-[80px] xl:-left-[40px] bottom-0 w-[260px] md:w-[340px] xl:w-[440px] h-auto opacity-95"
+            className="absolute -left-[108px] bottom-0 h-auto w-[clamp(192px,24vw,368px)] opacity-95 min-[1024px]:-left-[96px] min-[1280px]:-left-[72px] min-[1740px]:-left-[40px] min-[1740px]:w-[440px]"
           />
           <img
             src={SITE_ASSETS.ctaHomeLeftBooklet}
@@ -41,7 +41,7 @@ export function CTABanner({ variant = "home", courseTitle }: CTABannerProps) {
           <img
             src={SITE_ASSETS.ctaHomeRightPencils}
             alt=""
-            className="absolute -right-[40px] xl:right-0 bottom-0 w-[220px] md:w-[300px] xl:w-[400px] h-auto opacity-95"
+            className="absolute -right-[64px] bottom-0 h-auto w-[clamp(144px,19vw,320px)] opacity-95 min-[1024px]:-right-[52px] min-[1740px]:right-0 min-[1740px]:w-[400px]"
           />
         </div>
       )}

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowUpRight, Compass, MapPin, Video, Waypoints } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,13 +7,13 @@ import {
   FOUNDERS,
   OFFICES,
   PATHWAY_STAGES,
+  SITE_ASSETS,
   SITE_CONFIG,
   STEM_KITS,
 } from "@/data/site-data";
 import {
   AnimatedStat,
   AppearOnMount,
-  FRAMER_TWEEN,
   RevealOnScroll,
 } from "@/components/motion/MotionPrimitives";
 import { CTABanner } from "@/components/sections/CTABanner";
@@ -87,7 +86,7 @@ export function AboutPageClient() {
       {/* 1. ABOUT HERO */}
       <section
         className="relative w-full pt-[100px] md:pt-[130px] xl:pt-[146px] overflow-hidden"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-stone)" }}
       >
         <div className="bp-container flex flex-col items-center text-center">
           <div className="max-w-[920px] w-full flex flex-col items-center gap-[22px] md:gap-[28px] pb-[20px]">
@@ -127,19 +126,79 @@ export function AboutPageClient() {
           </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          transition={{ ...FRAMER_TWEEN, delay: 0.15 }}
-          className="relative z-10 -mx-[80px] my-[10px] pb-[14px]"
-        >
-          <ArcTextMarquee height={190} />
-        </motion.div>
+        <div className="relative mt-2 w-full md:mt-6">
+          <div className="pointer-events-none absolute -inset-x-20 bottom-0 z-0 md:top-[60%] md:bottom-auto md:-translate-y-1/2">
+            <ArcTextMarquee height={220} />
+          </div>
+
+          <AppearOnMount
+            delay={0.08}
+            y={12}
+            className="relative z-10 mx-auto max-w-[1780px] px-[20px] pb-5 md:max-w-[min(1780px,calc(100%_-_5rem))] md:px-[30px] md:pt-6 md:pb-8"
+          >
+            <div className="grid grid-cols-2 md:flex items-center justify-between gap-[20px] md:gap-0">
+              {/* Left Card */}
+              <div className="relative flex justify-center md:justify-start md:flex-1 md:pt-[110px] md:pl-[10px] order-2 md:order-1">
+                <div className="relative w-full max-w-[150px] md:max-w-[180px]">
+                  <img
+                    src={SITE_ASSETS.heroSmiley}
+                    alt=""
+                    aria-hidden="true"
+                    className="hidden md:block pointer-events-none select-none absolute -top-[70px] right-[-40px] w-[80px] h-auto z-20"
+                  />
+                  <div className="rounded-[20px] overflow-hidden aspect-[259/313] -rotate-[5deg] md:-rotate-[4deg] shadow-sm">
+                    <Image
+                      src={SITE_ASSETS.heroLeft}
+                      width={518}
+                      height={626}
+                      alt="Student working on a laptop in a classroom"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Center Featured Card */}
+              <div className="col-span-2 md:flex-1 flex justify-center order-1 md:order-2">
+                <div className="w-[min(56vw,15rem)] md:w-full md:max-w-[370px] rounded-[20px] overflow-hidden aspect-[553/662] -rotate-[4deg] shadow-md">
+                  <Image
+                    src={SITE_ASSETS.heroCenter}
+                    width={1106}
+                    height={1324}
+                    alt="Students assembling a robotics project together"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              {/* Right Card */}
+              <div className="relative flex justify-center md:justify-end md:flex-1 md:pr-[10px] order-3">
+                <div className="relative w-full max-w-[150px] md:max-w-[180px]">
+                  <img
+                    src={SITE_ASSETS.heroClover}
+                    alt=""
+                    aria-hidden="true"
+                    className="hidden md:block pointer-events-none select-none absolute -top-[46px] -left-[28px] w-[80px] h-auto -z-10 rotate-[4deg]"
+                  />
+                  <div className="rounded-[20px] overflow-hidden aspect-[259/313] rotate-[4deg] shadow-sm">
+                    <Image
+                      src={SITE_ASSETS.heroRight}
+                      width={518}
+                      height={626}
+                      alt="Student looking through a microscope"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </AppearOnMount>
+        </div>
 
         <WaveDivider variant="default" />
       </section>
 
-      <section aria-labelledby="about-story" className="w-full bg-[#f4f0e5] py-[64px] md:py-[88px] xl:py-[108px]">
+      <section aria-labelledby="about-story" className="w-full bg-(--bp-cream) py-[64px] md:py-[88px] xl:py-[108px]">
         <div className="bp-container flex flex-col gap-[36px] md:gap-[50px]">
           <div className="grid items-center gap-[28px] lg:grid-cols-2 lg:gap-[56px]">
             <RevealOnScroll className="flex flex-col items-start gap-[14px]">
@@ -197,7 +256,7 @@ export function AboutPageClient() {
       {/* 3. PROGRESSIVE LEARNING JOURNEY */}
       <section
         className="w-full py-[80px] md:py-[100px] xl:py-[130px]"
-        style={{ backgroundColor: "#bcd7ec" }}
+        style={{ backgroundColor: "var(--bp-section-blue)" }}
       >
         <div className="bp-container flex flex-col gap-[40px] md:gap-[50px]">
           <RevealOnScroll delay={0.18} className="text-center max-w-[820px] mx-auto">
@@ -242,7 +301,7 @@ export function AboutPageClient() {
         </div>
       </section>
 
-      <section aria-labelledby="about-first-month" className="w-full bg-[#eef2d9] py-[64px] md:py-[88px] xl:py-[108px]">
+      <section aria-labelledby="about-first-month" className="w-full bg-(--bp-section-green) py-[64px] md:py-[88px] xl:py-[108px]">
         <div className="bp-container grid items-center gap-[30px] lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:gap-[64px]">
           <RevealOnScroll className="flex flex-col items-start gap-[16px]">
             <h2 id="about-first-month" className="bp-h2 m-0">Your Child’s First Month</h2>
@@ -277,9 +336,9 @@ export function AboutPageClient() {
         </div>
       </section>
 
-      <FoundersMissionSection bgColor="#f4f0e5" />
+      <FoundersMissionSection bgColor="var(--bp-cream)" />
 
-      <section aria-labelledby="about-in-action" className="w-full bg-[#bcd7ec] py-[64px] md:py-[88px]">
+      <section aria-labelledby="about-in-action" className="w-full bg-(--bp-section-blue) py-[64px] md:py-[88px]">
         <div className="bp-container grid items-center gap-[28px] lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:gap-[60px]">
           <RevealOnScroll className="flex flex-col items-start gap-[14px]">
             <PillBadge text="Sample STEM activity · Ages 10+" bg="#ffffff" />
@@ -305,7 +364,7 @@ export function AboutPageClient() {
       <section
         aria-labelledby="about-offices"
         className="w-full py-[64px] md:py-[88px] xl:py-[108px]"
-        style={{ backgroundColor: "#eae4d3" }}
+        style={{ backgroundColor: "var(--bp-stone)" }}
       >
         <div className="bp-container flex flex-col gap-[30px] md:gap-[36px]">
           <RevealOnScroll delay={0.18}>

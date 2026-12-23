@@ -37,6 +37,13 @@ export function Navbar() {
     setOpen(false);
   }, [pathname]);
 
+  function handlePageNavigation(href: string) {
+    setOpen(false);
+    if (href === pathname) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(href + "/");
@@ -54,6 +61,7 @@ export function Navbar() {
           {/* Brand Logo */}
           <Link
             href="/"
+            onNavigate={() => handlePageNavigation("/")}
             className="inline-flex items-center shrink-0"
             aria-label="Future+ Foundery Home"
           >
@@ -71,6 +79,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  onNavigate={() => handlePageNavigation(item.href)}
                   className={`bp-body-medium underline decoration-2 underline-offset-4 whitespace-nowrap transition-colors duration-300 ${
                     active
                       ? "text-secondary decoration-[#e8722c]"
@@ -131,7 +140,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={FRAMER_TWEEN}
-              className="relative z-40 max-h-[calc(100dvh-68px)] overflow-y-auto xl:hidden bg-[#f4f0e5] border-b border-[rgba(20,38,29,0.1)] px-[20px] md:px-[30px] md:max-h-[calc(100dvh-90px)] pt-[12px] pb-[28px]"
+              className="relative z-40 max-h-[calc(100dvh-68px)] overflow-y-auto xl:hidden bg-(--bp-cream) border-b border-[rgba(20,38,29,0.1)] px-[20px] md:px-[30px] md:max-h-[calc(100dvh-90px)] pt-[12px] pb-[28px]"
             >
               <nav
                 aria-label="Mobile navigation"
@@ -143,6 +152,7 @@ export function Navbar() {
                     <Link
                       key={item.href}
                       href={item.href}
+                      onNavigate={() => handlePageNavigation(item.href)}
                       className={`bp-card-title transition-colors duration-300 ${
                         active ? "text-secondary" : "text-[#14261d]"
                       }`}

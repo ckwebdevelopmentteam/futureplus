@@ -7,7 +7,7 @@ import { FRAMER_TWEEN } from "../motion/MotionPrimitives";
 import { PillBadge } from "../ui/PillBadge";
 import { TactileButton } from "../ui/TactileButton";
 
-export function SchoolEnquiryForm({ bgColor = "#bcd7ec" }: { bgColor?: string }) {
+export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgColor?: string }) {
   const [schoolName, setSchoolName] = useState("");
   const [repName, setRepName] = useState("");
   const [designation, setDesignation] = useState("");
