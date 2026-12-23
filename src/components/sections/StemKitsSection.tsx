@@ -1,7 +1,7 @@
 "use client";
 
 import { buildWhatsAppUrl, STEM_KITS, type StemKitItem } from "@/data/site-data";
-import { RotateCw } from "lucide-react";
+import { ArrowUpRight, RotateCw } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 import { RevealOnScroll } from "../motion/MotionPrimitives";
 import { HighlightWord } from "../ui/HighlightWord";
@@ -46,7 +46,7 @@ function KitBox3D({ kit, rotated, onRotate }: {
 
   return (
     <div
-      className="fp-kit-stage relative flex h-[264px] w-full items-center justify-center overflow-hidden rounded-[16px] border lg:h-[280px]"
+      className="fp-kit-stage relative grid min-h-[270px] place-items-center sm:min-h-[280px] xl:min-h-[304px]"
       data-rotated={rotated}
     >
       <div className="fp-kit-model relative flex flex-col items-center">
@@ -96,10 +96,10 @@ function KitBox3D({ kit, rotated, onRotate }: {
         aria-label={`Rotate ${kit.title} 3D preview`}
         aria-pressed={rotated}
         onClick={onRotate}
-        className="absolute inset-0 cursor-pointer rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary"
+        className="fp-kit-rotate absolute inset-0 cursor-pointer rounded-t-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
       >
-        <span className="absolute right-3 bottom-3 grid size-7 place-items-center rounded-full border border-[#211331]/10 bg-white/80 text-[#4d4655]">
-          <RotateCw size={13} aria-hidden="true" />
+        <span className="absolute top-3 right-3 grid size-10 place-items-center rounded-full border border-white/30 bg-[#10152a]/70 text-white">
+          <RotateCw size={17} aria-hidden="true" />
         </span>
       </button>
     </div>
@@ -107,7 +107,7 @@ function KitBox3D({ kit, rotated, onRotate }: {
 }
 
 export function StemKitsSection({ bgColor = "var(--bp-stone)" }: { bgColor?: string }) {
-  const [rotatedId, setRotatedId] = useState<string | null>(null);
+  const [rotatedId, setRotatedId] = useState<StemKitItem["id"] | null>(null);
 
   return (
     <section
@@ -148,31 +148,45 @@ export function StemKitsSection({ bgColor = "var(--bp-stone)" }: { bgColor?: str
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:gap-7">
           {STEM_KITS.map((kit, index) => (
             <RevealOnScroll key={kit.id} delay={0.2 + index * 0.1}>
-              <article className="fp-kit-card flex h-full flex-col gap-5 rounded-[24px] border p-4 sm:p-5">
-                <KitBox3D
-                  kit={kit}
-                  rotated={rotatedId === kit.id}
-                  onRotate={() =>
-                    setRotatedId((previous) => previous === kit.id ? null : kit.id)
-                  }
-                />
+              <article className="fp-kit-card flex h-full rounded-[26px] bg-white p-2.5">
+                <div className="fp-kit-scene relative isolate flex w-full flex-col overflow-hidden rounded-[17px]" data-kit={kit.id}>
+                  <img className="fp-kit-backdrop" src={kit.image} alt="" loading="lazy" />
+                  <KitBox3D
+                    kit={kit}
+                    rotated={rotatedId === kit.id}
+                    onRotate={() =>
+                      setRotatedId((previous) => previous === kit.id ? null : kit.id)
+                    }
+                  />
 
-                <div className="flex flex-col gap-2 px-1">
-                  <p className="m-0 text-xs font-semibold tracking-wide text-secondary">
-                    DIY STEM kit · Ages 10+
-                  </p>
-                  <h3 className="bp-card-title-lg m-0">{kit.title}</h3>
-                  <p className="bp-body m-0 text-[#4d4655]">{kit.subtitle}</p>
+                  <div className="flex flex-1 flex-col px-4 pt-4 pb-4 text-white xl:px-5 xl:pb-5">
+                    <h3 className="fp-kit-title m-0">{kit.title}</h3>
+                    <p className="mt-2 mb-0 text-sm leading-relaxed text-white/85">{kit.subtitle}</p>
+
+                    <ul className="mt-3 mb-5 flex flex-wrap gap-x-3 gap-y-1 p-0">
+                      {kit.highlights.map((highlight) => (
+                        <li key={highlight} className="fp-kit-highlight flex items-baseline gap-1.5 text-xs leading-relaxed text-white/85">
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-white/20 pt-3">
+                      <div className="flex flex-col">
+                        <span className="text-sm font-bold">Ages 10+</span>
+                        <span className="text-xs text-white/75">DIY STEM kit</span>
+                      </div>
+                      <a
+                        className="fp-kit-enquire inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-bold whitespace-nowrap text-[#15182a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        href={buildWhatsAppUrl(`Hi Future+ Foundery! Could you share the price and availability of the ${kit.title} STEM kit?`)}
+                        aria-label={`Enquire about the ${kit.title} kit`}
+                      >
+                        Enquire
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
                 </div>
-
-                <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-2 border-t border-[#211331]/10 px-1 pt-4 pb-1">
-                  {kit.highlights.map((highlight) => (
-                    <li key={highlight} className="flex items-baseline gap-1.5 text-sm text-[#4d4655]">
-                      <span aria-hidden="true" className="text-secondary">·</span>
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
               </article>
             </RevealOnScroll>
           ))}
