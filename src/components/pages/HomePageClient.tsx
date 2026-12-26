@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -20,6 +21,7 @@ import {
   RevealOnScroll,
 } from "@/components/motion/MotionPrimitives";
 import { HighlightWord } from "@/components/ui/HighlightWord";
+import { InteractiveInfoCard } from "@/components/ui/InteractiveInfoCard";
 import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { CTABanner } from "@/components/sections/CTABanner";
@@ -94,9 +96,17 @@ export function HomePageClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] md:gap-[24px]">
             {WHY_START_EARLY_PILLARS.map((item, idx) => (
               <RevealOnScroll key={item.num} delay={0.18 + idx * 0.06}>
-                <div className="rounded-[20px] bg-white border border-[rgba(20,38,29,0.18)] p-[22px] md:p-[26px] flex items-start gap-[16px] h-full">
+                <InteractiveInfoCard
+                  labelledBy={`pillar-${item.num}`}
+                  label={`Highlight ${item.title.toLowerCase()}`}
+                  className="fp-pillar-card rounded-[20px] bg-white border border-[rgba(20,38,29,0.18)] p-[22px] md:p-[26px] flex items-start gap-[16px] h-full"
+                  style={{
+                    "--fp-pillar-accent": item.accent,
+                    "--fp-pillar-hover-bg": item.bg,
+                  } as CSSProperties}
+                >
                   <div
-                    className="w-[42px] h-[42px] rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
+                    className="fp-card-badge w-[42px] h-[42px] rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
                     style={{
                       backgroundColor: item.bg,
                       borderColor: item.accent,
@@ -106,14 +116,14 @@ export function HomePageClient() {
                     {item.num}
                   </div>
                   <div className="flex flex-col gap-[4px]">
-                    <h3 className="bp-card-title text-[#14261d] m-0">
+                    <h3 id={`pillar-${item.num}`} className="bp-card-title text-[#14261d] m-0">
                       {item.title}
                     </h3>
                     <p className="bp-body text-[15px] m-0" style={{ color: "#45564b" }}>
                       {item.description}
                     </p>
                   </div>
-                </div>
+                </InteractiveInfoCard>
               </RevealOnScroll>
             ))}
           </div>
@@ -272,7 +282,7 @@ export function HomePageClient() {
               </RevealOnScroll>
 
               <RevealOnScroll delay={0.28}>
-                <div className="rounded-[20px] overflow-hidden aspect-[4/3] w-full shadow-xs border border-[rgba(20,38,29,0.12)]">
+                <div className="fp-image-reveal rounded-[20px] overflow-hidden aspect-[4/3] w-full shadow-xs border border-[rgba(20,38,29,0.12)]">
                   <img
                     src={SITE_ASSETS.stepImage}
                     alt="Indian middle-school students collaborating on a robotics project at a study table"
@@ -283,12 +293,17 @@ export function HomePageClient() {
             </div>
 
             {/* Right Column: 4 Progressive Stage Cards */}
-            <div className="flex flex-col gap-[20px]">
+            <div className="flex flex-col gap-[20px] lg:self-center">
               {PATHWAY_STAGES.map((stage, idx) => (
                 <RevealOnScroll key={stage.step} delay={0.2 + idx * 0.1}>
-                  <div className="rounded-[20px] bg-white border border-[rgba(20,38,29,0.2)] p-[20px] md:p-[26px] flex items-start gap-[18px] md:gap-[24px]">
+                  <InteractiveInfoCard
+                    labelledBy={`pathway-stage-${stage.step}`}
+                    label={`${stage.title} programme details`}
+                    detailsId={`pathway-facts-${stage.step}`}
+                    className="fp-pathway-card rounded-[20px] bg-white border border-[rgba(20,38,29,0.2)] p-[20px] md:p-[26px] flex items-start gap-[18px] md:gap-[24px]"
+                  >
                     <div
-                      className="w-[44px] md:w-[48px] aspect-square rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
+                      className="fp-card-badge w-[44px] md:w-[48px] aspect-square rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
                       style={{
                         backgroundColor: stage.badge.bg,
                         borderColor: stage.badge.border,
@@ -303,7 +318,7 @@ export function HomePageClient() {
                         {stage.eyebrow}
                       </span>
                       <div className="flex flex-wrap items-baseline gap-x-[8px]">
-                        <h3 className="bp-card-title text-[#14261d] m-0">
+                        <h3 id={`pathway-stage-${stage.step}`} className="bp-card-title text-[#14261d] m-0">
                           {stage.title}
                         </h3>
                         <span className="bp-body italic text-[14px] text-[#45564b]">
@@ -313,18 +328,22 @@ export function HomePageClient() {
                       <p className="bp-body text-[15px] m-0" style={{ color: "#45564b" }}>
                         {stage.description}
                       </p>
-                      <div className="flex flex-wrap gap-[8px] pt-[4px]">
-                        {stage.facts.map((fact) => (
-                          <span
-                            key={fact}
-                            className="inline-flex rounded-full bg-[#f4f0e5] px-[12px] py-[4px] text-[13px] font-medium text-[#14261d]"
-                          >
-                            {fact}
-                          </span>
-                        ))}
+                      <div id={`pathway-facts-${stage.step}`} className="fp-pathway-facts">
+                        <div>
+                          <div className="flex flex-wrap gap-[8px] pt-[4px]">
+                            {stage.facts.map((fact) => (
+                              <span
+                                key={fact}
+                                className="inline-flex rounded-full bg-[#f4f0e5] px-[12px] py-[4px] text-[13px] font-medium text-[#14261d]"
+                              >
+                                {fact}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </InteractiveInfoCard>
                 </RevealOnScroll>
               ))}
             </div>

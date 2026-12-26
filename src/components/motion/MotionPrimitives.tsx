@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ReactNode, useEffect, useRef, useState } from "react";
 
 export const FRAMER_EASE = [0.44, 0, 0.56, 1] as const;
@@ -44,7 +44,7 @@ export function AppearOnMount({
       initial={{ opacity: 1, y }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...FRAMER_TWEEN, delay: effectiveDelay }}
-      className={className}
+      className={`fp-reveal ${className}`}
       style={style}
     >
       {children}
@@ -69,7 +69,7 @@ export function RevealOnScroll({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0 }}
       transition={{ ...FRAMER_TWEEN, delay: effectiveDelay }}
-      className={className}
+      className={`fp-reveal ${className}`}
       style={style}
     >
       {children}
@@ -90,10 +90,14 @@ export function AnimatedStat({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0 });
+  const reduceMotion = useReducedMotion();
   const [display, setDisplay] = useState(value);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || reduceMotion) {
+      setDisplay(value);
+      return;
+    }
     // Parse leading number (int or decimal) and trailing suffix
     const match = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
     if (!match) {
@@ -123,11 +127,12 @@ export function AnimatedStat({
     };
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [isInView, value]);
+  }, [isInView, reduceMotion, value]);
 
   return (
-    <span ref={ref} className={className}>
-      {display}
+    <span ref={ref} className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
+      <span aria-hidden="true">{display}</span>
+      <span className="sr-only">{value}</span>
     </span>
   );
 }

@@ -913,12 +913,7 @@ export const PATHWAY_STAGES = [
     suffix: `— ${BASIC_FOUNDATION_PROGRAMME.durationSub}`,
     description:
       "Choose one Basic Foundation course and explore the field through live online classes.",
-    facts: [
-      "3 live online classes",
-      "60 minutes per class",
-      "1 assignment",
-      "1 course of your choice",
-    ],
+    facts: ["1 week", "3 classes", "1 assignment", "60 minutes per class"],
     badge: { bg: "#bcd7ec", border: "#5488b2", shadow: "4px 4px 0px 0px #5488b2" },
     ctaLabel: "Register Now",
     ctaHref: "/contact?type=parent",
@@ -934,7 +929,7 @@ export const PATHWAY_STAGES = [
       "1 class a week",
       "60 minutes per class",
       "12 months of learning",
-      "Steady skill-building",
+      "54 assignments",
     ],
     badge: { bg: "#cddd8b", border: "#a0af64", shadow: "4px 4px 0px 0px #a0af64" },
   },
