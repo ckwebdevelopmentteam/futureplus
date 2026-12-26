@@ -96,6 +96,38 @@ body {
 }
 
 /*
+ * From Uiverse.io by dopekid_9309 - https://uiverse.io/dopekid_9309/tiny-dog-80
+ * MIT License, Copyright (c) dopekid_9309 (Brian Mutugi)
+ */
+.fp-pillar-card {
+  position: relative;
+  transform-origin: center;
+  transition: transform 150ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 0.61, 0.36, 1), background-color 200ms ease;
+}
+
+.fp-pillar-card .fp-card-badge {
+  transition: transform 150ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fp-pillar-card:hover {
+    background-color: var(--fp-pillar-hover-bg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fp-pillar-card:hover {
+    z-index: 1;
+    transform: rotate(-1deg) scale(1.05);
+    box-shadow: 6px 8px 0 var(--fp-pillar-accent);
+  }
+
+  .fp-pillar-card:hover .fp-card-badge {
+    transform: skew(-5deg, 2deg);
+  }
+}
+
+/*
  * From Uiverse.io by Cybercom682 - https://uiverse.io/Cybercom682/empty-wolverine-58
  * MIT License, Copyright (c) Cybercom682
  */

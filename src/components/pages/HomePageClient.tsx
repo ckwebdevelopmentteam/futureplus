@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -193,7 +194,13 @@ export function HomePageClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] md:gap-[24px]">
             {WHY_START_EARLY_PILLARS.map((item, idx) => (
               <RevealOnScroll key={item.num} delay={0.18 + idx * 0.06}>
-                <div className="fp-hover-card rounded-[20px] bg-white border border-[rgba(20,38,29,0.18)] p-[22px] md:p-[26px] flex items-start gap-[16px] h-full">
+                <div
+                  className="fp-pillar-card rounded-[20px] bg-white border border-[rgba(20,38,29,0.18)] p-[22px] md:p-[26px] flex items-start gap-[16px] h-full"
+                  style={{
+                    "--fp-pillar-accent": item.accent,
+                    "--fp-pillar-hover-bg": item.bg,
+                  } as CSSProperties}
+                >
                   <div
                     className="fp-card-badge w-[42px] h-[42px] rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
                     style={{
