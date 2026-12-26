@@ -22,6 +22,7 @@ import {
   RevealOnScroll,
 } from "@/components/motion/MotionPrimitives";
 import { HighlightWord } from "@/components/ui/HighlightWord";
+import { InteractiveInfoCard } from "@/components/ui/InteractiveInfoCard";
 import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { CourseDirectorySection } from "@/components/sections/CourseDirectorySection";
@@ -194,7 +195,9 @@ export function HomePageClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] md:gap-[24px]">
             {WHY_START_EARLY_PILLARS.map((item, idx) => (
               <RevealOnScroll key={item.num} delay={0.18 + idx * 0.06}>
-                <div
+                <InteractiveInfoCard
+                  labelledBy={`pillar-${item.num}`}
+                  label={`Highlight ${item.title.toLowerCase()}`}
                   className="fp-pillar-card rounded-[20px] bg-white border border-[rgba(20,38,29,0.18)] p-[22px] md:p-[26px] flex items-start gap-[16px] h-full"
                   style={{
                     "--fp-pillar-accent": item.accent,
@@ -212,14 +215,14 @@ export function HomePageClient() {
                     {item.num}
                   </div>
                   <div className="flex flex-col gap-[4px]">
-                    <h3 className="bp-card-title text-[#14261d] m-0">
+                    <h3 id={`pillar-${item.num}`} className="bp-card-title text-[#14261d] m-0">
                       {item.title}
                     </h3>
                     <p className="bp-body text-[15px] m-0" style={{ color: "#45564b" }}>
                       {item.description}
                     </p>
                   </div>
-                </div>
+                </InteractiveInfoCard>
               </RevealOnScroll>
             ))}
           </div>
@@ -276,10 +279,11 @@ export function HomePageClient() {
             <div className="flex flex-col gap-[20px] lg:self-center">
               {PATHWAY_STAGES.map((stage, idx) => (
                 <RevealOnScroll key={stage.step} delay={0.2 + idx * 0.1}>
-                  <article
-                    tabIndex={0}
-                    aria-labelledby={`pathway-stage-${stage.step}`}
-                    className="fp-pathway-card rounded-[20px] bg-white border border-[rgba(20,38,29,0.2)] p-[20px] md:p-[26px] flex items-start gap-[18px] md:gap-[24px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+                  <InteractiveInfoCard
+                    labelledBy={`pathway-stage-${stage.step}`}
+                    label={`${stage.title} programme details`}
+                    detailsId={`pathway-facts-${stage.step}`}
+                    className="fp-pathway-card rounded-[20px] bg-white border border-[rgba(20,38,29,0.2)] p-[20px] md:p-[26px] flex items-start gap-[18px] md:gap-[24px]"
                   >
                     <div
                       className="fp-card-badge w-[44px] md:w-[48px] aspect-square rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
@@ -307,7 +311,7 @@ export function HomePageClient() {
                       <p className="bp-body text-[15px] m-0" style={{ color: "#45564b" }}>
                         {stage.description}
                       </p>
-                      <div className="fp-pathway-facts">
+                      <div id={`pathway-facts-${stage.step}`} className="fp-pathway-facts">
                         <div>
                           <div className="flex flex-wrap gap-[8px] pt-[4px]">
                             {stage.facts.map((fact) => (
@@ -322,7 +326,7 @@ export function HomePageClient() {
                         </div>
                       </div>
                     </div>
-                  </article>
+                  </InteractiveInfoCard>
                 </RevealOnScroll>
               ))}
             </div>
