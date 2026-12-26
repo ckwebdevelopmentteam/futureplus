@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
+  BASIC_FOUNDATION_PROGRAMME,
   COURSE_DIRECTORY_ID,
   COURSE_TRACKS,
   CourseItem,
@@ -250,7 +251,7 @@ export function CourseCard({ course }: { course: CourseItem }) {
       accent="#e8722c"
       accentForeground="#ffffff"
       tags={[
-        { label: "4 live classes · 1 month" },
+        { label: BASIC_FOUNDATION_PROGRAMME.durationSub },
         { label: course.trackLabel, backgroundColor: track?.cardBg, borderColor: track?.accentBorder },
       ]}
       actionSlot={

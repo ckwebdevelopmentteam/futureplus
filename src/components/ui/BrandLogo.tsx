@@ -36,9 +36,9 @@ export function BrandLogo({
       <img
         src="/images/futureplus/logo.png"
         alt="Future+ Foundery"
-        width={180}
-        height={52}
-        className="h-[34px] md:h-[42px] w-auto object-contain"
+        width={520}
+        height={201}
+        className={`w-auto object-contain ${isLight ? "h-[60px] md:h-[76px]" : "h-[34px] md:h-[42px]"}`}
       />
     </span>
   );

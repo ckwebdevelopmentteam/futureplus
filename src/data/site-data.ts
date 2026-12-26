@@ -44,6 +44,8 @@ export interface CourseItem {
   shortName: string;
   title: string;
   shortDescription: string;
+  foundationCaption: string;
+  foundationImage: string;
   trackId: TrackId;
   trackLabel: string;
   iconName: CourseIconName;
@@ -211,8 +213,29 @@ export const OFFICES: OfficeLocation[] = [
   },
 ];
 
+export const BASIC_FOUNDATION_PROGRAMME = {
+  title: "Basic Foundation Programme",
+  subtitle: "Let Your Child Discover a New Possibility.",
+  description:
+    "This programme introduces children to different fields and helps them decide what they may want to explore further. It is designed for exploration, not professional mastery.",
+  durationLabel: "1 Week",
+  durationSub: "1 Week : 3 Classes + 1 Assignment",
+  schedule: "3 live online classes and 1 assignment over one week",
+  scheduleDetails: [
+    { value: "3", label: "Live classes" },
+    { value: "60 min", label: "Per class" },
+    { value: "1", label: "Assignment" },
+  ],
+  bullets: [
+    "One course of your choice",
+    "Live online learning",
+    "Designed for Classes 5–10",
+    "No previous expertise needed",
+  ],
+};
+
 export const ARC_TICKER_TEXT =
-  "Enrol Your Child | School Partnerships | 15 Industry Foundations | Classes 5–10 | Basic Foundation: 4 Live Online Classes | 3 Hands-On STEM Kits | School Education + Future Education | Trusted by Schools Across Kerala | Free Future+ Scanning";
+  `Enrol Your Child | School Partnerships | 15 Industry Foundations | Classes 5–10 | Basic Foundation · ${BASIC_FOUNDATION_PROGRAMME.durationSub} | 3 Hands-On STEM Kits | School Education + Future Education | Trusted by Schools Across Kerala | Free Future+ Scanning`;
 
 export const COURSE_TRACKS: CourseTrackMeta[] = [
   {
@@ -277,6 +300,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "01",
     slug: "ai-art-and-creative-studio",
+    foundationCaption: "Turn a prompt into a picture.",
+    foundationImage: "/images/futureplus/foundations/art.webp",
     shortName: "AI Art",
     title: "AI Art & Creative Studio",
     shortDescription:
@@ -305,11 +330,13 @@ export const COURSES: CourseItem[] = [
     seoTitle:
       "AI Art & Creative Studio for Classes 5–10 | Future+ Foundery",
     seoDescription:
-      "Explore AI-assisted art and digital creativity in Future+ Foundery's 4-class Basic Foundation Programme for Classes 5–10 students.",
+      "Explore AI-assisted art and digital creativity in Future+ Foundery's one-week Basic Foundation Programme for Classes 5–10 students.",
   },
   {
     number: "02",
     slug: "ai-and-smart-technology",
+    foundationCaption: "See how AI spots patterns.",
+    foundationImage: "/images/futureplus/foundations/robotics.webp",
     shortName: "AI Tech",
     title: "AI & Smart Technology",
     shortDescription:
@@ -342,6 +369,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "03",
     slug: "space-satellites-and-rockets",
+    foundationCaption: "Find out how rockets take off.",
+    foundationImage: "/images/futureplus/tracks/technology.webp",
     shortName: "Space & Rocket Technology",
     title: "Space, Satellites & Rockets",
     shortDescription:
@@ -374,6 +403,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "04",
     slug: "build-your-own-business",
+    foundationCaption: "Pitch your first business idea.",
+    foundationImage: "/images/futureplus/foundations/startup.webp",
     shortName: "Startup",
     title: "Build Your Own Business",
     shortDescription:
@@ -402,11 +433,13 @@ export const COURSES: CourseItem[] = [
     seoTitle:
       "Entrepreneurship & Business Basics for Class 5–10 | Future+ Foundery",
     seoDescription:
-      "Help school students explore entrepreneurship, problem-solving, and how startups work across 4 live discovery sessions.",
+      `Help school students explore entrepreneurship, problem-solving, and how startups work through ${BASIC_FOUNDATION_PROGRAMME.schedule}.`,
   },
   {
     number: "05",
     slug: "become-a-content-creator",
+    foundationCaption: "Write a script for a short video.",
+    foundationImage: "/images/futureplus/tracks/business.webp",
     shortName: "Influencer",
     title: "Become a Content Creator",
     shortDescription:
@@ -439,6 +472,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "06",
     slug: "digital-business-and-online-marketing",
+    foundationCaption: "See how online shops work.",
+    foundationImage: "/images/futureplus/foundations/marketing.webp",
     shortName: "Digital Marketing & E-commerce",
     title: "Digital Business & Online Marketing",
     shortDescription:
@@ -473,6 +508,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "07",
     slug: "speed-maths-and-mind-skills",
+    foundationCaption: "Try mental maths shortcuts.",
+    foundationImage: "/images/futureplus/tracks/skills.webp",
     shortName: "Speed Math",
     title: "Speed Maths & Mind Skills",
     shortDescription:
@@ -501,11 +538,13 @@ export const COURSES: CourseItem[] = [
     seoTitle:
       "Speed Maths & Mind Skills for Classes 5–10 | Future+ Foundery",
     seoDescription:
-      "Build calculation speed, pattern recognition, and mathematical confidence in 4 engaging live online sessions.",
+      `Build calculation speed, pattern recognition, and mathematical confidence through ${BASIC_FOUNDATION_PROGRAMME.schedule}.`,
   },
   {
     number: "08",
     slug: "french-made-easy",
+    foundationCaption: "Start a conversation in French.",
+    foundationImage: "/images/futureplus/foundations/french.webp",
     shortName: "French",
     title: "French Made Easy",
     shortDescription:
@@ -537,6 +576,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "09",
     slug: "german-made-easy",
+    foundationCaption: "Build your first German sentences.",
+    foundationImage: "/images/futureplus/foundations/german.webp",
     shortName: "German",
     title: "German Made Easy",
     shortDescription:
@@ -568,6 +609,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "10",
     slug: "english-for-a-global-future",
+    foundationCaption: "Present your ideas in English.",
+    foundationImage: "/images/futureplus/foundations/english.webp",
     shortName: "English",
     title: "English for a Global Future",
     shortDescription:
@@ -600,6 +643,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "11",
     slug: "entrance-exam-explorer",
+    foundationCaption: "Compare college entrance exams.",
+    foundationImage: "/images/futureplus/foundations/entrance.webp",
     shortName: "Entrance Exam",
     title: "Entrance Exam Explorer",
     shortDescription:
@@ -634,6 +679,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "12",
     slug: "discover-the-indian-navy",
+    foundationCaption: "Explore life aboard a naval ship.",
+    foundationImage: "/images/futureplus/tracks/careers.webp",
     shortName: "Naval Defence",
     title: "Discover the Indian Navy",
     shortDescription:
@@ -668,6 +715,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "13",
     slug: "explore-defence-careers",
+    foundationCaption: "Explore careers through the NDA.",
+    foundationImage: "/images/futureplus/foundations/defence.webp",
     shortName: "Army & Defence",
     title: "Explore Defence Careers",
     shortDescription:
@@ -700,6 +749,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "14",
     slug: "discover-aviation-and-flying",
+    foundationCaption: "Learn what keeps a plane in flight.",
+    foundationImage: "/images/futureplus/foundations/aviation.webp",
     shortName: "Aviation & Pilot",
     title: "Discover Aviation & Flying",
     shortDescription:
@@ -732,6 +783,8 @@ export const COURSES: CourseItem[] = [
   {
     number: "15",
     slug: "young-leaders-of-india",
+    foundationCaption: "Find out what civil servants do.",
+    foundationImage: "/images/futureplus/foundations/leaders.webp",
     shortName: "UPSC & Civil Services",
     title: "Young Leaders of India",
     shortDescription:
@@ -857,13 +910,13 @@ export const PATHWAY_STAGES = [
     step: "01",
     eyebrow: "01 · Explore",
     title: "Discovery",
-    suffix: "— 1 month · 4 classes · 1 course",
+    suffix: `— ${BASIC_FOUNDATION_PROGRAMME.durationSub}`,
     description:
-      "Choose any one course and explore the field with live online classes.",
+      "Choose one Basic Foundation course and explore the field through live online classes.",
     facts: [
-      "1 class a week",
+      "3 live online classes",
       "60 minutes per class",
-      "4 classes in total",
+      "1 assignment",
       "1 course of your choice",
     ],
     badge: { bg: "#bcd7ec", border: "#5488b2", shadow: "4px 4px 0px 0px #5488b2" },
@@ -906,23 +959,6 @@ export const PATHWAY_STAGES = [
     badge: { bg: "#f5ccb0", border: "#ba9275", shadow: "4px 4px 0px 0px #ba9275" },
   },
 ];
-
-export const BASIC_FOUNDATION_PROGRAMME = {
-  title: "Basic Foundation Programme",
-  subtitle: "Let Your Child Discover a New Possibility.",
-  description:
-    "This programme introduces children to different fields and helps them decide what they may want to explore further. It is designed for exploration, not professional mastery.",
-  durationLabel: "1 month",
-  durationSub: "1 course · 4 classes · 1 month",
-  bullets: [
-    "One course of your choice",
-    "1 class a week, 60 minutes",
-    "4 classes over 1 month",
-    "Live online learning",
-    "Designed for Classes 5–10",
-    "No previous expertise needed",
-  ],
-};
 
 export const FUTURE_SCANNING = {
   badge: "100% FREE",
@@ -1121,13 +1157,9 @@ export const TEAM_SHOWCASE = {
 
 export const NATIONAL_MISSION = {
   eyebrow: "Our national mission",
-  title: "We Make India No. 1",
-  tagline: "One child at a time. One school at a time. One stronger India.",
-  paragraphs: [
-    "India's future depends on the capabilities of its people. We need a generation that can innovate, create businesses, solve problems, understand technology and contribute to society.",
-    "Academic education provides an essential foundation. Future-oriented learning can complement it by showing children emerging industries and new possibilities while they are still young.",
-    "Imagine young Indians entering higher education with a clearer understanding of technology, entrepreneurship, scientific innovation and the opportunities open to them. This is the ambition behind Future+ Foundery. We want to help develop a future-ready generation that can help India become a global leader.",
-  ],
+  tagline: ["One child at a time.", "One school at a time.", "One stronger India."],
+  description:
+    "India’s future scientists and entrepreneurs are in school today. We help children explore those paths early, from launching a model rocket to pitching their first business idea.",
 };
 
 export const PARENTS_PILLARS = [
@@ -1193,7 +1225,7 @@ export const GENERAL_FAQS = [
   {
     question: "What is included in the Basic Foundation Programme?",
     answer:
-      "Students choose any one course. Classes are online, once a week for 60 minutes, over 1 month: 4 classes in total.",
+      `Students choose one course and complete ${BASIC_FOUNDATION_PROGRAMME.schedule}. Each class lasts 60 minutes.`,
   },
   {
     question: "What happens after the foundation programme?",
@@ -1246,9 +1278,9 @@ export const CONTACT_STEPS = [
   },
   {
     step: "04",
-    title: "Start 1-month Discovery",
-    suffix: "— 4 live online classes",
+    title: "Start Basic Foundation",
+    suffix: `— ${BASIC_FOUNDATION_PROGRAMME.durationSub}`,
     description:
-      "Join once a week for 60 minutes, explore the field firsthand, and choose how to grow next.",
+      "Try one course, complete an assignment and decide what you’d like to explore next.",
   },
 ];

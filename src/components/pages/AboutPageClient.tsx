@@ -4,6 +4,7 @@ import { ArrowUpRight, Compass, MapPin, Video, Waypoints } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  BASIC_FOUNDATION_PROGRAMME,
   FOUNDERS,
   OFFICES,
   PATHWAY_STAGES,
@@ -44,14 +45,14 @@ const ABOUT_COUNTERS = [
     accent: "#be8fa9",
   },
   {
-    value: "4 Classes",
-    label: "1-month Basic Foundation Discovery",
+    value: BASIC_FOUNDATION_PROGRAMME.durationLabel,
+    label: "3 classes and 1 assignment in Basic Foundation",
     bg: "#f5ccb0",
     accent: "#ba9275",
   },
 ];
 
-const FIRST_MONTH_STEPS = [
+const FIRST_WEEK_STEPS = [
   {
     icon: Compass,
     title: "Pick a field to explore",
@@ -60,15 +61,15 @@ const FIRST_MONTH_STEPS = [
   },
   {
     icon: Video,
-    title: "Attend four live online classes",
+    title: "Attend three live classes and complete one assignment",
     description:
-      "Students meet once a week for 60 minutes. In the space course, they explore how rockets launch, what satellites do, and how India’s space missions work.",
+      "Each online class lasts 60 minutes. In the space course, students explore how rockets launch, what satellites do, and how India’s space missions work.",
   },
   {
     icon: Waypoints,
     title: "Choose what to explore next",
     description:
-      "At the end of the month, ask what your child wants to learn more about. They can look into a deeper foundation or try another subject.",
+      "At the end of the week, ask what your child wants to learn more about. They can look into a deeper foundation or try another subject.",
   },
 ];
 
@@ -301,12 +302,12 @@ export function AboutPageClient() {
         </div>
       </section>
 
-      <section aria-labelledby="about-first-month" className="w-full bg-(--bp-section-green) py-[64px] md:py-[88px] xl:py-[108px]">
+      <section aria-labelledby="about-first-week" className="w-full bg-(--bp-section-green) py-[64px] md:py-[88px] xl:py-[108px]">
         <div className="bp-container grid items-center gap-[30px] lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:gap-[64px]">
           <RevealOnScroll className="flex flex-col items-start gap-[16px]">
-            <h2 id="about-first-month" className="bp-h2 m-0">Your Child’s First Month</h2>
+            <h2 id="about-first-week" className="bp-h2 m-0">Your Child’s First Week</h2>
             <p className="bp-body m-0 max-w-[470px] text-[#45564b]">
-              Basic Foundation gives students in Classes 5–10 a month to try
+              Basic Foundation gives students in Classes 5–10 a week to try
               one subject. No previous experience is needed.
             </p>
             <div className="flex flex-wrap items-center gap-[14px]">
@@ -320,7 +321,7 @@ export function AboutPageClient() {
           </RevealOnScroll>
           <RevealOnScroll delay={0.12}>
             <ol className="m-0 list-none divide-y divide-[#14261d]/15 rounded-[24px] border border-[#a0af64] bg-white px-[20px] shadow-[4px_5px_0_#a0af64] md:px-[30px]" role="list">
-              {FIRST_MONTH_STEPS.map(({ icon: Icon, title, description }) => (
+              {FIRST_WEEK_STEPS.map(({ icon: Icon, title, description }) => (
                 <li key={title} className="flex items-start gap-[14px] py-[20px] md:gap-[20px] md:py-[24px]">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-[#e9efcf] text-[#14261d]">
                     <Icon size={22} aria-hidden="true" />

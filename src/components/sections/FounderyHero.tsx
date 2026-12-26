@@ -13,10 +13,8 @@ export function FounderyHero() {
         <div className={styles.content}>
           <p className={styles.eyebrow}>For students in {SITE_CONFIG.foundationClassRange}</p>
           <h1 id="foundery-hero-title" className={styles.title}>
-            <span>Explore careers</span>{" "}
-            <span className={styles.titleAccent}>
-              while in <HighlightWord>school.</HighlightWord>
-            </span>
+            School Education Is Important. But Is It Enough for Your Child’s{" "}
+            <span className={styles.titleAccent}>Future <HighlightWord>Success?</HighlightWord></span>
           </h1>
           <p className={styles.description}>
             Future+ Foundery offers 15 live online courses for your child to

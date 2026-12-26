@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CourseItem, GENERAL_FAQS, SITE_ASSETS, SITE_CONFIG, courseDirectoryHref } from "@/data/site-data";
+import { BASIC_FOUNDATION_PROGRAMME, CourseItem, GENERAL_FAQS, SITE_ASSETS, SITE_CONFIG, courseDirectoryHref } from "@/data/site-data";
 import { AppearOnMount, RevealOnScroll } from "@/components/motion/MotionPrimitives";
 import { CourseCard } from "@/components/sections/CourseDirectorySection";
 import { CTABanner } from "@/components/sections/CTABanner";
@@ -12,7 +12,7 @@ import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
 
 const FORMAT_BADGES = [
-  { value: "4 classes", label: "in this course", bg: "#bcd7ec", accent: "#5488b2" },
+  { value: BASIC_FOUNDATION_PROGRAMME.durationLabel, label: "3 classes + 1 assignment", bg: "#bcd7ec", accent: "#5488b2" },
   { value: "Online", label: "live learning", bg: "#cddd8b", accent: "#a0af64" },
   { value: "Classes 5–10", label: "who it is for", bg: "#f0c9df", accent: "#be8fa9" },
   { value: "Beginner", label: "no experience needed", bg: "#f5ccb0", accent: "#ba9275" },
@@ -92,10 +92,8 @@ export function CourseDetailClient({
                   className="bp-body m-0 max-w-[560px] text-[17px]"
                   style={{ color: "#45564b" }}
                 >
-                  {course.shortDescription} This 1-month Basic Foundation course
-                  helps students explore the field early through 4 guided live
-                  online sessions — before they have to pick college or career
-                  streams.
+                  {course.shortDescription} This Basic Foundation course
+                  includes {BASIC_FOUNDATION_PROGRAMME.schedule}.
                 </p>
               </AppearOnMount>
 
@@ -248,7 +246,7 @@ export function CourseDetailClient({
                   <p className="bp-body text-[14px] text-[#14261d] m-0">
                     <strong>Note from Future+ Foundery:</strong> This is an
                     introductory course for exploration. It does not make
-                    students professionally qualified after four classes. The
+                    students professionally qualified. The
                     full outline for each class is shared upon enrolment, and
                     students who enjoy it can continue to{" "}
                     <strong>Level 1 Foundation</strong>.

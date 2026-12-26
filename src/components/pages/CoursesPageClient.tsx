@@ -70,12 +70,11 @@ export function CoursesPageClient() {
 
             <AppearOnMount delay={0.32} y={18} className="max-w-[700px]">
               <p className="bp-body m-0" style={{ color: "#45564b" }}>
-                Explore 15 industry foundations for Classes 5–10. Pick a course
-                based on what your child wants to learn in the{" "}
+                Choose one of 15 courses for students in Classes 5–10. The{" "}
                 <strong className="text-[#14261d]">
                   Basic Foundation Programme
                 </strong>
-                : 4 live online classes over 1 month.
+                {" "}includes {BASIC_FOUNDATION_PROGRAMME.schedule}.
               </p>
             </AppearOnMount>
 
@@ -111,7 +110,7 @@ export function CoursesPageClient() {
           <RevealOnScroll delay={0.2}>
             <div className="rounded-[24px] bg-[#f0c9df] border border-[#be8fa9] p-[24px] md:p-[40px] flex flex-col lg:flex-row lg:items-center justify-between gap-[24px]">
               <div className="flex flex-col gap-[10px] max-w-[760px]">
-                <PillBadge text={BASIC_FOUNDATION_PROGRAMME.durationSub} bg="#ffffff" />
+                <PillBadge text={BASIC_FOUNDATION_PROGRAMME.durationSub} className="text-balance" />
                 <h2 className="bp-card-title-lg text-[#14261d] m-0">
                   {BASIC_FOUNDATION_PROGRAMME.title} — Start With Any One Course
                 </h2>

@@ -4,10 +4,9 @@ import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { buildWhatsAppUrl } from "@/data/site-data";
-import { GUIDANCE_GRADES } from "./guidance";
+import { GUIDANCE_ENQUIRY, GUIDANCE_GRADES, GUIDANCE_PROGRAMME } from "./guidance";
 
 const fieldClass = "min-h-11 w-full rounded-lg border border-[#ded9e6] bg-white px-3.5 py-2 text-base placeholder:text-[#938b9c] focus-visible:outline-2 focus-visible:outline-secondary";
-const requestMessage = "Hi Future+ Foundery! I'd like to enquire about the Early Career Discovery Programme for my child.";
 
 export function ScanningRequestForm({ placement }: { placement: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "received" | "error" | "unavailable">("idle");
@@ -37,12 +36,12 @@ export function ScanningRequestForm({ placement }: { placement: string }) {
     }
     const { id, placement: ctaPlacement } = submission.current;
     const message = [
-      requestMessage,
+      GUIDANCE_ENQUIRY,
       "",
       `Parent / guardian: ${parentName}`,
       `Phone number: ${phone}`,
       `Child's current class: ${grade}`,
-      `Source: Future+ Foundery Early Career Discovery landing page${campaignLabel ? ` (${campaignLabel})` : ""}`,
+      `Source: Future+ Foundery ${GUIDANCE_PROGRAMME} landing page${campaignLabel ? ` (${campaignLabel})` : ""}`,
     ].join("\n");
     setFallbackUrl(buildWhatsAppUrl(message));
     setStatus("sending");
@@ -132,7 +131,7 @@ export function ScanningRequestForm({ placement }: { placement: string }) {
         </p>
       </form>
       <noscript>
-        <a className="mt-3 inline-block font-semibold text-secondary underline" href={buildWhatsAppUrl(requestMessage)}>
+        <a className="mt-3 inline-block font-semibold text-secondary underline" href={buildWhatsAppUrl(GUIDANCE_ENQUIRY)}>
           Request your session directly on WhatsApp
         </a>
       </noscript>

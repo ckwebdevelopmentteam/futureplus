@@ -5,15 +5,15 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
   BASIC_FOUNDATION_PROGRAMME,
+  COURSE_DIRECTORY_ID,
   COURSE_TRACKS,
+  COURSES,
   FUTURE_SCANNING,
   GENERAL_FAQS,
   PATHWAY_STAGES,
   SITE_ASSETS,
   SITE_CONFIG,
   WHY_START_EARLY_PILLARS,
-  courseDirectoryHref,
-  type TrackId,
 } from "@/data/site-data";
 import {
   AnimatedStat,
@@ -22,161 +22,71 @@ import {
 import { HighlightWord } from "@/components/ui/HighlightWord";
 import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
-import { CourseDirectorySection } from "@/components/sections/CourseDirectorySection";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FlipCardsSection } from "@/components/sections/FlipCardsSection";
 import { FounderyHero } from "@/components/sections/FounderyHero";
 import { FoundersMissionSection } from "@/components/sections/FoundersMissionSection";
 import { PartnerSchoolsMarquee } from "@/components/sections/PartnerSchoolsMarquee";
+import { SchoolSpotlight } from "@/components/sections/SchoolSpotlight";
 import { StemKitsSection } from "@/components/sections/StemKitsSection";
 
-const trackSummaries: Record<TrackId, string> = {
-  technology: "Explore AI art, smart technology, rockets, and satellites.",
-  business: "Try a business pitch, digital storytelling, or online marketing.",
-  skills: "Practise faster mental maths or try English, French, or German.",
-  careers: "Explore aviation, the Indian Navy, defence pathways, and public service.",
-};
+// Show one course from each track per row on wide screens.
+const coursesByTrack = COURSE_TRACKS.map((track) =>
+  COURSES.filter((course) => course.trackId === track.id),
+);
+const foundationCourses = Array.from(
+  { length: Math.max(...coursesByTrack.map((track) => track.length)) },
+  (_, index) => coursesByTrack.flatMap((track) => track.slice(index, index + 1)),
+).flat();
+
+const foundationColors = [
+  "#bcd7ec", "#f5ccb0", "#cddd8b", "#f0c9df",
+  "#ffe193", "#c6bdee", "#aee1d1", "#ffb9ae",
+  "#dcbcef", "#b7dfac", "#f7c4c9", "#a8dce9",
+  "#f7dcae", "#bfcdf4", "#d9e8ac",
+];
 
 export function HomePageClient() {
   return (
     <>
       <FounderyHero />
 
-      {/* 2. FOUR FUTURE TRACKS OVERVIEW (WARM STONE) */}
-      <section
-        className="w-full py-[80px] md:py-[100px] xl:py-[140px]"
-        style={{ backgroundColor: "var(--bp-stone)" }}
-      >
-        <div className="bp-container flex flex-col gap-[40px] md:gap-[50px]">
-          <RevealOnScroll
-            delay={0.18}
-            className="flex flex-col md:flex-row md:items-end justify-between gap-[20px]"
-          >
-            <div className="flex flex-col gap-[10px]">
-              <h2 className="bp-h2 m-0 flex flex-wrap items-center gap-x-[12px] gap-y-1">
-                <span>15</span>
-                <span>Industry</span>
-                <HighlightWord>Foundations</HighlightWord>
-              </h2>
-              <p className="bp-body m-0 max-w-[620px]" style={{ color: "#45564b" }}>
-                Four signature learning tracks covering AI, space, business,
-                languages, civil services, aviation and defence — designed for
-                Classes 5–10 exploration.
-              </p>
-            </div>
-            <TactileButton href={courseDirectoryHref()} variant="primary">
-              All 15 courses
-            </TactileButton>
-          </RevealOnScroll>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {COURSE_TRACKS.map((track) => (
-              <Link
-                key={track.id}
-                href={courseDirectoryHref(track.id)}
-                style={{ backgroundColor: track.cardBg }}
-                className="group flex flex-col rounded-[20px] p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary md:p-5"
-              >
-                <Image src={track.cardImage} alt="" width={870} height={600} className="h-auto w-full rounded-xl" />
-                <h3 className="bp-card-title mt-4 mb-0 font-semibold">{track.title}</h3>
-                <p className="mt-2 mb-4 text-[15px] leading-relaxed text-[#34453b]">{trackSummaries[track.id]}</p>
-                <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#402063] group-hover:underline">
-                  {track.courseCountLabel} <ArrowRight size={15} aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. WHY START EARLY + IMPACT COUNTER SECTION (CREAM) */}
-      <section className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-(--bp-cream)">
+      <section id="why-start-early" aria-labelledby="early-title" className="w-full bg-(--bp-section-lavender) py-6 md:py-8 xl:py-10">
         <div className="bp-container flex flex-col gap-[40px] md:gap-[54px]">
-          <div className="flex flex-col items-center text-center gap-[20px] md:gap-[26px] max-w-[960px] mx-auto">
-            <RevealOnScroll delay={0.15}>
-              <PillBadge text="Why Start Early?" bg="#ffffff" />
-            </RevealOnScroll>
-            <RevealOnScroll delay={0.22}>
-              <h2 className="bp-h3-lead m-0">
-                Why should children wait until college to{" "}
-                <span className="fp-gradient-text-readable">discover their future?</span>
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            <RevealOnScroll className="flex flex-col items-start gap-5">
+              <h2 id="early-title" className="font-display text-[clamp(2.25rem,10vw,5.5rem)] font-bold leading-[1.08] tracking-[-0.065em] lg:text-[min(5.75vw,5.5rem)]">
+                Why Start <HighlightWord>Early?</HighlightWord>
               </h2>
-            </RevealOnScroll>
-            <RevealOnScroll delay={0.28} className="max-w-[700px]">
-              <p className="bp-body m-0" style={{ color: "#45564b" }}>
+              <p className="bp-card-title-lg max-w-[30ch] text-balance">
+                Why Should Children Wait Until College to Discover Their Future?
+              </p>
+              <p className="max-w-[52ch] text-base leading-relaxed text-(--bp-sage-muted) md:text-lg">
                 Many students spend years studying without a chance to explore
                 the industries and technologies that may shape their future.
-                Starting early gives children time to explore, discover and
-                develop — and gives parents the joy of watching a real interest
-                grow.
+                They may choose a degree or career without understanding what
+                different fields involve.
               </p>
-            </RevealOnScroll>
-            <RevealOnScroll delay={0.32} className="flex flex-wrap justify-center gap-[12px]">
-              <TactileButton href="/parents" variant="primary">
-                For Parents
-              </TactileButton>
-              <TactileButton href="/about" variant="gray">
-                About Future+ Foundery
-              </TactileButton>
-            </RevealOnScroll>
-          </div>
-
-          {/* 2-Column Impact Stats + Photo */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[30px] lg:gap-0 items-stretch">
-            <RevealOnScroll
-              delay={0.3}
-              className="flex flex-col justify-between rounded-[20px] p-[24px] md:p-[36px] xl:p-[48px] gap-[40px]"
-              style={{ backgroundColor: "var(--bp-secondary)" }}
-            >
-              <div className="flex flex-col gap-[28px] md:gap-[34px]">
-                <div className="flex items-center justify-between gap-[20px] pb-[14px] border-b border-white/10">
-                  <span className="bp-stat text-[#f4f0e5]">
-                    <AnimatedStat value="15" />
-                  </span>
-                  <p className="bp-body text-right m-0 text-[#f4f0e5]">
-                    Industry foundations across AI, space, aviation &amp; business
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between gap-[20px] pb-[14px] border-b border-white/10">
-                  <p className="bp-body text-left m-0 text-[#f4f0e5]">
-                    Structured progression from Exploration to Real Industry Learning
-                  </p>
-                  <span className="bp-stat text-[#f4f0e5] text-right shrink-0">
-                    <AnimatedStat value="4" /> Stages
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between gap-[20px] pb-[14px] border-b border-white/10">
-                  <span className="bp-stat text-[#d6e59a]">
-                    Classes 5–10
-                  </span>
-                  <p className="bp-body text-right m-0 text-[#f4f0e5]">
-                    Basic Foundation &amp; School Partnerships for every child
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-col items-start gap-3 pb-1">
-                <TactileButton href="/contact?type=parent#enquiry" variant="white" className="max-w-full text-left whitespace-normal!">
-                  Enquire about the programme <ArrowRight className="ml-2 size-4 shrink-0" aria-hidden="true" />
-                </TactileButton>
-                <p className="m-0 text-sm text-white/90">Ask about course options and upcoming batches.</p>
+              <p className="bp-card-title max-w-[38ch] text-balance">
+                What if children could explore these possibilities while they
+                are still at school?
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+                <TactileButton href="/parents">For Parents</TactileButton>
+                <Link href="/about" className="bp-body-medium inline-flex min-h-11 items-center gap-2 text-secondary underline-offset-4 hover:underline">
+                  About Future+ Foundery <ArrowRight size={16} aria-hidden="true" />
+                </Link>
               </div>
             </RevealOnScroll>
-
-            <RevealOnScroll
-              delay={0.4}
-              className="lg:-ml-[20px] lg:my-[20px] z-10"
-            >
-              <div className="rounded-[20px] overflow-hidden w-full h-full aspect-[4/3] lg:min-h-[320px] lg:aspect-auto">
-                <img
-                  src={SITE_ASSETS.counterImage}
-                  alt="Four students work on a robotics project while two teachers watch"
-                  className="w-full h-full object-cover rounded-[20px]"
-                />
-              </div>
+            <RevealOnScroll className="relative aspect-[4/3] overflow-hidden rounded-[24px] rounded-bl-[64px] lg:aspect-[7/5] lg:w-full lg:min-h-[370px]">
+              <Image
+                src={SITE_ASSETS.heroCenter}
+                alt="Students fitting wheels and wiring to a model robot"
+                fill
+                sizes="(min-width: 1460px) 676px, (min-width: 1024px) 48vw, 100vw"
+                className="object-cover object-[center_52%]"
+              />
             </RevealOnScroll>
           </div>
 
@@ -208,14 +118,130 @@ export function HomePageClient() {
             ))}
           </div>
 
-          <RevealOnScroll delay={0.2}>
-            <p className="bp-card-title text-center text-[#14261d] m-0 max-w-[780px] mx-auto">
-              We cannot predict every child&apos;s future.{" "}
-              <span className="fp-gradient-text-readable">
-                But we can give every child more opportunities to prepare for it.
-              </span>
+          <RevealOnScroll className="grid gap-6 rounded-[24px] bg-secondary p-6 text-white sm:grid-cols-3 md:p-8 xl:grid-cols-[repeat(3,1fr)_auto] xl:px-12">
+            <div>
+              <p className="bp-stat text-[clamp(2rem,4.8vw,3rem)]"><AnimatedStat value="15" /></p>
+              <p className="mt-2">Industry foundations to explore</p>
+            </div>
+            <div>
+              <p className="bp-stat text-[clamp(2rem,4.8vw,3rem)]"><AnimatedStat value="4" /> Stages</p>
+              <p className="mt-2">From exploration to industry projects</p>
+            </div>
+            <div>
+              <p className="bp-stat text-[clamp(2rem,4.8vw,3rem)] text-[#d6e59a]">{SITE_CONFIG.foundationClassRange}</p>
+              <p className="mt-2">Basic Foundation and school partnerships</p>
+            </div>
+            <TactileButton href="/contact?type=parent#enquiry" variant="white" className="self-center focus-visible:outline-white! sm:col-span-3 xl:col-span-1">
+              Ask About Courses <ArrowRight className="ml-2 size-4 shrink-0" aria-hidden="true" />
+            </TactileButton>
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      <SchoolSpotlight />
+
+      <section
+        id={COURSE_DIRECTORY_ID}
+        aria-labelledby="foundations-title"
+        className="w-full bg-(--bp-stone) py-[80px] md:py-[100px] xl:py-[140px]"
+      >
+        <div className="bp-container">
+          <RevealOnScroll delay={0.18} className="flex flex-col items-center gap-4 text-center">
+            <PillBadge text={`${foundationCourses.length} Industry Foundations`} />
+            <h2
+              id="foundations-title"
+              className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1"
+            >
+              <span>A World of</span>
+              <HighlightWord>Possibilities.</HighlightWord>
+            </h2>
+            <p className="bp-body m-0 max-w-[720px] text-balance text-(--bp-sage-muted)">
+              Future+ Foundery offers students opportunities to explore a range
+              of fields through these {foundationCourses.length} industry foundations.
+              Each card shows how big that field is in India and the world.
             </p>
           </RevealOnScroll>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-[50px] lg:grid-cols-3 xl:grid-cols-4">
+            {foundationCourses.map((course, index) => (
+              <Link
+                key={course.slug}
+                href={`/courses/${course.slug}`}
+                style={{ backgroundColor: foundationColors[index] ?? course.cardBg }}
+                className="group flex flex-col rounded-[20px] p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary md:p-5"
+              >
+                <div className="aspect-[87/60] overflow-hidden rounded-xl">
+                  <Image
+                    src={course.foundationImage}
+                    alt=""
+                    width={870}
+                    height={600}
+                    sizes="(min-width: 1280px) 300px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                  />
+                </div>
+                <h3 className="bp-card-title mt-4 mb-0 text-balance font-semibold group-hover:underline">
+                  {course.title}
+                </h3>
+                <p className="mt-2 mb-4 text-[15px] leading-relaxed text-[#34453b]">
+                  {course.foundationCaption}
+                </p>
+                <p className="mt-auto text-sm font-semibold text-[#402063]">
+                  {course.trackLabel}
+                </p>
+                <div className="@container mt-3 flex items-center justify-between gap-2 border-t border-black/15 pt-3">
+                  <div>
+                    <p className="font-display text-[22px] leading-tight font-bold tracking-tight @min-[270px]:text-2xl">
+                      {course.bigStat}
+                    </p>
+                    <p className="mt-1 min-h-[2lh] text-xs leading-snug text-pretty text-[#34453b]">
+                      {course.bigCaption}
+                    </p>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-secondary bg-(--bp-cream) px-3 py-2.5 text-[13px] leading-tight font-semibold text-[#402063] shadow-[0_3px_0_var(--bp-secondary)] transition-colors group-hover:bg-secondary group-hover:text-white group-focus-visible:bg-secondary group-focus-visible:text-white">
+                    View Course <ArrowRight size={14} className="hidden @min-[270px]:block" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+            <Link
+              href="/contact?type=parent#enquiry"
+              className="group flex flex-col justify-center gap-6 overflow-hidden rounded-[20px] bg-secondary p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:justify-between lg:max-xl:col-span-full lg:max-xl:flex-row lg:max-xl:items-center lg:max-xl:gap-10"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 300 150"
+                className="-ml-6 w-full max-w-[290px] lg:max-xl:w-[22%]"
+                fill="none"
+              >
+                <path
+                  d="M-5 122C65 159 135 75 94 64C51 52 76 165 189 87"
+                  stroke="#f4f0e5"
+                  strokeWidth="2.5"
+                  strokeDasharray="6 7"
+                  strokeLinecap="round"
+                />
+                <g stroke="#402063" strokeWidth="2.5" strokeLinejoin="round" className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">
+                  <path d="M181 71L188 96L271 21Z" fill="#bcd7ec" />
+                  <path d="M188 96L200 79L271 21Z" fill="#5488b2" />
+                  <path d="M145 55L181 71L271 21Z" fill="#faf7f3" />
+                  <path d="M200 79L231 104L271 21Z" fill="#faf7f3" />
+                </g>
+                <path d="M140 32L127 20M151 26L146 10M130 43L116 40" stroke="#ff9933" strokeWidth="4" strokeLinecap="round" />
+              </svg>
+              <div>
+                <h3 className="font-display text-[clamp(2.25rem,3.2vw,3rem)] leading-[1.05] font-semibold tracking-[-0.05em] text-balance">
+                  Need help <span className="text-[#d8e896]">choosing?</span>
+                </h3>
+                <p className="mt-4 max-w-[46ch] text-base leading-relaxed">
+                  Tell us what your child enjoys. We’ll help you find a course that fits their interests.
+                </p>
+              </div>
+              <span className="mb-1 inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-(--bp-cream) px-5 py-2.5 text-sm font-semibold text-[#402063] shadow-[0_4px_0_#402063] transition-colors group-hover:bg-[#d8e896] group-focus-visible:bg-[#d8e896] lg:max-xl:self-center">
+                Enquire Now <ArrowRight size={16} aria-hidden="true" />
+              </span>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -304,29 +330,25 @@ export function HomePageClient() {
             </div>
           </div>
 
-          {/* Bottom Pink Basic Foundation Programme Card */}
+          {/* Basic Foundation Programme */}
           <RevealOnScroll delay={0.35}>
             <div
-              className="rounded-[24px] p-[24px] md:p-[40px] border border-[#be8fa9] flex flex-col lg:flex-row lg:items-center justify-between gap-[30px]"
-              style={{
-                backgroundColor: "#f0c9df",
-                boxShadow: "4px 6px 0px 0px #be8fa9",
-              }}
+              id="basic-foundation"
+              className="grid scroll-mt-10 items-center gap-8 rounded-[24px] border border-(--bp-pink-accent) bg-(--bp-pink) p-5 shadow-[4px_6px_0_var(--bp-pink-accent)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(21rem,34%)] xl:gap-14 xl:px-10"
             >
-              <div className="flex flex-col gap-[16px] max-w-[760px]">
-                <PillBadge text={BASIC_FOUNDATION_PROGRAMME.durationSub} bg="#ffffff" />
-                <h3 className="bp-card-title-lg text-[#14261d] m-0 text-[26px] md:text-[34px]">
-                  {BASIC_FOUNDATION_PROGRAMME.title} —{" "}
-                  <span className="fp-gradient-text-readable">
+              <div className="flex min-w-0 flex-col gap-4 lg:gap-5">
+                <h3 className="bp-card-title-lg text-[26px] text-balance md:text-[34px]">
+                  {BASIC_FOUNDATION_PROGRAMME.title}{" "}
+                  <span className="fp-gradient-text-readable block">
                     {BASIC_FOUNDATION_PROGRAMME.subtitle}
                   </span>
                 </h3>
-                <p className="bp-body m-0 text-[#14261d]">
+                <p className="bp-body max-w-[74ch] text-(--bp-forest) text-pretty">
                   {BASIC_FOUNDATION_PROGRAMME.description}
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-[12px] pt-[6px]">
+                <ul className="grid gap-3 pt-1 sm:grid-cols-2">
                   {BASIC_FOUNDATION_PROGRAMME.bullets.map((b) => (
-                    <div key={b} className="flex items-center gap-[8px]">
+                    <li key={b} className="flex items-center gap-2">
                       <img
                         src={SITE_ASSETS.checkIcon}
                         alt=""
@@ -336,26 +358,29 @@ export function HomePageClient() {
                       <span className="bp-body-medium text-[15px] text-[#14261d]">
                         {b}
                       </span>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
-              <div className="flex flex-col items-start lg:items-end gap-[14px] shrink-0">
-                <div className="rounded-[18px] bg-white px-[24px] py-[16px] text-center w-full lg:w-auto">
-                  <span className="block text-[12px] uppercase tracking-[0.06em] text-[#45564b] font-semibold">
-                    Programme length
-                  </span>
-                  <span className="font-display font-bold text-[34px] text-[#14261d]">
-                    {BASIC_FOUNDATION_PROGRAMME.durationLabel}
-                  </span>
+              <div className="relative rounded-[20px] border border-(--bp-pink-accent) bg-white px-3 pt-6 pb-6 text-center shadow-[0_4px_0_var(--bp-pink-accent)] sm:px-6">
+                <div aria-hidden="true" className="absolute inset-x-[16%] -top-3 flex justify-between">
+                  <span className="h-6 w-2.5 rounded-full bg-secondary" />
+                  <span className="h-6 w-2.5 rounded-full bg-secondary" />
                 </div>
-                <TactileButton
-                  href="/contact?type=parent"
-                  variant="primary"
-                  className="w-full lg:w-auto"
-                >
-                  Register Now
+                <h4 className="bp-card-title-lg text-[30px] font-semibold">
+                  {BASIC_FOUNDATION_PROGRAMME.durationLabel}
+                </h4>
+                <dl className="my-5 grid grid-cols-3 divide-x divide-(--bp-forest-20)">
+                  {BASIC_FOUNDATION_PROGRAMME.scheduleDetails.map(({ value, label }) => (
+                    <div key={label} className="flex flex-col-reverse justify-end gap-1">
+                      <dt className="text-xs text-(--bp-sage-muted) sm:text-sm">{label}</dt>
+                      <dd className="bp-card-title font-semibold text-secondary">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <TactileButton href="/contact?type=parent" fullWidth>
+                  Register Now <ArrowRight className="ml-2 size-4" aria-hidden="true" />
                 </TactileButton>
               </div>
             </div>
@@ -444,8 +469,10 @@ export function HomePageClient() {
         </div>
       </section>
 
-      {/* 7. 15 COURSE CARDS SEARCHABLE EXPLORER */}
-      <CourseDirectorySection bgColor="var(--bp-cream)" maxCourses={6} />
+      {/* Homepage explorer hidden while Foundations shows the full catalogue.
+          To restore, re-import CourseDirectorySection and move COURSE_DIRECTORY_ID off Foundations.
+          <CourseDirectorySection bgColor="var(--bp-cream)" maxCourses={6} />
+      */}
 
       {/* 8. 3 HANDS-ON STEM KITS */}
       <StemKitsSection bgColor="var(--bp-stone)" />
@@ -508,17 +535,16 @@ export function HomePageClient() {
                 }}
               >
                 <div className="flex flex-col gap-[14px]">
-                  <PillBadge text="For School Principals & Management" bg="#cddd8b" />
+                  <PillBadge text="For School Principals" bg="#cddd8b" />
                   <h3 className="bp-card-title-lg text-[#f4f0e5] m-0 text-[28px] md:text-[34px]">
-                    Dear Schools, Your “Yes” Could Become a Part of History.
+                    Your Responsibility Is Bigger Than Today’s Education.
                   </h3>
                   <p
                     className="bp-body m-0"
                     style={{ color: "rgba(244, 240, 229, 0.86)" }}
                   >
                     School Education + Future Education, inside your own school
-                    community. One decision today creates more possibilities for
-                    your students tomorrow.
+                    community.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-[12px]">

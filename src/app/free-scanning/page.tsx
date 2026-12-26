@@ -6,20 +6,20 @@ import { BookOpen, CalendarCheck, Check, GraduationCap, MessageCircle, Phone } f
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { buildWhatsAppUrl, COURSES, COURSE_TRACKS, SITE_CONFIG, TEAM_SHOWCASE } from "@/data/site-data";
 import { ScanningRequestButton, ScanningRequestProvider } from "./ScanningRequestDialog";
-import { GUIDANCE_CLASS_RANGE } from "./guidance";
+import { GUIDANCE_CLASS_RANGE, GUIDANCE_ENQUIRY, GUIDANCE_PROGRAMME } from "./guidance";
 import { ProgrammePosterCarousel } from "./ProgrammePosterCarousel";
 import { FounderMessageCarousel } from "./FounderMessageCarousel";
 
 const reddit = Reddit_Sans({ subsets: ["latin"], display: "swap" });
 const malayalam = Noto_Sans_Malayalam({ subsets: ["malayalam"], display: "swap" });
-const title = "Early Career Discovery Programme";
-const description = `Give your child’s future a head start with Future+ Foundery. Enquire about our Early Career Discovery Programme for students in ${GUIDANCE_CLASS_RANGE} and explore suitable future learning and career directions.`;
+const title = `India's 1st ${GUIDANCE_PROGRAMME} Programme`;
+const description = `Explore career paths that match your child’s interests with Future+ Foundery’s Early Career Detection Programme for students in ${GUIDANCE_CLASS_RANGE}.`;
 const banner = "/posters/future-plus-discovery-banner.webp";
 
 export const metadata: Metadata = {
   title,
   description,
-  keywords: ["Future+ Foundery", "early career discovery programme", "career guidance for school students", "career exploration for children"],
+  keywords: ["Future+ Foundery", "early career detection programme", "career guidance for school students", "career exploration for children"],
   alternates: { canonical: "/free-scanning" },
   openGraph: { title, description, url: "/free-scanning", siteName: SITE_CONFIG.name, type: "website", images: [{ url: banner, width: 2172, height: 724, alt: "Future+ Foundery Early Career Discovery Programme" }] },
   twitter: { card: "summary_large_image", title, description, images: [banner] },
@@ -31,16 +31,15 @@ const sessionStory = [
     description: "Tell us what your child loves, what they are curious about and what questions you have about their future. This conversation helps us understand their interests and aspirations.",
   },
   {
-    title: "Together, we open up new possibilities.",
-    description: "We introduce future career fields and learning opportunities your child may not have explored yet. They can begin to imagine what they could become.",
+    title: "As part of the first phase, we introduce various future career paths based on the interests and inputs of both parents and children.",
+    description: "We focus on promising, high-potential career fields such as aviation, medicine, the Navy, scientific research, and many more.",
   },
   {
     title: "We find a starting point that feels right.",
     description: "Our specialists discuss which Future+ learning areas could suit your child, helping you choose where they can begin exploring.",
   },
   {
-    title: "You leave with a clearer direction.",
-    description: "Together, we plan a suitable next step, from exploring interests through Discovery to building foundational skills in a field your child enjoys.",
+    title: "Together, we discover where your child’s future lies and stay by their side until they achieve their dreams.",
   },
 ];
 const sessionSteps = [
@@ -102,12 +101,12 @@ export default function FreeScanningPage() {
 
         <div className="mt-5 grid items-start gap-5 min-[900px]:grid-cols-[minmax(0,1fr)_350px] min-[900px]:grid-rows-[auto_1fr] xl:grid-cols-[minmax(0,1fr)_390px] xl:gap-7">
           <section aria-labelledby="scanning-title" className={`${panel} ${softGradient} p-5 sm:p-7`}>
-            <p className="text-sm font-bold text-secondary">Early Career Discovery Programme</p>
-            <h1 id="scanning-title" className="mt-3 max-w-[24ch] text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.14] font-extrabold tracking-[-0.035em]">Give your child’s future <span className="text-secondary">the right direction.</span></h1>
+            <h1 id="scanning-title" className="max-w-[24ch] text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.14] font-extrabold tracking-[-0.035em] text-balance">
+              <span className="text-secondary">India's 1st</span> {GUIDANCE_PROGRAMME} Programme
+            </h1>
             <p lang="ml" className={`${malayalam.className} mt-4 text-[16px] leading-[1.85] font-semibold text-[#4c355e] sm:text-[17px]`}>
-              നിങ്ങളുടെ കുട്ടിയുടെ ഭാവിക്ക് ഇന്നേ ശരിയായ ദിശ കണ്ടെത്താം.
+              നിങ്ങളുടെ കുട്ടികളുടെ താല്പര്യം തിരിച്ചറിഞ്ഞു അവർ ആഗ്രഹിക്കുന്ന career അവരുടെ ചെറിയ പ്രായത്തിൽ തന്നെ നേടിക്കൊടുക്കാൻ ഞങ്ങൾ സഹായിക്കാം...
             </p>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#625c6d] sm:text-base">Help your child discover their strengths, explore what they could become, and take the first step towards a future that suits them. Our specialists will guide you and your child through a personal session.</p>
             <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               {[
                 { icon: CalendarCheck, label: "First step", value: "Personal guidance" },
@@ -128,7 +127,7 @@ export default function FreeScanningPage() {
             <section id="book" aria-labelledby="book-title" className={`${panel} ${softGradient} scroll-mt-5 overflow-hidden`}>
               <div className="px-5 pt-5 pb-3 sm:px-5">
                 <h2 id="book-title" className="text-[23px] leading-tight font-extrabold tracking-tight">What is Future+ Foundery?</h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#625c6d]">An early career discovery and development programme for students in {GUIDANCE_CLASS_RANGE.toLowerCase()}. We help children discover their interests, explore future career fields and develop their potential from an early age.</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#625c6d]">An early career detection and development programme for students in {GUIDANCE_CLASS_RANGE.toLowerCase()}. We help children discover their interests, explore future career fields and develop their potential from an early age.</p>
                 <SessionLink placement="sticky-card" className={`${cta} mt-4 w-full`} />
               </div>
               <div className="px-5">
@@ -137,7 +136,7 @@ export default function FreeScanningPage() {
               <div className="px-5 pt-4 pb-5">
                 <div className="grid grid-cols-2 gap-2 text-sm font-semibold text-secondary">
                   <a href={SITE_CONFIG.phoneHref} className="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#cfe5fb] bg-[#eaf5ff] text-[#285f9c] transition-colors hover:bg-[#dceeff]"><Phone size={16} aria-hidden="true" /> Call us</a>
-                  <a href={buildWhatsAppUrl("Hi Future+ Foundery! I'd like to enquire about the Early Career Discovery Programme for my child.")} className="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#cdebd9] bg-[#e8f8ee] text-[#227448] transition-colors hover:bg-[#d9f2e3]"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
+                  <a href={buildWhatsAppUrl(GUIDANCE_ENQUIRY)} className="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#cdebd9] bg-[#e8f8ee] text-[#227448] transition-colors hover:bg-[#d9f2e3]"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
                 </div>
               </div>
             </section>
@@ -146,7 +145,7 @@ export default function FreeScanningPage() {
           <div className="min-w-0 space-y-5 xl:space-y-7">
             <section aria-labelledby="scanning-outcomes" className={`${panel} ${softGradient} overflow-hidden p-5 sm:p-7`}>
               <h2 id="scanning-outcomes" className={sectionTitle}>What to expect from our session</h2>
-              <p className="mt-3 max-w-[55ch] text-[15px] leading-relaxed text-[#625c6d]">Every parent wonders, “What could my child become?” Our session begins with that question and helps your family find a direction to explore together.</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#625c6d]">As parents, we always wonder about our children’s future. Who will they become? What will they achieve? Is there anything we can do as parents to help them reach their goals earlier in life?</p>
               <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-2xl border border-[#e8e2ef] bg-[#f4eef9]">
                 <Image
                   src="/posters/future-plus-guidance-session.webp"
@@ -164,7 +163,9 @@ export default function FreeScanningPage() {
                     </span>
                     <div className="min-w-0 flex-1 rounded-xl border border-[#ebe5f1] bg-white/85 p-4">
                       <h3 className="text-[16px] leading-snug font-bold text-[#34213f]">{chapter.title}</h3>
-                      <p className="mt-2 text-[14px] leading-relaxed text-[#625c6d] sm:text-[15px]">{chapter.description}</p>
+                      {chapter.description && (
+                        <p className="mt-2 text-[14px] leading-relaxed text-[#625c6d] sm:text-[15px]">{chapter.description}</p>
+                      )}
                       {index === 1 && (
                         <div className="relative mx-auto mt-3 aspect-[3/2] w-full max-w-[250px] overflow-hidden rounded-xl bg-linear-to-br from-[#f6f1fc] to-[#eaf6fc]">
                           <Image src="/posters/scanning-career-avatars.webp" alt="Students imagining their future careers in aerospace, science and robotics" fill sizes="250px" className="object-contain object-bottom" />

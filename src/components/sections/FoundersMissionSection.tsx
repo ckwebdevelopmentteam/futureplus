@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FOUNDERS, NATIONAL_MISSION, TEAM_SHOWCASE } from "@/data/site-data";
 import { RevealOnScroll } from "../motion/MotionPrimitives";
 import { HighlightWord } from "../ui/HighlightWord";
@@ -128,55 +129,53 @@ export function FoundersMissionSection({
           </div>
         </RevealOnScroll>
 
-        {/* National Mission Dark Forest Block */}
-        <RevealOnScroll delay={0.35}>
-          <div
-            className="rounded-[28px] p-[28px] md:p-[48px] xl:p-[56px] text-[#f4f0e5] grid grid-cols-1 lg:grid-cols-12 gap-[32px] items-center"
-            style={{ backgroundColor: "var(--bp-secondary)" }}
-          >
-            <div className="lg:col-span-5 flex flex-col gap-[18px]">
-              <PillBadge text={NATIONAL_MISSION.eyebrow} bg="#cddd8b" />
-              <h2 className="font-display font-bold text-[42px] md:text-[62px] leading-[1.02] tracking-[-0.05em] m-0 text-[#f4f0e5]">
-                We Make India{" "}
-                <span className="block whitespace-nowrap text-[#FF9933]">No. 1</span>
-              </h2>
-              <p className="font-display font-medium text-[20px] text-[#d6e59a] m-0">
-                {NATIONAL_MISSION.tagline}
-              </p>
-              <div className="flex flex-wrap gap-[12px] pt-[8px]">
-                <TactileButton href="/courses" variant="orange" className="focus-visible:outline-white!">
-                  Explore Our Courses
-                </TactileButton>
-                <TactileButton href="/schools" variant="white">
-                  School Partnership
-                </TactileButton>
-              </div>
+        <section
+          id="national-mission"
+          aria-labelledby="mission-title"
+          className="grid items-center gap-6 pt-8 lg:grid-cols-[1.06fr_1fr] lg:gap-x-12 xl:gap-x-16 xl:pt-16"
+        >
+          <RevealOnScroll className="text-center lg:col-start-1 lg:self-end lg:text-left">
+            <PillBadge text={NATIONAL_MISSION.eyebrow} />
+            <h2 id="mission-title" className="bp-h2 mt-4 text-[clamp(2.5rem,12vw,4rem)] text-balance lg:text-[min(5.35vw,5rem)]">
+              We Make India <HighlightWord className="whitespace-nowrap">No. 1</HighlightWord>
+            </h2>
+          </RevealOnScroll>
+          <RevealOnScroll delay={0.3} className="mx-auto w-full max-w-[32rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:max-[1560px]:pr-12">
+            <div className="relative">
+              <Image
+                src="/images/futureplus/national-mission.webp"
+                width={1312}
+                height={1199}
+                alt="Two students with a model rocket and books in front of India Gate, framed by the Indian tricolour"
+                className="h-auto w-full"
+              />
+              {/* A separate static background keeps the paper texture out of the flight animation. */}
+              <Image
+                src="/images/futureplus/mission-flight.svg"
+                alt=""
+                width={1312}
+                height={320}
+                className="pointer-events-none absolute inset-x-0 top-0 hidden h-auto w-full bg-[url('/images/futureplus/mission-sky.svg')] bg-cover motion-safe:block"
+              />
             </div>
-
-            <div className="lg:col-span-7 flex flex-col gap-[16px]">
-              {NATIONAL_MISSION.paragraphs.map((p, idx) => (
-                <p
-                  key={idx}
-                  className="bp-body m-0 text-[16px] md:text-[17px] leading-[1.6]"
-                  style={{ color: "rgba(244, 240, 229, 0.88)" }}
-                >
-                  {p}
-                </p>
+          </RevealOnScroll>
+          <RevealOnScroll className="flex flex-col items-center gap-6 text-center lg:col-start-1 lg:items-start lg:self-start lg:text-left">
+            <p className="font-display text-[clamp(1.6rem,2.55vw,2.375rem)] leading-[1.16] font-semibold tracking-[-0.045em]">
+              {NATIONAL_MISSION.tagline.map((line) => (
+                <span key={line} className="block text-[#21437e] first:text-[#bc510d] last:text-[#167547]">
+                  {line}
+                </span>
               ))}
-              <div className="pt-[8px] flex flex-wrap gap-[10px]">
-                <span className="inline-flex rounded-full bg-(--bp-peach) px-[16px] py-[6px] text-[14px] text-(--bp-forest)">
-                  One child at a time.
-                </span>
-                <span className="inline-flex rounded-full bg-(--bp-peach) px-[16px] py-[6px] text-[14px] text-(--bp-forest)">
-                  One school at a time.
-                </span>
-                <span className="inline-flex rounded-full bg-[#ff9933] px-[16px] py-[6px] text-[14px] text-(--bp-forest)">
-                  One stronger India.
-                </span>
-              </div>
+            </p>
+            <p className="bp-body max-w-[52ch] leading-relaxed text-pretty md:text-lg">
+              {NATIONAL_MISSION.description}
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 pt-1 lg:justify-start">
+              <TactileButton href="/courses">Explore Our Courses</TactileButton>
+              <TactileButton href="/schools" variant="white">School Partnership</TactileButton>
             </div>
-          </div>
-        </RevealOnScroll>
+          </RevealOnScroll>
+        </section>
       </div>
     </section>
   );

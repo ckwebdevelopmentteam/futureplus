@@ -132,7 +132,7 @@ export function ParentsPageClient() {
               }}
             >
               <div className="lg:col-span-8 flex flex-col gap-[12px]">
-                <PillBadge text="Start with one course · 1 month" bg="#ffffff" />
+                <PillBadge text={BASIC_FOUNDATION_PROGRAMME.durationSub} className="text-balance" />
                 <h2 className="bp-card-title-lg text-[#14261d] m-0 text-[28px] md:text-[34px]">
                   {BASIC_FOUNDATION_PROGRAMME.title}
                 </h2>
@@ -153,13 +153,13 @@ export function ParentsPageClient() {
               </div>
               <div className="lg:col-span-4 rounded-[18px] bg-white p-[24px] text-center flex flex-col gap-[6px]">
                 <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#45564b]">
-                  1 course · 4 classes
+                  One course of your choice
                 </span>
                 <span className="font-display font-bold text-[42px] text-[#14261d]">
-                  1 month
+                  {BASIC_FOUNDATION_PROGRAMME.durationLabel}
                 </span>
                 <span className="bp-body text-[14px] text-[#45564b]">
-                  60 minutes a week · Live online
+                  60 minutes per class · Live online
                 </span>
               </div>
             </div>

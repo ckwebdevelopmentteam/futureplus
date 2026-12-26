@@ -170,7 +170,7 @@ export function PartnerSchoolsMarquee({
             <p className="bp-card-title text-[#14261d] m-0">
               Want your school on this list?
             </p>
-            <TactileButton href="/schools#partnership" variant="primary">
+            <TactileButton href="/schools#partnership" variant="primary" className="max-w-full text-center text-balance whitespace-normal!">
               Become a Future+ Integrated School
             </TactileButton>
           </div>

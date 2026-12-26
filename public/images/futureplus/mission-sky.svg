@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1312 320" width="1312" height="320">
+  <defs>
+    <!-- The lower edge follows the hair, orange pen strokes and India Gate in the still. -->
+    <filter id="soften">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <mask id="sky" maskUnits="userSpaceOnUse" x="0" y="0" width="1312" height="320">
+      <path fill="white" filter="url(#soften)" d="M93 -18H1120V224L1038 229 1000 240H778L748 275H583L551 266 536 224 467 215 459 163 362 161 363 264 325 284 213 299 145 300 93 294Z"/>
+    </mask>
+    <linearGradient id="blue" x2=".08" y2="1">
+      <stop stop-color="#88bcdc"/>
+      <stop offset=".5" stop-color="#91c3e6"/>
+      <stop offset="1" stop-color="#9acced"/>
+    </linearGradient>
+    <filter id="paper" color-interpolation-filters="sRGB">
+      <feTurbulence baseFrequency=".34" numOctaves="3" type="fractalNoise" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="grain" patternUnits="userSpaceOnUse" width="128" height="128">
+      <rect width="128" height="128" filter="url(#paper)" opacity=".21"/>
+    </pattern>
+    <path id="dome" d="M150 352C241 128 453 12 656 12S1014 109 1123 345Z"/>
+  </defs>
+  <g mask="url(#sky)">
+    <rect width="1312" height="320" fill="#faf7f3"/>
+    <use xlink:href="#dome" fill="url(#blue)"/>
+    <use xlink:href="#dome" fill="url(#grain)"/>
+  </g>
+</svg>

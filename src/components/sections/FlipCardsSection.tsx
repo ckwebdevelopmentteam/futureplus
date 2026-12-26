@@ -59,7 +59,7 @@ export function FlipCardsSection() {
               Your child does not need to know their future today. They need
               the opportunity to discover it.
             </p>
-            <TactileButton href="/contact?type=parent" variant="primary">
+            <TactileButton href="/contact?type=parent" variant="primary" className="max-w-full text-center text-balance whitespace-normal!">
               Give Your Child the Opportunity
             </TactileButton>
           </RevealOnScroll>
