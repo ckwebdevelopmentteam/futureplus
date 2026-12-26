@@ -64,7 +64,7 @@ export function NotchedProjectCard({
     <article
       style={{ backgroundColor: surface }}
       className={cn(
-        "flex h-full flex-col rounded-[28px] border border-[#14261d]/25",
+        "fp-hover-card flex h-full flex-col rounded-[28px] border border-[#14261d]/25",
         className
       )}
     >

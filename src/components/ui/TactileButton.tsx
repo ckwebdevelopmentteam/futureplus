@@ -93,7 +93,7 @@ export function TactileButton({
   disabled = false,
 }: TactileButtonProps) {
   const s = VARIANT_STYLES[variant];
-  const baseClasses = `inline-flex items-center justify-center rounded-full border border-solid bp-body-medium whitespace-nowrap select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14261d] ${s.padding} ${fullWidth ? "w-full" : "w-fit"} ${className}`;
+  const baseClasses = `fp-tactile-button inline-flex items-center justify-center rounded-full border border-solid bp-body-medium whitespace-nowrap select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14261d] disabled:cursor-not-allowed disabled:opacity-60 ${s.padding} ${fullWidth ? "w-full" : "w-fit"} ${className}`;
 
   const styleProps = {
     backgroundColor: s.bg,

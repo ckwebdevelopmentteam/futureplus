@@ -1,4 +1,5 @@
 .hero {
+  position: relative;
   display: grid;
   min-height: 100svh;
   align-items: start;
@@ -72,7 +73,7 @@
   border-radius: 100vw;
   font-size: clamp(0.875rem, 1.15vw, 1rem);
   font-weight: 650;
-  transition: background-color 150ms, border-color 150ms;
+  transition: background-color 200ms, border-color 200ms, box-shadow 250ms, transform 250ms;
 }
 
 .primaryAction {
@@ -82,6 +83,7 @@
 
 .primaryAction:hover {
   background: var(--bp-secondary-hover);
+  box-shadow: 0 8px 24px #6933a52b;
 }
 
 .secondaryAction {
@@ -137,6 +139,72 @@
 
 .detailPhoto {
   display: none;
+}
+
+.exploreCue {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.7rem;
+  color: #62556e;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.exploreCue svg {
+  transition: transform 250ms;
+}
+
+.exploreCue:hover svg {
+  transform: translateY(4px);
+}
+
+@keyframes hero-appear {
+  from { opacity: 0; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes hero-art-appear {
+  from { opacity: 0; translate: 0 24px; scale: 0.97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes hero-detail-float {
+  0%, 100% { translate: 0 0; rotate: -3deg; }
+  50% { translate: 0 -7px; rotate: -1deg; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eyebrow { animation: hero-appear 650ms 60ms both; }
+  .title > span:first-child { animation: hero-appear 750ms 140ms both; }
+  .title > span:last-child { animation: hero-appear 750ms 240ms both; }
+  .description { animation: hero-appear 700ms 340ms both; }
+  .actions { animation: hero-appear 650ms 420ms both; }
+  .schoolLink { animation: hero-appear 650ms 480ms both; }
+  .composition { animation: hero-art-appear 900ms 200ms both; }
+  .exploreCue { animation: hero-appear 700ms 650ms both; }
+
+  .eyebrow, .title > span, .description, .actions, .schoolLink, .composition, .exploreCue {
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .primaryAction:hover, .secondaryAction:hover { transform: translateY(-3px); }
+  .primaryAction:active, .secondaryAction:active { transform: translateY(0) scale(0.98); }
+  .primaryAction svg, .schoolLink svg { transition: transform 250ms; }
+  .primaryAction:hover svg, .schoolLink:hover svg { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryAction, .secondaryAction, .exploreCue svg { transition: none; }
+  .exploreCue:hover svg { transform: none; }
 }
 
 @media (max-width: 359px) {
@@ -212,4 +280,8 @@
     box-shadow: 0 10px 30px #321e4824;
     object-fit: cover;
   }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .detailPhoto { animation: hero-detail-float 6s ease-in-out 1s infinite; }
 }

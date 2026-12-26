@@ -75,7 +75,8 @@ export function FlipCardsSection() {
                   type="button"
                   onClick={() => toggleCard(card.id)}
                   aria-pressed={isFlipped}
-                  className="fp-perspective w-full h-[270px] md:h-[290px] text-left cursor-pointer focus:outline-none group"
+                  aria-label={isFlipped ? `${card.back} Flip back to the parent thought.` : `${card.front} Flip to discover a possibility.`}
+                  className="fp-perspective w-full h-[270px] md:h-[290px] rounded-[20px] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-secondary group"
                 >
                   <motion.div
                     animate={{ rotateY: isFlipped ? 180 : 0 }}
@@ -88,6 +89,7 @@ export function FlipCardsSection() {
                   >
                     {/* Front: Parent Worry */}
                     <div
+                      aria-hidden={isFlipped}
                       className="fp-backface-hidden absolute inset-0 rounded-[20px] bg-white border border-[rgba(20,38,29,0.2)] p-[24px] md:p-[28px] flex flex-col justify-between transition-transform group-hover:-translate-y-1"
                       style={{ boxShadow: `4px 5px 0px 0px ${card.accent}` }}
                     >
@@ -109,6 +111,7 @@ export function FlipCardsSection() {
 
                     {/* Back: Future+ Possibility */}
                     <div
+                      aria-hidden={!isFlipped}
                       className="fp-backface-hidden fp-rotate-y-180 absolute inset-0 rounded-[20px] border p-[24px] md:p-[28px] flex flex-col justify-between"
                       style={{
                         backgroundColor: card.backBg,

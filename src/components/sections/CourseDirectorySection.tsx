@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import {
   COURSE_DIRECTORY_ID,
   COURSE_TRACKS,
@@ -11,7 +12,7 @@ import {
   TrackId,
   courseDirectoryHref,
 } from "@/data/site-data";
-import { RevealOnScroll } from "../motion/MotionPrimitives";
+import { FRAMER_EASE, RevealOnScroll } from "../motion/MotionPrimitives";
 import { HighlightWord } from "../ui/HighlightWord";
 import { NotchedProjectCard } from "../ui/notched-project-card";
 import { TactileButton } from "../ui/TactileButton";
@@ -25,6 +26,11 @@ interface CourseDirectorySectionProps {
   maxCourses?: number;
 }
 
+const filterTracks: { id: TrackId | "all"; title: string }[] = [
+  { id: "all", title: "All 15 Courses" },
+  ...COURSE_TRACKS,
+];
+
 export function CourseDirectorySection({
   track,
   onTrackChange,
@@ -37,6 +43,8 @@ export function CourseDirectorySection({
   const selectedTrack = track ?? localTrack;
   const setSelectedTrack = onTrackChange ?? setLocalTrack;
   const [query, setQuery] = useState("");
+  const filterId = useId();
+  const reduceMotion = useReducedMotion();
 
   const filteredCourses = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -123,19 +131,7 @@ export function CourseDirectorySection({
             role="group"
             aria-label="Filter courses by category"
           >
-            <button
-              type="button"
-              aria-pressed={selectedTrack === "all"}
-              onClick={() => setSelectedTrack("all")}
-              className={`rounded-full min-h-11 px-[18px] py-[9px] border bp-body-medium text-[14px] md:text-[15px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${
-                selectedTrack === "all"
-                  ? "bg-secondary text-white border-secondary"
-                  : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
-              }`}
-            >
-              All 15 Courses
-            </button>
-            {COURSE_TRACKS.map((track) => {
+            {filterTracks.map((track) => {
               const active = selectedTrack === track.id;
               return (
                 <button
@@ -143,13 +139,21 @@ export function CourseDirectorySection({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedTrack(track.id)}
-                  className={`rounded-full min-h-11 px-[18px] py-[9px] border bp-body-medium text-[14px] md:text-[15px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${
+                  className={`fp-filter-chip relative isolate rounded-full min-h-11 px-[18px] py-[9px] border bp-body-medium text-[14px] md:text-[15px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${
                     active
-                      ? "bg-secondary text-white border-secondary"
+                      ? "text-white border-secondary"
                       : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
                   }`}
                 >
-                  {track.title}
+                  {active && (
+                    <motion.span
+                      aria-hidden="true"
+                      layoutId={`${filterId}-active-track`}
+                      className="absolute inset-0 -z-10 rounded-full bg-secondary"
+                      transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span>{track.title}</span>
                 </button>
               );
             })}
@@ -166,8 +170,9 @@ export function CourseDirectorySection({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search courses"
-                className="w-full rounded-full bg-white border border-[rgba(20,38,29,0.22)] px-[20px] py-[11px] pr-[42px] bp-body text-[#14261d] placeholder:text-[#45564b]/70 focus:outline-none focus:border-[#0866F5]"
+                className="fp-course-search w-full rounded-full bg-white border border-[rgba(20,38,29,0.22)] px-[20px] py-[11px] pr-[42px] bp-body text-[#14261d] placeholder:text-[#45564b]/70 focus:outline-none focus:border-secondary"
               />
+              {!query && <Search size={18} aria-hidden="true" className="pointer-events-none absolute right-[16px] top-1/2 -translate-y-1/2 text-[#45564b]/60" />}
               {query && (
                 <button
                   type="button"
@@ -190,7 +195,7 @@ export function CourseDirectorySection({
 
         {/* Courses Grid */}
         {filteredCourses.length === 0 ? (
-          <div className="rounded-[20px] bg-white border border-[rgba(20,38,29,0.18)] p-[36px] text-center flex flex-col items-center gap-[12px]">
+          <div className="fp-page-enter rounded-[20px] bg-white border border-[rgba(20,38,29,0.18)] p-[36px] text-center flex flex-col items-center gap-[12px]">
             <p className="bp-card-title text-[#14261d] m-0">
               No course matches that search.
             </p>
@@ -216,10 +221,32 @@ export function CourseDirectorySection({
           </div>
         ) : (
           <div className="flex flex-col gap-[36px] md:gap-[44px]">
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-[24px] lg:gap-x-[32px] gap-y-[44px]">
-              {displayedCourses.map((course) => (
-                <CourseCard key={course.slug} course={course} />
-              ))}
+            <div className="relative grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-[24px] lg:gap-x-[32px] gap-y-[44px]">
+              <AnimatePresence mode="popLayout">
+                {displayedCourses.map((course, index) => (
+                  <motion.div
+                    key={course.slug}
+                    layout={reduceMotion ? false : "position"}
+                    className="fp-reveal h-full min-w-0"
+                    initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.08 }}
+                    exit={{
+                      opacity: 0,
+                      scale: reduceMotion ? 1 : 0.97,
+                      transition: { duration: reduceMotion ? 0 : 0.15, delay: 0 },
+                    }}
+                    transition={{
+                      duration: reduceMotion ? 0 : 0.4,
+                      ease: FRAMER_EASE,
+                      delay: reduceMotion ? 0 : Math.min(index * 0.045, 0.18),
+                      layout: { type: "spring", stiffness: 320, damping: 34 },
+                    }}
+                  >
+                    <CourseCard course={course} />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
             </div>
 
             {hasMoreCourses && (

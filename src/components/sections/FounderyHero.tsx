@@ -1,6 +1,7 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { HighlightWord } from "@/components/ui/HighlightWord";
+import { ParallaxArtwork } from "@/components/motion/MotionPrimitives";
 import { SITE_CONFIG, courseDirectoryHref } from "@/data/site-data";
 import styles from "./FounderyHero.module.css";
 
@@ -36,7 +37,7 @@ export function FounderyHero() {
           </Link>
         </div>
 
-        <figure className={styles.artwork}>
+        <ParallaxArtwork className={styles.artwork}>
           <div className={styles.composition}>
             <img
               src={`${artwork}/satellite-workshop.webp`}
@@ -58,8 +59,11 @@ export function FounderyHero() {
               className={styles.detailPhoto}
             />
           </div>
-        </figure>
+        </ParallaxArtwork>
       </div>
+      <Link href="#future-tracks" className={styles.exploreCue}>
+        Scroll to discover <ArrowDown aria-hidden="true" size={15} />
+      </Link>
     </section>
   );
 }

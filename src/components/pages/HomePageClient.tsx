@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   BASIC_FOUNDATION_PROGRAMME,
   COURSE_TRACKS,
@@ -17,6 +17,7 @@ import {
 } from "@/data/site-data";
 import {
   AnimatedStat,
+  ParallaxArtwork,
   RevealOnScroll,
 } from "@/components/motion/MotionPrimitives";
 import { HighlightWord } from "@/components/ui/HighlightWord";
@@ -45,6 +46,7 @@ export function HomePageClient() {
 
       {/* 2. FOUR FUTURE TRACKS OVERVIEW (WARM STONE) */}
       <section
+        id="future-tracks"
         className="w-full py-[80px] md:py-[100px] xl:py-[140px]"
         style={{ backgroundColor: "var(--bp-stone)" }}
       >
@@ -71,20 +73,27 @@ export function HomePageClient() {
           </RevealOnScroll>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {COURSE_TRACKS.map((track) => (
-              <Link
+            {COURSE_TRACKS.map((track, index) => (
+              <RevealOnScroll
                 key={track.id}
-                href={courseDirectoryHref(track.id)}
-                style={{ backgroundColor: track.cardBg }}
-                className="group flex flex-col rounded-[20px] p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary md:p-5"
+                delay={0.08 + index * 0.09}
+                className="h-full"
               >
-                <Image src={track.cardImage} alt="" width={870} height={600} className="h-auto w-full rounded-xl" />
-                <h3 className="bp-card-title mt-4 mb-0 font-semibold">{track.title}</h3>
-                <p className="mt-2 mb-4 text-[15px] leading-relaxed text-[#34453b]">{trackSummaries[track.id]}</p>
-                <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#402063] group-hover:underline">
-                  {track.courseCountLabel} <ArrowRight size={15} aria-hidden="true" />
-                </span>
-              </Link>
+                <Link
+                  href={courseDirectoryHref(track.id)}
+                  style={{ backgroundColor: track.cardBg }}
+                  className="fp-hover-card fp-interactive-link group flex h-full flex-col rounded-[20px] border border-transparent p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary md:p-5"
+                >
+                  <div className="fp-image-reveal overflow-hidden rounded-xl">
+                    <Image src={track.cardImage} alt="" width={870} height={600} className="h-auto w-full rounded-xl" />
+                  </div>
+                  <h3 className="bp-card-title mt-4 mb-0 font-semibold">{track.title}</h3>
+                  <p className="mt-2 mb-4 text-[15px] leading-relaxed text-[#34453b]">{trackSummaries[track.id]}</p>
+                  <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#402063] group-hover:underline">
+                    {track.courseCountLabel} <ArrowRight size={15} aria-hidden="true" />
+                  </span>
+                </Link>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
@@ -170,7 +179,7 @@ export function HomePageClient() {
               delay={0.4}
               className="lg:-ml-[20px] lg:my-[20px] z-10"
             >
-              <div className="rounded-[20px] overflow-hidden w-full h-full aspect-[4/3] lg:min-h-[320px] lg:aspect-auto">
+              <div className="fp-image-reveal rounded-[20px] overflow-hidden w-full h-full aspect-[4/3] lg:min-h-[320px] lg:aspect-auto">
                 <img
                   src={SITE_ASSETS.counterImage}
                   alt="Four students work on a robotics project while two teachers watch"
@@ -184,9 +193,9 @@ export function HomePageClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] md:gap-[24px]">
             {WHY_START_EARLY_PILLARS.map((item, idx) => (
               <RevealOnScroll key={item.num} delay={0.18 + idx * 0.06}>
-                <div className="rounded-[20px] bg-white border border-[rgba(20,38,29,0.18)] p-[22px] md:p-[26px] flex items-start gap-[16px] h-full">
+                <div className="fp-hover-card rounded-[20px] bg-white border border-[rgba(20,38,29,0.18)] p-[22px] md:p-[26px] flex items-start gap-[16px] h-full">
                   <div
-                    className="w-[42px] h-[42px] rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
+                    className="fp-card-badge w-[42px] h-[42px] rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
                     style={{
                       backgroundColor: item.bg,
                       borderColor: item.accent,
@@ -246,7 +255,7 @@ export function HomePageClient() {
               </RevealOnScroll>
 
               <RevealOnScroll delay={0.28}>
-                <div className="rounded-[20px] overflow-hidden aspect-[4/3] w-full shadow-xs border border-[rgba(20,38,29,0.12)]">
+                <div className="fp-image-reveal rounded-[20px] overflow-hidden aspect-[4/3] w-full shadow-xs border border-[rgba(20,38,29,0.12)]">
                   <img
                     src={SITE_ASSETS.stepImage}
                     alt="Indian middle-school students collaborating on a robotics project at a study table"
@@ -257,12 +266,16 @@ export function HomePageClient() {
             </div>
 
             {/* Right Column: 4 Progressive Stage Cards */}
-            <div className="flex flex-col gap-[20px]">
+            <div className="flex flex-col gap-[20px] lg:self-center">
               {PATHWAY_STAGES.map((stage, idx) => (
                 <RevealOnScroll key={stage.step} delay={0.2 + idx * 0.1}>
-                  <div className="rounded-[20px] bg-white border border-[rgba(20,38,29,0.2)] p-[20px] md:p-[26px] flex items-start gap-[18px] md:gap-[24px]">
+                  <article
+                    tabIndex={0}
+                    aria-labelledby={`pathway-stage-${stage.step}`}
+                    className="fp-pathway-card rounded-[20px] bg-white border border-[rgba(20,38,29,0.2)] p-[20px] md:p-[26px] flex items-start gap-[18px] md:gap-[24px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+                  >
                     <div
-                      className="w-[44px] md:w-[48px] aspect-square rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
+                      className="fp-card-badge w-[44px] md:w-[48px] aspect-square rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
                       style={{
                         backgroundColor: stage.badge.bg,
                         borderColor: stage.badge.border,
@@ -277,7 +290,7 @@ export function HomePageClient() {
                         {stage.eyebrow}
                       </span>
                       <div className="flex flex-wrap items-baseline gap-x-[8px]">
-                        <h3 className="bp-card-title text-[#14261d] m-0">
+                        <h3 id={`pathway-stage-${stage.step}`} className="bp-card-title text-[#14261d] m-0">
                           {stage.title}
                         </h3>
                         <span className="bp-body italic text-[14px] text-[#45564b]">
@@ -287,18 +300,22 @@ export function HomePageClient() {
                       <p className="bp-body text-[15px] m-0" style={{ color: "#45564b" }}>
                         {stage.description}
                       </p>
-                      <div className="flex flex-wrap gap-[8px] pt-[4px]">
-                        {stage.facts.map((fact) => (
-                          <span
-                            key={fact}
-                            className="inline-flex rounded-full bg-[#f4f0e5] px-[12px] py-[4px] text-[13px] font-medium text-[#14261d]"
-                          >
-                            {fact}
-                          </span>
-                        ))}
+                      <div className="fp-pathway-facts">
+                        <div>
+                          <div className="flex flex-wrap gap-[8px] pt-[4px]">
+                            {stage.facts.map((fact) => (
+                              <span
+                                key={fact}
+                                className="inline-flex rounded-full bg-[#f4f0e5] px-[12px] py-[4px] text-[13px] font-medium text-[#14261d]"
+                              >
+                                {fact}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 </RevealOnScroll>
               ))}
             </div>
@@ -373,13 +390,13 @@ export function HomePageClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[70px] items-center">
             {/* Left Photo */}
             <RevealOnScroll delay={0.18} className="lg:col-span-5">
-              <div className="rounded-[20px] overflow-hidden aspect-[800/660] w-full shadow-sm">
+              <ParallaxArtwork className="fp-image-reveal m-0 rounded-[20px] overflow-hidden aspect-[800/660] w-full shadow-sm">
                 <img
                   src={SITE_ASSETS.onlineImage}
                   alt="Future+ Scanning live online session with specialist guidance"
                   className="w-full h-full object-cover rounded-[20px]"
                 />
-              </div>
+              </ParallaxArtwork>
             </RevealOnScroll>
 
             {/* Right Content */}
@@ -412,27 +429,38 @@ export function HomePageClient() {
               </RevealOnScroll>
 
               {/* 4 What Will You Discover Outcomes */}
-              <RevealOnScroll
-                delay={0.35}
-                className="grid grid-cols-1 sm:grid-cols-2 gap-[14px]"
-              >
-                {FUTURE_SCANNING.outcomes.map((out) => (
-                  <div
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[14px]">
+                {FUTURE_SCANNING.outcomes.map((out, index) => (
+                  <RevealOnScroll
                     key={out.title}
-                    className="flex flex-col gap-[6px] rounded-[16px] border-l-4 p-[18px] odd:border-(--bp-orange) odd:bg-[#fff1e5] odd:text-[#a04413] even:border-secondary even:bg-secondary-soft even:text-secondary"
+                    delay={0.12 + index * 0.08}
+                    className="h-full"
                   >
-                    <h3 className="bp-label-display m-0 text-inherit">
-                      {out.title}
-                    </h3>
-                    <p className="bp-body m-0 text-[14px]">
-                      {out.description}
-                    </p>
-                  </div>
+                    <Link
+                      href="/contact?type=scanning#enquiry"
+                      aria-label={`${out.title} — book your free guidance session`}
+                      className={`fp-scanning-card relative flex h-full flex-col gap-[6px] rounded-[16px] border-l-4 p-[18px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${
+                        index % 2 === 0
+                          ? "border-(--bp-orange) bg-[#fff1e5] text-[#a04413]"
+                          : "border-secondary bg-secondary-soft text-secondary"
+                      }`}
+                    >
+                      <h3 className="bp-label-display m-0 pr-8 text-inherit">
+                        {out.title}
+                      </h3>
+                      <span className="fp-scanning-arrow" aria-hidden="true">
+                        <ArrowUpRight size={17} />
+                      </span>
+                      <p className="bp-body m-0 text-[14px]">
+                        {out.description}
+                      </p>
+                    </Link>
+                  </RevealOnScroll>
                 ))}
-              </RevealOnScroll>
+              </div>
 
               <RevealOnScroll delay={0.42} className="flex flex-wrap items-center gap-[14px]">
-                <TactileButton href="/contact?type=scanning" variant="primary">
+                <TactileButton href="/contact?type=scanning#enquiry" variant="primary">
                   Book Your Free Session
                 </TactileButton>
                 <span className="bp-body text-[14px] text-[#14261d]">

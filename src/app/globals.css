@@ -75,6 +75,212 @@ body {
   overflow-x: hidden;
 }
 
+/* Shared interaction language: soft entrances, responsive surfaces and clear focus. */
+.fp-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  background: var(--fp-grad);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.fp-reveal:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.fp-hover-card {
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 350ms, border-color 250ms;
+}
+
+/*
+ * From Uiverse.io by Cybercom682 - https://uiverse.io/Cybercom682/empty-wolverine-58
+ * MIT License, Copyright (c) Cybercom682
+ */
+.fp-pathway-card {
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fp-pathway-facts {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.fp-pathway-facts > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fp-pathway-facts {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 300ms ease-in-out, opacity 200ms ease-in-out, visibility 300ms;
+  }
+
+  .fp-pathway-card:is(:hover, :focus-within) .fp-pathway-facts {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fp-pathway-card:hover {
+    transform: scale(1.05);
+  }
+}
+
+.fp-card-badge, .fp-tactile-button svg, .fp-interactive-link svg, .fp-contact-action, .fp-brand-link {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms, background-color 200ms;
+}
+
+.fp-image-reveal img {
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fp-hover-card:focus-within {
+  border-color: #6933a566;
+  box-shadow: 0 14px 32px -16px #43206340;
+}
+
+.fp-nav-link {
+  position: relative;
+  padding-block: 5px;
+}
+
+.fp-nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--bp-secondary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fp-nav-link[aria-current="page"]::after {
+  background: var(--bp-orange);
+  transform: scaleX(1);
+}
+
+.fp-nav-link:hover::after, .fp-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.fp-course-search {
+  transition: border-color 200ms, box-shadow 200ms;
+}
+
+.fp-course-search:focus {
+  box-shadow: 0 0 0 4px #6933a514;
+}
+
+.fp-faq-trigger {
+  transition: background-color 200ms;
+}
+
+.fp-faq-trigger:hover, .fp-faq-trigger:focus-visible {
+  background: var(--bp-secondary-soft);
+}
+
+.fp-scanning-card {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms;
+}
+
+.fp-scanning-arrow {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffffff99;
+  transition: transform 300ms, background-color 200ms;
+}
+
+.fp-scanning-card:focus-visible {
+  box-shadow: 0 12px 28px -18px currentColor;
+}
+
+.fp-scanning-card:is(:hover, :focus-visible) .fp-scanning-arrow {
+  background: white;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fp-scanning-card:hover {
+    transform: translateY(-4px) scale(1.015);
+    box-shadow: 0 12px 28px -18px currentColor;
+  }
+
+  .fp-scanning-card:is(:hover, :focus-visible) .fp-scanning-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fp-scanning-card:active {
+    transform: scale(0.985);
+  }
+}
+
+@keyframes fp-page-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fp-menu-appear {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes fp-skeleton-shimmer {
+  to { translate: 100% 0; }
+}
+
+.fp-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #6933a510;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fp-page-enter { animation: fp-page-appear 300ms ease-out both; }
+  .fp-nav-enter { animation: fp-page-appear 600ms ease-out both; }
+  .fp-menu-link { animation: fp-menu-appear 400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  .fp-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent, #ffffffa6, transparent);
+    translate: -100% 0;
+    animation: fp-skeleton-shimmer 1.5s ease-in-out infinite;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fp-hover-card:hover {
+    transform: translateY(-6px);
+    border-color: #6933a566;
+    box-shadow: 0 18px 38px -18px #43206345;
+  }
+
+  .fp-hover-card:hover .fp-card-badge { transform: translateY(-2px) rotate(-5deg); }
+  .fp-image-reveal:hover img { transform: scale(1.045); }
+  .fp-tactile-button:hover svg, .fp-interactive-link:hover svg { transform: translateX(4px); }
+  .fp-brand-link:hover { transform: rotate(-2deg) scale(1.025); }
+  .fp-contact-action:hover { transform: translateY(-3px); }
+}
+
 /* Exact Framer typography presets */
 @layer components {
   .bp-h1 {
@@ -528,6 +734,25 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fp-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .fp-artwork {
+    transform: none !important;
+  }
+
   .fp-marquee-track,
   .fp-marquee-track-reverse {
     animation: none;

@@ -98,6 +98,9 @@ export default function RootLayout({
       className={`${bricolage.variable} ${instrument.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-(--bp-cream) text-[#14261d]">
+        <noscript>
+          <style>{`.fp-reveal { opacity: 1 !important; transform: none !important; }`}</style>
+        </noscript>
         <JsonLd data={ORGANIZATION_SCHEMA} />
         <SiteFrame>{children}</SiteFrame>
       </body>

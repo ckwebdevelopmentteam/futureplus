@@ -52,8 +52,9 @@ export function Navbar() {
   return (
     <header
       data-site-navbar
-      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
-        open || scrolled ? "bg-(--bp-cream) shadow-sm" : "bg-transparent"
+      onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
+      className={`fp-nav-enter fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
+        open || scrolled ? "bg-(--bp-cream)/95 shadow-sm" : "bg-transparent"
       }`}
     >
       <div className="bp-container py-[12px] md:py-[20px]">
@@ -62,7 +63,7 @@ export function Navbar() {
           <Link
             href="/"
             onNavigate={() => handlePageNavigation("/")}
-            className="inline-flex items-center shrink-0"
+            className="fp-brand-link inline-flex items-center shrink-0"
             aria-label="Future+ Foundery Home"
           >
             <BrandLogo variant="dark" />
@@ -80,10 +81,11 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onNavigate={() => handlePageNavigation(item.href)}
-                  className={`bp-body-medium underline decoration-2 underline-offset-4 whitespace-nowrap transition-colors duration-300 ${
+                  aria-current={active ? "page" : undefined}
+                  className={`fp-nav-link bp-body-medium whitespace-nowrap transition-colors duration-300 ${
                     active
-                      ? "text-secondary decoration-[#e8722c]"
-                      : "text-[#14261d] decoration-transparent hover:text-secondary hover:decoration-secondary"
+                      ? "text-secondary"
+                      : "text-[#14261d] hover:text-secondary"
                   }`}
                 >
                   {item.label}
@@ -106,6 +108,7 @@ export function Navbar() {
               onClick={() => setOpen((prev) => !prev)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls="site-mobile-navigation"
               className="xl:hidden w-[44px] h-[44px] rounded-full bg-secondary border border-secondary-edge flex flex-col items-center justify-center gap-[6px] cursor-pointer relative"
             >
               <motion.span
@@ -143,17 +146,20 @@ export function Navbar() {
               className="relative z-40 max-h-[calc(100dvh-68px)] overflow-y-auto xl:hidden bg-(--bp-cream) border-b border-[rgba(20,38,29,0.1)] px-[20px] md:px-[30px] md:max-h-[calc(100dvh-90px)] pt-[12px] pb-[28px]"
             >
               <nav
+                id="site-mobile-navigation"
                 aria-label="Mobile navigation"
                 className="flex flex-col gap-[16px]"
               >
-                {NAV_LINKS.map((item) => {
+                {NAV_LINKS.map((item, index) => {
                   const active = isActive(item.href);
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
                       onNavigate={() => handlePageNavigation(item.href)}
-                      className={`bp-card-title transition-colors duration-300 ${
+                      aria-current={active ? "page" : undefined}
+                      style={{ animationDelay: `${index * 35}ms` }}
+                      className={`fp-menu-link bp-card-title transition-colors duration-300 ${
                         active ? "text-secondary" : "text-[#14261d]"
                       }`}
                     >

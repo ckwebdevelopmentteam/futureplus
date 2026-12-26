@@ -1,9 +1,23 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { ReactNode, useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
+import {
+  type CSSProperties,
+  type PointerEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
-export const FRAMER_EASE = [0.44, 0, 0.56, 1] as const;
+export const FRAMER_EASE = [0.22, 1, 0.36, 1] as const;
 
 export const FRAMER_TWEEN = {
   type: "tween" as const,
@@ -23,14 +37,10 @@ interface AppearProps {
   delay?: number;
   y?: number;
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 }
 
-/**
- * Matches Framer's __framer__appearAnimationsContent on-mount stagger
- * (used for above-the-fold Hero elements).
- */
-
+/** Short, staggered entrances for above-the-fold content. */
 export function AppearOnMount({
   children,
   delay = 0.2,
@@ -38,13 +48,17 @@ export function AppearOnMount({
   className = "",
   style,
 }: AppearProps) {
-  const effectiveDelay = Math.min(delay * 0.25, 0.16);
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 1, y }}
+      initial={reduceMotion ? false : { opacity: 0, y }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ ...FRAMER_TWEEN, delay: effectiveDelay }}
-      className={className}
+      transition={{
+        ...FRAMER_TWEEN,
+        duration: reduceMotion ? 0 : 0.65,
+        delay: reduceMotion ? 0 : Math.min(delay, 0.5),
+      }}
+      className={`fp-reveal ${className}`}
       style={style}
     >
       {children}
@@ -52,28 +66,91 @@ export function AppearOnMount({
   );
 }
 
-/**
- * Matches Framer's scroll-triggered __framer__animate (once: true, amount: 0).
- */
+/** Reveal once as content enters the viewport, or immediately on keyboard focus. */
 export function RevealOnScroll({
   children,
   delay = 0.15,
-  y = 20,
+  y = 28,
   className = "",
   style,
 }: AppearProps) {
-  const effectiveDelay = Math.min(delay * 0.25, 0.18);
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, {
+    once: true,
+    amount: 0.12,
+    margin: "0px 0px -24px 0px",
+  });
+  const reduceMotion = useReducedMotion();
+  const [focused, setFocused] = useState(false);
+  const visible = isInView || focused || reduceMotion;
   return (
     <motion.div
-      initial={{ opacity: 1, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0 }}
-      transition={{ ...FRAMER_TWEEN, delay: effectiveDelay }}
-      className={className}
+      ref={ref}
+      initial={reduceMotion ? false : { opacity: 0, y }}
+      animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : y }}
+      onFocusCapture={() => setFocused(true)}
+      transition={{
+        ...FRAMER_TWEEN,
+        duration: reduceMotion || focused ? 0 : 0.65,
+        delay: reduceMotion || focused ? 0 : Math.min(delay, 0.45),
+      }}
+      className={`fp-reveal ${className}`}
       style={style}
     >
       {children}
     </motion.div>
+  );
+}
+
+/** Motion values update outside React's render loop. Touch scrolling stays native. */
+export function ParallaxArtwork({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const reduceMotion = useReducedMotion();
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const rotateX = useSpring(tiltX, { stiffness: 140, damping: 24 });
+  const rotateY = useSpring(tiltY, { stiffness: 140, damping: 24 });
+
+  function resetTilt() {
+    tiltX.set(0);
+    tiltY.set(0);
+  }
+
+  function handlePointerMove(event: PointerEvent<HTMLElement>) {
+    if (reduceMotion || event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    tiltX.set((0.5 - (event.clientY - bounds.top) / bounds.height) * 5);
+    tiltY.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 5);
+  }
+
+  return (
+    <motion.figure
+      className={`fp-artwork ${className}`}
+      style={
+        reduceMotion ? undefined : { rotateX, rotateY, transformPerspective: 1000 }
+      }
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetTilt}
+      onPointerCancel={resetTilt}
+    >
+      {children}
+    </motion.figure>
+  );
+}
+
+export function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="fp-scroll-progress"
+      style={{ scaleX: scrollYProgress }}
+    />
   );
 }
 
@@ -90,10 +167,14 @@ export function AnimatedStat({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0 });
+  const reduceMotion = useReducedMotion();
   const [display, setDisplay] = useState(value);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || reduceMotion) {
+      setDisplay(value);
+      return;
+    }
     // Parse leading number (int or decimal) and trailing suffix
     const match = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
     if (!match) {
@@ -104,7 +185,7 @@ export function AnimatedStat({
     const suffix = match[2];
     const decimals = match[1].includes(".") ? match[1].split(".")[1].length : 0;
 
-    // For years like 2018 or large numbers, start near 65% of target for crisp 600ms count
+    // Keep years and large numbers close to their final value during the count.
     const startVal = target >= 1000 ? Math.floor(target * 0.92) : 0;
     const duration = 700;
     const startTime = performance.now();
@@ -123,11 +204,12 @@ export function AnimatedStat({
     };
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [isInView, value]);
+  }, [isInView, reduceMotion, value]);
 
   return (
-    <span ref={ref} className={className}>
-      {display}
+    <span ref={ref} className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
+      <span aria-hidden="true">{display}</span>
+      <span className="sr-only">{value}</span>
     </span>
   );
 }

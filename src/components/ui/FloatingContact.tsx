@@ -42,7 +42,7 @@ export function FloatingContact({ scanning = false }: { scanning?: boolean }) {
           target={target}
           rel={rel}
           aria-label={label}
-          className="group relative flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-secondary
+          className="fp-contact-action group relative flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-secondary
             transition-colors hover:bg-secondary-soft focus-visible:bg-secondary-soft focus-visible:outline-2
             focus-visible:-outline-offset-2 focus-visible:outline-secondary md:size-12 md:rounded-full md:border
             md:border-secondary/20 md:bg-(--bp-cream-light) md:shadow-[0_3px_12px_rgba(33,19,49,0.18)]
