@@ -2,7 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Compass, PencilRuler, Signpost } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BriefcaseBusiness,
+  ChevronDown,
+  Compass,
+  Pause,
+  PencilRuler,
+  Play,
+  Signpost,
+  Sparkles,
+  Telescope,
+} from "lucide-react";
 import {
   BASIC_FOUNDATION_PROGRAMME,
   COURSE_DIRECTORY_ID,
@@ -35,6 +48,8 @@ const foundationCourses = Array.from(
   (_, index) => coursesByTrack.flatMap((track) => track.slice(index, index + 1)),
 ).flat();
 
+const initialCourseCount = 8;
+
 const foundationColors = [
   "#bcd7ec", "#f5ccb0", "#cddd8b", "#f0c9df",
   "#ffe193", "#c6bdee", "#aee1d1", "#ffb9ae",
@@ -44,32 +59,171 @@ const foundationColors = [
 
 const earlyBenefits = [
   {
-    icon: Compass,
-    title: "Discover interests",
-    description: "Students can try subjects beyond their school lessons, like space science or digital storytelling, and see what they enjoy.",
+    icon: Telescope,
+    title: "Explore possibilities",
+    description: "Introduce children to fields beyond their regular subjects.",
     color: "bg-(--bp-section-blue) text-(--bp-forest)",
     href: "/about",
     link: "About Us",
   },
   {
-    icon: PencilRuler,
-    title: "Build skills over time",
-    description: "Starting early leaves time to practise. A student can write a short script, film a scene and try a better ending.",
+    icon: Compass,
+    title: "Discover interests",
+    description: "Help them understand what excites them.",
     color: "bg-secondary text-white",
     href: "/parents",
     link: "For Parents",
   },
   {
+    icon: PencilRuler,
+    title: "Develop skills",
+    description: "Give them time to practise and improve.",
+    color: "bg-[#fff4cd] text-(--bp-forest)",
+    href: "/#basic-foundation",
+    link: "Basic Foundation",
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "Understand industries",
+    description: "Show how knowledge is used in the real world.",
+    color: "bg-[#f5ccb0] text-(--bp-forest)",
+    href: `/#${COURSE_DIRECTORY_ID}`,
+    link: "View Courses",
+  },
+  {
     icon: Signpost,
     title: "Make informed choices",
-    description: "Seeing how people use these skills at work helps students choose what to study next.",
-    color: "bg-[#fff4cd] text-(--bp-forest)",
+    description: "Help children and parents consider future learning pathways.",
+    color: "bg-[#cddd8b] text-(--bp-forest)",
     href: "/contact?type=parent#enquiry",
     link: "Course Enquiry",
   },
+  {
+    icon: Sparkles,
+    title: "Prepare for tomorrow",
+    description: "Encourage curiosity, creativity and a willingness to keep learning.",
+    color: "bg-[#f0c9df] text-(--bp-forest)",
+    href: "/schools",
+    link: "For Schools",
+  },
 ];
 
+function EarlyBenefitsCarousel() {
+  const track = useRef<HTMLUListElement>(null);
+  const [first, setFirst] = useState(0);
+  const [visible, setVisible] = useState(1);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const playing = !paused && !hovered && !focused;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setPaused(preference.matches);
+    syncMotion();
+    preference.addEventListener("change", syncMotion);
+    return () => preference.removeEventListener("change", syncMotion);
+  }, []);
+
+  useEffect(() => {
+    const list = track.current;
+    if (!list) return;
+    const updateRange = () => {
+      const step = list.children[1].getBoundingClientRect().left
+        - list.children[0].getBoundingClientRect().left;
+      if (!step) return;
+      setFirst(Math.round(list.scrollLeft / step));
+      setVisible(Math.round(list.clientWidth / step));
+    };
+
+    const observer = new ResizeObserver(updateRange);
+    observer.observe(list);
+    list.addEventListener("scroll", updateRange);
+    return () => {
+      observer.disconnect();
+      list.removeEventListener("scroll", updateRange);
+    };
+  }, []);
+
+  const move = useCallback((direction: number) => {
+    const list = track.current;
+    if (!list) return;
+    const positions = earlyBenefits.length - visible + 1;
+    const target = list.children[(first + direction + positions) % positions];
+    if (target) {
+      list.scrollBy({ left: target.getBoundingClientRect().left - list.getBoundingClientRect().left });
+    }
+  }, [first, visible]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => move(1), 2500);
+    return () => window.clearTimeout(timer);
+  }, [playing, move]);
+
+  const buttonClass = "grid size-11 cursor-pointer place-items-center rounded-full border border-secondary text-secondary hover:bg-secondary hover:text-white";
+
+  return (
+    <div role="group" aria-roledescription="carousel" aria-labelledby="early-title" className="mt-8 md:mt-12">
+      <ul
+        ref={track}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setHovered(true);
+        }}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+        }}
+        className="grid snap-x snap-mandatory auto-cols-[100%] grid-flow-col gap-4 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none] md:auto-cols-[calc((100%_-_1rem)/2)] lg:auto-cols-[calc((100%_-_3rem)/3)] lg:gap-6"
+      >
+        {earlyBenefits.map(({ icon: Icon, title, description, color, href, link }) => (
+          <li key={title} className={`flex snap-start flex-col items-start rounded-[24px] p-6 md:p-5 lg:p-7 xl:p-8 ${color}`}>
+            <span className="grid size-12 place-items-center rounded-full bg-white text-secondary">
+              <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
+            </span>
+            <h3 className="bp-card-title-lg mt-5 font-semibold text-balance text-inherit lg:mt-8">{title}</h3>
+            <p className="mt-3 mb-4 text-base leading-relaxed text-pretty lg:text-[17px]">
+              {description}
+            </p>
+            <Link
+              href={href}
+              className="mt-auto inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              {link} <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6 flex items-center justify-center gap-5">
+        <button
+          type="button"
+          aria-label={paused ? "Play carousel" : "Pause carousel"}
+          className={buttonClass}
+          onClick={() => setPaused(!paused)}
+        >
+          {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+        </button>
+        <button type="button" aria-label="Previous benefit" className={buttonClass} onClick={() => move(-1)}>
+          <ArrowLeft size={20} aria-hidden="true" />
+        </button>
+        <span aria-live={playing ? "off" : "polite"} aria-atomic="true" className="text-sm font-semibold tabular-nums">
+          {first + 1}{visible > 1 && `–${first + visible}`} of {earlyBenefits.length}
+        </span>
+        <button type="button" aria-label="Next benefit" className={buttonClass} onClick={() => move(1)}>
+          <ArrowRight size={20} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function HomePageClient() {
+  const [showAllCourses, setShowAllCourses] = useState(false);
+  const visibleCourses = showAllCourses
+    ? foundationCourses
+    : foundationCourses.slice(0, initialCourseCount);
+
   return (
     <>
       <FounderyHero />
@@ -82,31 +236,15 @@ export function HomePageClient() {
                 <span>Why Start</span>
                 <HighlightWord>Early?</HighlightWord>
               </h2>
-              <p className="bp-body max-w-[64ch] text-balance">
-                Why wait until college to explore a career? Starting in school gives
-                students time to try different fields before choosing what to study.
+              <p className="bp-body max-w-[80ch] text-balance">
+                Starting in school gives children time to try different fields and
+                discover what they enjoy before choosing what to study. At Future+
+                Foundery, we help them explore through live classes and hands-on
+                projects, from writing a short video script to exploring how rockets lift off.
               </p>
             </div>
 
-            <ul className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 lg:gap-6">
-              {earlyBenefits.map(({ icon: Icon, title, description, color, href, link }) => (
-                <li key={title} className={`flex flex-col items-start rounded-[24px] p-6 md:p-5 lg:p-7 xl:p-8 ${color}`}>
-                  <span className="grid size-12 place-items-center rounded-full bg-white text-secondary">
-                    <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
-                  </span>
-                  <h3 className="bp-card-title-lg mt-5 font-semibold text-balance text-inherit lg:mt-8">{title}</h3>
-                  <p className="mt-3 mb-4 text-base leading-relaxed text-pretty lg:text-[17px]">
-                    {description}
-                  </p>
-                  <Link
-                    href={href}
-                    className="mt-auto inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
-                  >
-                    {link} <ArrowRight size={17} aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <EarlyBenefitsCarousel />
           </div>
         </div>
       </section>
@@ -134,8 +272,8 @@ export function HomePageClient() {
             </p>
           </RevealOnScroll>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-[50px] lg:grid-cols-3 xl:grid-cols-4">
-            {foundationCourses.map((course, index) => (
+          <div className="mt-10 grid gap-x-4 gap-y-6 sm:grid-cols-2 md:mt-[50px] md:gap-y-8 lg:grid-cols-3 xl:grid-cols-4">
+            {visibleCourses.map((course, index) => (
               <Link
                 key={course.slug}
                 href={`/courses/${course.slug}`}
@@ -176,44 +314,55 @@ export function HomePageClient() {
                 </div>
               </Link>
             ))}
-            <Link
-              href="/contact?type=parent#enquiry"
-              className="group flex flex-col justify-center gap-6 overflow-hidden rounded-[20px] bg-secondary p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:justify-between lg:max-xl:col-span-full lg:max-xl:flex-row lg:max-xl:items-center lg:max-xl:gap-10"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 300 150"
-                className="-ml-6 w-full max-w-[290px] lg:max-xl:w-[22%]"
-                fill="none"
+            {visibleCourses.length === foundationCourses.length && (
+              <Link
+                href="/contact?type=parent#enquiry"
+                className="group flex flex-col justify-center gap-6 overflow-hidden rounded-[20px] bg-secondary p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:justify-between lg:max-xl:col-span-full lg:max-xl:flex-row lg:max-xl:items-center lg:max-xl:gap-10"
               >
-                <path
-                  d="M-5 122C65 159 135 75 94 64C51 52 76 165 189 87"
-                  stroke="#f4f0e5"
-                  strokeWidth="2.5"
-                  strokeDasharray="6 7"
-                  strokeLinecap="round"
-                />
-                <g stroke="#402063" strokeWidth="2.5" strokeLinejoin="round" className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">
-                  <path d="M181 71L188 96L271 21Z" fill="#bcd7ec" />
-                  <path d="M188 96L200 79L271 21Z" fill="#5488b2" />
-                  <path d="M145 55L181 71L271 21Z" fill="#faf7f3" />
-                  <path d="M200 79L231 104L271 21Z" fill="#faf7f3" />
-                </g>
-                <path d="M140 32L127 20M151 26L146 10M130 43L116 40" stroke="#ff9933" strokeWidth="4" strokeLinecap="round" />
-              </svg>
-              <div>
-                <h3 className="font-display text-[clamp(2.25rem,3.2vw,3rem)] leading-[1.05] font-semibold tracking-[-0.05em] text-balance">
-                  Need help <span className="text-[#d8e896]">choosing?</span>
-                </h3>
-                <p className="mt-4 max-w-[46ch] text-base leading-relaxed">
-                  Tell us what your child enjoys. We’ll help you find a course that fits their interests.
-                </p>
-              </div>
-              <span className="mb-1 inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-(--bp-cream) px-5 py-2.5 text-note font-semibold text-[#402063] shadow-[0_4px_0_#402063] transition-colors group-hover:bg-[#d8e896] group-focus-visible:bg-[#d8e896] lg:max-xl:self-center">
-                Enquire Now <ArrowRight size={16} aria-hidden="true" />
-              </span>
-            </Link>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 300 150"
+                  className="-ml-6 w-full max-w-[290px] lg:max-xl:w-[22%]"
+                  fill="none"
+                >
+                  <path
+                    d="M-5 122C65 159 135 75 94 64C51 52 76 165 189 87"
+                    stroke="#f4f0e5"
+                    strokeWidth="2.5"
+                    strokeDasharray="6 7"
+                    strokeLinecap="round"
+                  />
+                  <g stroke="#402063" strokeWidth="2.5" strokeLinejoin="round" className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">
+                    <path d="M181 71L188 96L271 21Z" fill="#bcd7ec" />
+                    <path d="M188 96L200 79L271 21Z" fill="#5488b2" />
+                    <path d="M145 55L181 71L271 21Z" fill="#faf7f3" />
+                    <path d="M200 79L231 104L271 21Z" fill="#faf7f3" />
+                  </g>
+                  <path d="M140 32L127 20M151 26L146 10M130 43L116 40" stroke="#ff9933" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+                <div>
+                  <h3 className="font-display text-[clamp(2.25rem,3.2vw,3rem)] leading-[1.05] font-semibold tracking-[-0.05em] text-balance">
+                    Need help <span className="text-[#d8e896]">choosing?</span>
+                  </h3>
+                  <p className="mt-4 max-w-[46ch] text-base leading-relaxed">
+                    Tell us what your child enjoys. We’ll help you find a course that fits their interests.
+                  </p>
+                </div>
+                <span className="mb-1 inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-(--bp-cream) px-5 py-2.5 text-note font-semibold text-[#402063] shadow-[0_4px_0_#402063] transition-colors group-hover:bg-[#d8e896] group-focus-visible:bg-[#d8e896] lg:max-xl:self-center">
+                  Enquire Now <ArrowRight size={16} aria-hidden="true" />
+                </span>
+              </Link>
+            )}
           </div>
+          {visibleCourses.length < foundationCourses.length && (
+            <button
+              type="button"
+              onClick={() => setShowAllCourses(true)}
+              className="mx-auto mt-8 flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-secondary px-6 font-semibold text-white hover:bg-(--bp-secondary-hover) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary md:mt-10"
+            >
+              Show more <ChevronDown size={18} aria-hidden="true" />
+            </button>
+          )}
         </div>
       </section>
 
