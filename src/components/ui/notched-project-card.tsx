@@ -158,7 +158,7 @@ export function NotchedProjectCard({
             {title}
           </h3>
           {description && (
-            <p className="mt-2 mb-0 text-[15px] leading-relaxed text-[#45564b]">
+            <p className="mt-2 mb-0 text-base leading-relaxed text-[#45564b]">
               {description}
             </p>
           )}
@@ -169,7 +169,7 @@ export function NotchedProjectCard({
                 <li
                   key={label}
                   style={{ backgroundColor, borderColor }}
-                  className="rounded-full bg-white border border-[rgba(20,38,29,0.12)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#14261d]"
+                  className="rounded-full bg-white border border-[rgba(20,38,29,0.12)] px-3 py-1 text-sm font-semibold uppercase tracking-wider text-[#14261d]"
                 >
                   {label}
                 </li>

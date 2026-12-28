@@ -101,8 +101,6 @@ export default function RootLayout({
         <noscript>
           <style>{`
             .fp-reveal { opacity: 1 !important; transform: none !important; }
-            .fp-pathway-facts { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
-            .fp-card-toggle { display: none; }
           `}</style>
         </noscript>
         <JsonLd data={ORGANIZATION_SCHEMA} />

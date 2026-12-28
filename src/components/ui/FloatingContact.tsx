@@ -51,8 +51,8 @@ export function FloatingContact({ scanning = false }: { scanning?: boolean }) {
           {icon}
           <span
             aria-hidden="true"
-            className="text-xs font-semibold md:pointer-events-none md:invisible md:absolute md:top-1/2 md:right-full
-              md:mr-2 md:-translate-y-1/2 md:rounded-full md:bg-secondary md:px-3 md:py-1.5 md:text-sm md:text-white
+            className="text-sm font-semibold md:pointer-events-none md:invisible md:absolute md:top-1/2 md:right-full
+              md:mr-2 md:-translate-y-1/2 md:rounded-full md:bg-secondary md:px-3 md:py-1.5 md:text-note md:text-white
               md:opacity-0 md:transition-opacity md:group-focus-visible:visible md:group-focus-visible:opacity-100
               md:group-hover:visible md:group-hover:opacity-100"
           >

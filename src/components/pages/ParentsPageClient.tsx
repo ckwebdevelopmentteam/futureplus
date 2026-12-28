@@ -152,13 +152,13 @@ export function ParentsPageClient() {
                 </div>
               </div>
               <div className="lg:col-span-4 rounded-[18px] bg-white p-[24px] text-center flex flex-col gap-[6px]">
-                <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#45564b]">
+                <span className="text-sm font-semibold uppercase tracking-[0.06em] text-[#45564b]">
                   One course of your choice
                 </span>
                 <span className="font-display font-bold text-[42px] text-[#14261d]">
                   {BASIC_FOUNDATION_PROGRAMME.durationLabel}
                 </span>
-                <span className="bp-body text-[14px] text-[#45564b]">
+                <span className="bp-body text-base text-[#45564b]">
                   60 minutes per class · Live online
                 </span>
               </div>

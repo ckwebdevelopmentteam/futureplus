@@ -33,10 +33,10 @@ export function LegalDocView({ doc }: { doc: LegalDocumentData }) {
         <AppearOnMount
           delay={0.28}
           y={30}
-          className="mt-[36px] md:mt-[48px] rounded-[24px] bg-white border border-[rgba(20,38,29,0.14)] p-[24px] md:p-[48px] flex flex-col gap-[28px]"
+          className="mt-[36px] md:mt-[48px] rounded-[24px] bg-white border border-[rgba(20,38,29,0.14)] p-[24px] md:p-[48px] wrap-anywhere flex flex-col gap-[28px]"
         >
           {/* Cross-policy nav */}
-          <div className="flex flex-wrap items-center gap-[10px] pb-[18px] border-b border-[rgba(20,38,29,0.1)] text-[14px]">
+          <div className="flex flex-wrap items-center gap-[10px] pb-[18px] border-b border-[rgba(20,38,29,0.1)] text-base">
             <Link
               href="/terms"
               className={`rounded-full px-[14px] py-[5px] border transition-colors ${

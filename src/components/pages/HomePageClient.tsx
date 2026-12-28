@@ -1,9 +1,8 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Compass, PencilRuler, Signpost } from "lucide-react";
 import {
   BASIC_FOUNDATION_PROGRAMME,
   COURSE_DIRECTORY_ID,
@@ -11,17 +10,10 @@ import {
   COURSES,
   FUTURE_SCANNING,
   GENERAL_FAQS,
-  PATHWAY_STAGES,
   SITE_ASSETS,
-  SITE_CONFIG,
-  WHY_START_EARLY_PILLARS,
 } from "@/data/site-data";
-import {
-  AnimatedStat,
-  RevealOnScroll,
-} from "@/components/motion/MotionPrimitives";
+import { RevealOnScroll } from "@/components/motion/MotionPrimitives";
 import { HighlightWord } from "@/components/ui/HighlightWord";
-import { InteractiveInfoCard } from "@/components/ui/InteractiveInfoCard";
 import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { CTABanner } from "@/components/sections/CTABanner";
@@ -31,6 +23,7 @@ import { FounderyHero } from "@/components/sections/FounderyHero";
 import { FoundersMissionSection } from "@/components/sections/FoundersMissionSection";
 import { PartnerSchoolsMarquee } from "@/components/sections/PartnerSchoolsMarquee";
 import { SchoolSpotlight } from "@/components/sections/SchoolSpotlight";
+import { LearningPathway } from "@/components/sections/LearningPathway";
 import { StemKitsSection } from "@/components/sections/StemKitsSection";
 
 // Show one course from each track per row on wide screens.
@@ -49,102 +42,72 @@ const foundationColors = [
   "#f7dcae", "#bfcdf4", "#d9e8ac",
 ];
 
+const earlyBenefits = [
+  {
+    icon: Compass,
+    title: "Discover interests",
+    description: "Students can try subjects beyond their school lessons, like space science or digital storytelling, and see what they enjoy.",
+    color: "bg-(--bp-section-blue) text-(--bp-forest)",
+    href: "/about",
+    link: "About Us",
+  },
+  {
+    icon: PencilRuler,
+    title: "Build skills over time",
+    description: "Starting early leaves time to practise. A student can write a short script, film a scene and try a better ending.",
+    color: "bg-secondary text-white",
+    href: "/parents",
+    link: "For Parents",
+  },
+  {
+    icon: Signpost,
+    title: "Make informed choices",
+    description: "Seeing how people use these skills at work helps students choose what to study next.",
+    color: "bg-[#fff4cd] text-(--bp-forest)",
+    href: "/contact?type=parent#enquiry",
+    link: "Course Enquiry",
+  },
+];
+
 export function HomePageClient() {
   return (
     <>
       <FounderyHero />
 
-      <section id="why-start-early" aria-labelledby="early-title" className="w-full bg-(--bp-section-lavender) py-6 md:py-8 xl:py-10">
-        <div className="bp-container flex flex-col gap-[40px] md:gap-[54px]">
-          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-            <RevealOnScroll className="flex flex-col items-start gap-5">
-              <h2 id="early-title" className="font-display text-[clamp(2.25rem,10vw,5.5rem)] font-bold leading-[1.08] tracking-[-0.065em] lg:text-[min(5.75vw,5.5rem)]">
-                Why Start <HighlightWord>Early?</HighlightWord>
+      <section id="why-start-early" aria-labelledby="early-title" className="bg-white py-14 md:py-20 xl:py-24">
+        <div className="bp-container">
+          <div className="mx-auto max-w-[1240px] md:px-9 min-[1400px]:px-0">
+            <div className="flex flex-col items-center gap-4 text-center">
+              <h2 id="early-title" className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
+                <span>Why Start</span>
+                <HighlightWord>Early?</HighlightWord>
               </h2>
-              <p className="bp-card-title-lg max-w-[30ch] text-balance">
-                Why Should Children Wait Until College to Discover Their Future?
+              <p className="bp-body max-w-[64ch] text-balance">
+                Why wait until college to explore a career? Starting in school gives
+                students time to try different fields before choosing what to study.
               </p>
-              <p className="max-w-[52ch] text-base leading-relaxed text-(--bp-sage-muted) md:text-lg">
-                Many students spend years studying without a chance to explore
-                the industries and technologies that may shape their future.
-                They may choose a degree or career without understanding what
-                different fields involve.
-              </p>
-              <p className="bp-card-title max-w-[38ch] text-balance">
-                What if children could explore these possibilities while they
-                are still at school?
-              </p>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
-                <TactileButton href="/parents">For Parents</TactileButton>
-                <Link href="/about" className="bp-body-medium inline-flex min-h-11 items-center gap-2 text-secondary underline-offset-4 hover:underline">
-                  About Future+ Foundery <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </div>
-            </RevealOnScroll>
-            <RevealOnScroll className="relative aspect-[4/3] overflow-hidden rounded-[24px] rounded-bl-[64px] lg:aspect-[7/5] lg:w-full lg:min-h-[370px]">
-              <Image
-                src={SITE_ASSETS.heroCenter}
-                alt="Students fitting wheels and wiring to a model robot"
-                fill
-                sizes="(min-width: 1460px) 676px, (min-width: 1024px) 48vw, 100vw"
-                className="object-cover object-[center_52%]"
-              />
-            </RevealOnScroll>
-          </div>
+            </div>
 
-          {/* 6 Why-Start-Early Pillars Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] md:gap-[24px]">
-            {WHY_START_EARLY_PILLARS.map((item, idx) => (
-              <RevealOnScroll key={item.num} delay={0.18 + idx * 0.06}>
-                <InteractiveInfoCard
-                  labelledBy={`pillar-${item.num}`}
-                  label={`Highlight ${item.title.toLowerCase()}`}
-                  className="fp-pillar-card rounded-[20px] bg-white border border-[rgba(20,38,29,0.18)] p-[22px] md:p-[26px] flex items-start gap-[16px] h-full"
-                  style={{
-                    "--fp-pillar-accent": item.accent,
-                    "--fp-pillar-hover-bg": item.bg,
-                  } as CSSProperties}
-                >
-                  <div
-                    className="fp-card-badge w-[42px] h-[42px] rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
-                    style={{
-                      backgroundColor: item.bg,
-                      borderColor: item.accent,
-                      boxShadow: `3px 4px 0px 0px ${item.accent}`,
-                    }}
+            <ul className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 lg:gap-6">
+              {earlyBenefits.map(({ icon: Icon, title, description, color, href, link }) => (
+                <li key={title} className={`flex flex-col items-start rounded-[24px] p-6 md:p-5 lg:p-7 xl:p-8 ${color}`}>
+                  <span className="grid size-12 place-items-center rounded-full bg-white text-secondary">
+                    <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <h3 className="bp-card-title-lg mt-5 font-semibold text-balance text-inherit lg:mt-8">{title}</h3>
+                  <p className="mt-3 mb-4 text-base leading-relaxed text-pretty lg:text-[17px]">
+                    {description}
+                  </p>
+                  <Link
+                    href={href}
+                    className="mt-auto inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
                   >
-                    {item.num}
-                  </div>
-                  <div className="flex flex-col gap-[4px]">
-                    <h3 id={`pillar-${item.num}`} className="bp-card-title text-[#14261d] m-0">
-                      {item.title}
-                    </h3>
-                    <p className="bp-body text-[15px] m-0" style={{ color: "#45564b" }}>
-                      {item.description}
-                    </p>
-                  </div>
-                </InteractiveInfoCard>
-              </RevealOnScroll>
-            ))}
+                    {link} <ArrowRight size={17} aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <RevealOnScroll className="grid gap-6 rounded-[24px] bg-secondary p-6 text-white sm:grid-cols-3 md:p-8 xl:grid-cols-[repeat(3,1fr)_auto] xl:px-12">
-            <div>
-              <p className="bp-stat text-[clamp(2rem,4.8vw,3rem)]"><AnimatedStat value="15" /></p>
-              <p className="mt-2">Industry foundations to explore</p>
-            </div>
-            <div>
-              <p className="bp-stat text-[clamp(2rem,4.8vw,3rem)]"><AnimatedStat value="4" /> Stages</p>
-              <p className="mt-2">From exploration to industry projects</p>
-            </div>
-            <div>
-              <p className="bp-stat text-[clamp(2rem,4.8vw,3rem)] text-[#d6e59a]">{SITE_CONFIG.foundationClassRange}</p>
-              <p className="mt-2">Basic Foundation and school partnerships</p>
-            </div>
-            <TactileButton href="/contact?type=parent#enquiry" variant="white" className="self-center focus-visible:outline-white! sm:col-span-3 xl:col-span-1">
-              Ask About Courses <ArrowRight className="ml-2 size-4 shrink-0" aria-hidden="true" />
-            </TactileButton>
-          </RevealOnScroll>
         </div>
       </section>
 
@@ -166,9 +129,8 @@ export function HomePageClient() {
               <HighlightWord>Possibilities.</HighlightWord>
             </h2>
             <p className="bp-body m-0 max-w-[720px] text-balance text-(--bp-sage-muted)">
-              Future+ Foundery offers students opportunities to explore a range
-              of fields through these {foundationCourses.length} industry foundations.
-              Each card shows how big that field is in India and the world.
+              Explore {foundationCourses.length} fields. See what your child can try
+              and how big each field is in India or worldwide.
             </p>
           </RevealOnScroll>
 
@@ -193,22 +155,22 @@ export function HomePageClient() {
                 <h3 className="bp-card-title mt-4 mb-0 text-balance font-semibold group-hover:underline">
                   {course.title}
                 </h3>
-                <p className="mt-2 mb-4 text-[15px] leading-relaxed text-[#34453b]">
+                <p className="mt-2 mb-4 text-base leading-relaxed text-[#34453b]">
                   {course.foundationCaption}
                 </p>
-                <p className="mt-auto text-sm font-semibold text-[#402063]">
+                <p className="mt-auto text-note font-semibold text-[#402063]">
                   {course.trackLabel}
                 </p>
-                <div className="@container mt-3 flex items-center justify-between gap-2 border-t border-black/15 pt-3">
-                  <div>
+                <div className="@container mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-black/15 pt-3">
+                  <div className="flex-[1_1_9rem]">
                     <p className="font-display text-[22px] leading-tight font-bold tracking-tight @min-[270px]:text-2xl">
                       {course.bigStat}
                     </p>
-                    <p className="mt-1 min-h-[2lh] text-xs leading-snug text-pretty text-[#34453b]">
+                    <p className="mt-1 min-h-[2lh] text-note leading-normal text-pretty text-[#34453b]">
                       {course.bigCaption}
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-secondary bg-(--bp-cream) px-3 py-2.5 text-[13px] leading-tight font-semibold text-[#402063] shadow-[0_3px_0_var(--bp-secondary)] transition-colors group-hover:bg-secondary group-hover:text-white group-focus-visible:bg-secondary group-focus-visible:text-white">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-secondary bg-(--bp-cream) px-3 py-2.5 text-note leading-tight font-semibold text-[#402063] shadow-[0_3px_0_var(--bp-secondary)] transition-colors group-hover:bg-secondary group-hover:text-white group-focus-visible:bg-secondary group-focus-visible:text-white">
                     View Course <ArrowRight size={14} className="hidden @min-[270px]:block" aria-hidden="true" />
                   </span>
                 </div>
@@ -247,7 +209,7 @@ export function HomePageClient() {
                   Tell us what your child enjoys. We’ll help you find a course that fits their interests.
                 </p>
               </div>
-              <span className="mb-1 inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-(--bp-cream) px-5 py-2.5 text-sm font-semibold text-[#402063] shadow-[0_4px_0_#402063] transition-colors group-hover:bg-[#d8e896] group-focus-visible:bg-[#d8e896] lg:max-xl:self-center">
+              <span className="mb-1 inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-(--bp-cream) px-5 py-2.5 text-note font-semibold text-[#402063] shadow-[0_4px_0_#402063] transition-colors group-hover:bg-[#d8e896] group-focus-visible:bg-[#d8e896] lg:max-xl:self-center">
                 Enquire Now <ArrowRight size={16} aria-hidden="true" />
               </span>
             </Link>
@@ -258,96 +220,13 @@ export function HomePageClient() {
       {/* 4. INTERACTIVE MYTH-BUSTER FLIP CARDS */}
       <FlipCardsSection />
 
-      {/* 5. 4-STAGE LEARNING PATHWAY + BASIC FOUNDATION PROGRAMME */}
+      {/* 5. 4-LEVEL LEARNING PATHWAY + BASIC FOUNDATION PROGRAMME */}
       <section
         id="pathway"
         className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-(--bp-cream)"
       >
         <div className="bp-container flex flex-col gap-[44px] md:gap-[60px]">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[40px] lg:gap-[80px] items-start">
-            {/* Left Column: Heading + Photo */}
-            <div className="flex flex-col gap-[30px] md:gap-[40px]">
-              <RevealOnScroll delay={0.18} className="flex flex-col gap-[16px]">
-                <PillBadge text="Progressive 4-Stage Learning Pathway" bg="#ffffff" />
-                <h2 className="bp-h2 m-0 flex flex-wrap items-center gap-x-[12px] gap-y-1">
-                  <span>Explore.</span>
-                  <span>Discover.</span>
-                  <span>Develop.</span>
-                  <HighlightWord>Apply.</HighlightWord>
-                </h2>
-                <p className="bp-body m-0 max-w-[480px]" style={{ color: "#45564b" }}>
-                  Students begin with low-pressure exploration and continue into
-                  deeper learning as their real interests develop.
-                </p>
-              </RevealOnScroll>
-
-              <RevealOnScroll delay={0.28}>
-                <div className="fp-image-reveal rounded-[20px] overflow-hidden aspect-[4/3] w-full shadow-xs border border-[rgba(20,38,29,0.12)]">
-                  <img
-                    src={SITE_ASSETS.stepImage}
-                    alt="Indian middle-school students collaborating on a robotics project at a study table"
-                    className="w-full h-full object-cover rounded-[20px]"
-                  />
-                </div>
-              </RevealOnScroll>
-            </div>
-
-            {/* Right Column: 4 Progressive Stage Cards */}
-            <div className="flex flex-col gap-[20px] lg:self-center">
-              {PATHWAY_STAGES.map((stage, idx) => (
-                <RevealOnScroll key={stage.step} delay={0.2 + idx * 0.1}>
-                  <InteractiveInfoCard
-                    labelledBy={`pathway-stage-${stage.step}`}
-                    label={`${stage.title} programme details`}
-                    detailsId={`pathway-facts-${stage.step}`}
-                    className="fp-pathway-card rounded-[20px] bg-white border border-[rgba(20,38,29,0.2)] p-[20px] md:p-[26px] flex items-start gap-[18px] md:gap-[24px]"
-                  >
-                    <div
-                      className="fp-card-badge w-[44px] md:w-[48px] aspect-square rounded-[10px] border flex items-center justify-center shrink-0 bp-body-medium text-[#14261d]"
-                      style={{
-                        backgroundColor: stage.badge.bg,
-                        borderColor: stage.badge.border,
-                        boxShadow: stage.badge.shadow,
-                      }}
-                    >
-                      {stage.step}
-                    </div>
-
-                    <div className="flex flex-col gap-[8px] flex-1">
-                      <span className="text-[12px] font-semibold uppercase tracking-[0.06em] fp-gradient-text-readable">
-                        {stage.eyebrow}
-                      </span>
-                      <div className="flex flex-wrap items-baseline gap-x-[8px]">
-                        <h3 id={`pathway-stage-${stage.step}`} className="bp-card-title text-[#14261d] m-0">
-                          {stage.title}
-                        </h3>
-                        <span className="bp-body italic text-[14px] text-[#45564b]">
-                          {stage.suffix}
-                        </span>
-                      </div>
-                      <p className="bp-body text-[15px] m-0" style={{ color: "#45564b" }}>
-                        {stage.description}
-                      </p>
-                      <div id={`pathway-facts-${stage.step}`} className="fp-pathway-facts">
-                        <div>
-                          <div className="flex flex-wrap gap-[8px] pt-[4px]">
-                            {stage.facts.map((fact) => (
-                              <span
-                                key={fact}
-                                className="inline-flex rounded-full bg-[#f4f0e5] px-[12px] py-[4px] text-[13px] font-medium text-[#14261d]"
-                              >
-                                {fact}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </InteractiveInfoCard>
-                </RevealOnScroll>
-              ))}
-            </div>
-          </div>
+          <LearningPathway />
 
           {/* Basic Foundation Programme */}
           <RevealOnScroll delay={0.35}>
@@ -374,7 +253,7 @@ export function HomePageClient() {
                         aria-hidden="true"
                         className="w-[16px] h-[16px] shrink-0"
                       />
-                      <span className="bp-body-medium text-[15px] text-[#14261d]">
+                      <span className="bp-body-medium text-[#14261d]">
                         {b}
                       </span>
                     </li>
@@ -390,10 +269,10 @@ export function HomePageClient() {
                 <h4 className="bp-card-title-lg text-[30px] font-semibold">
                   {BASIC_FOUNDATION_PROGRAMME.durationLabel}
                 </h4>
-                <dl className="my-5 grid grid-cols-3 divide-x divide-(--bp-forest-20)">
+                <dl className="my-5 grid grid-cols-3 divide-x divide-(--bp-forest-20) [overflow-wrap:anywhere]">
                   {BASIC_FOUNDATION_PROGRAMME.scheduleDetails.map(({ value, label }) => (
                     <div key={label} className="flex flex-col-reverse justify-end gap-1">
-                      <dt className="text-xs text-(--bp-sage-muted) sm:text-sm">{label}</dt>
+                      <dt className="text-note text-(--bp-sage-muted)">{label}</dt>
                       <dd className="bp-card-title font-semibold text-secondary">{value}</dd>
                     </div>
                   ))}
@@ -431,10 +310,10 @@ export function HomePageClient() {
               <RevealOnScroll delay={0.25} className="flex flex-col gap-[14px]">
                 <div className="inline-flex items-center gap-[10px] rounded-full bg-white px-[18px] py-[7px] w-fit border border-[#0866F5]/30">
                   <span className="w-[8px] h-[8px] rounded-full fp-gradient-bg" />
-                  <span className="font-display font-bold text-[14px] fp-gradient-text">
+                  <span className="font-display font-bold text-base fp-gradient-text">
                     {FUTURE_SCANNING.badge}
                   </span>
-                  <span className="bp-body-medium text-[14px] text-[#14261d]">
+                  <span className="bp-body-medium text-note text-[#14261d]">
                     · Future+ Scanning Guidance
                   </span>
                 </div>
@@ -468,7 +347,7 @@ export function HomePageClient() {
                     <h3 className="bp-label-display m-0 text-inherit">
                       {out.title}
                     </h3>
-                    <p className="bp-body m-0 text-[14px]">
+                    <p className="bp-body m-0 text-base">
                       {out.description}
                     </p>
                   </div>
@@ -479,7 +358,7 @@ export function HomePageClient() {
                 <TactileButton href="/contact?type=scanning" variant="primary">
                   Book Your Free Session
                 </TactileButton>
-                <span className="bp-body text-[14px] text-[#14261d]">
+                <span className="bp-body text-base text-[#14261d]">
                   {FUTURE_SCANNING.note}
                 </span>
               </RevealOnScroll>

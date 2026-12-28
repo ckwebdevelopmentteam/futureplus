@@ -196,9 +196,9 @@ export function CTABanner({ variant = "home", courseTitle }: CTABannerProps) {
                         Book Your FREE Future+ Scanning Session
                       </h3>
                       <div className="flex flex-wrap items-center gap-[10px]">
-                        <span className="bp-body text-[15px]">100% FREE</span>
+                        <span className="bp-body text-base">100% FREE</span>
                         <span className="w-[4px] h-[4px] rounded-full bg-[#45564b]" />
-                        <span className="bp-body text-[15px]">
+                        <span className="bp-body text-base">
                           For Parents &amp; Classes 5–10 Students
                         </span>
                       </div>

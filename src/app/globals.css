@@ -39,6 +39,8 @@
 }
 
 @theme inline {
+  --text-note: 0.9375rem;
+  --text-note--line-height: 1.5;
   --color-secondary: var(--bp-secondary);
   --color-secondary-edge: var(--bp-secondary-edge);
   --color-secondary-soft: var(--bp-secondary-soft);
@@ -73,69 +75,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-}
-
-/*
- * From Uiverse.io by dopekid_9309 - https://uiverse.io/dopekid_9309/tiny-dog-80
- * MIT License, Copyright (c) dopekid_9309 (Brian Mutugi)
- */
-.fp-pillar-card {
-  position: relative;
-  transform-origin: center;
-  transition: transform 150ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 0.61, 0.36, 1), background-color 200ms ease;
-}
-
-.fp-pillar-card .fp-card-badge {
-  transition: transform 150ms cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.fp-pillar-card[data-active="true"] {
-  background-color: var(--fp-pillar-hover-bg);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .fp-pillar-card[data-active="true"] {
-    z-index: 1;
-    transform: rotate(-1deg) scale(1.05);
-    box-shadow: 6px 8px 0 var(--fp-pillar-accent);
-  }
-
-  .fp-pillar-card[data-active="true"] .fp-card-badge {
-    transform: skew(-5deg, 2deg);
-  }
-}
-
-/*
- * From Uiverse.io by Cybercom682 - https://uiverse.io/Cybercom682/empty-wolverine-58
- * MIT License, Copyright (c) Cybercom682
- */
-.fp-pathway-card {
-  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.fp-pathway-facts {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  visibility: hidden;
-  transition: grid-template-rows 300ms ease-in-out, opacity 200ms ease-in-out, visibility 300ms;
-}
-
-.fp-pathway-facts > div {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.fp-pathway-card[data-active="true"] .fp-pathway-facts {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  visibility: visible;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .fp-pathway-card[data-active="true"] {
-    transform: scale(1.05);
-  }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -365,16 +304,22 @@ body {
   .bp-body {
     font-family: var(--font-instrument), "Instrument Sans", sans-serif;
     font-weight: 400;
-    font-size: 16px;
-    line-height: 1.4em;
+    font-size: 1rem;
+    line-height: 1.6;
     color: var(--bp-sage-muted);
+  }
+
+  @media (min-width: 810px) {
+    .bp-body {
+      font-size: 1.125rem;
+    }
   }
 
   .bp-body-medium {
     font-family: var(--font-instrument), "Instrument Sans", sans-serif;
     font-weight: 500;
-    font-size: 16px;
-    line-height: 1.4em;
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   .bp-container {
@@ -656,8 +601,10 @@ body {
   transform: rotate(180deg);
   font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
   font-weight: 800;
-  font-size: calc(var(--kit-d) * 0.25);
-  white-space: nowrap;
+  font-size: 0.875rem;
+  text-align: center;
+  line-height: 1.1;
+  text-wrap: balance;
   flex: 1;
   display: flex;
   align-items: center;

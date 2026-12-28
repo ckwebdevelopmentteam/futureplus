@@ -108,7 +108,6 @@ export const SITE_ASSETS = {
   heroSmiley: "/images/aA8bUrKmf4GfJNsY0xEjF5I75gs.svg",
   heroClover: "/images/AfZGN6DSouiNYotVm1vb4TQpbl8.svg",
   counterImage: "/images/futureplus/school-workshop.webp",
-  stepImage: "/images/futureplus/pathway_students.jpg",
   courseCardBg: "/images/futureplus/course_card_bg.jpg",
   stepIcon: "/images/KnuAAevL4eKiiHfDiUtsXamYOls.svg",
   onlineImage: "/images/futureplus/scanning.jpg",
@@ -217,7 +216,7 @@ export const BASIC_FOUNDATION_PROGRAMME = {
   title: "Basic Foundation Programme",
   subtitle: "Let Your Child Discover a New Possibility.",
   description:
-    "This programme introduces children to different fields and helps them decide what they may want to explore further. It is designed for exploration, not professional mastery.",
+    "Children try one field for a week to see if they want to keep learning.",
   durationLabel: "1 Week",
   durationSub: "1 Week : 3 Classes + 1 Assignment",
   schedule: "3 live online classes and 1 assignment over one week",
@@ -486,7 +485,7 @@ export const COURSES: CourseItem[] = [
     cardImage: "/images/futureplus/courses/digital-marketing.jpg",
     heroImage: "/images/futureplus/courses/digital-marketing.jpg",
     bigStat: "$325B",
-    bigCaption: "India e-commerce by 2030",
+    bigCaption: "India’s e-commerce market by 2030",
     indiaFact:
       "E-commerce to reach $325 billion by 2030; digital ads near ₹1 lakh crore (2025)",
     worldFact:
@@ -522,7 +521,7 @@ export const COURSES: CourseItem[] = [
     cardImage: "/images/futureplus/courses/speed-maths.jpg",
     heroImage: "/images/futureplus/courses/speed-maths.jpg",
     bigStat: "24 billion",
-    bigCaption: "UPI payments in India every month",
+    bigCaption: "Monthly UPI payments in India",
     indiaFact: "24 billion UPI payments in a single month (September 2026)",
     worldFact:
       "Fast mental numeracy underpins modern finance, engineering and daily decisions",
@@ -557,7 +556,7 @@ export const COURSES: CourseItem[] = [
     cardImage: "/images/futureplus/courses/french.jpg",
     heroImage: "/images/futureplus/courses/french.jpg",
     bigStat: "$15.8B",
-    bigCaption: "World online language-learning market",
+    bigCaption: "Global online language learning",
     indiaFact: "18.8 lakh Indian students studying abroad",
     worldFact: "Online language learning: $15.8 billion market (2025)",
     oneLineStat: "18.8 lakh Indians study abroad · $15.8B world market",
@@ -590,7 +589,7 @@ export const COURSES: CourseItem[] = [
     cardImage: "/images/futureplus/courses/german.jpg",
     heroImage: "/images/futureplus/courses/german.jpg",
     bigStat: "$15.8B",
-    bigCaption: "World online language-learning market",
+    bigCaption: "Global online language learning",
     indiaFact: "18.8 lakh Indian students studying abroad",
     worldFact: "Online language learning: $15.8 billion market (2025)",
     oneLineStat: "18.8 lakh Indians study abroad · $15.8B world market",
@@ -818,54 +817,6 @@ export const COURSES: CourseItem[] = [
   },
 ];
 
-export const WHY_START_EARLY_PILLARS = [
-  {
-    num: "01",
-    title: "Explore possibilities",
-    description:
-      "Introduce children to fields beyond their regular subjects.",
-    bg: "#bcd7ec",
-    accent: "#5488b2",
-  },
-  {
-    num: "02",
-    title: "Discover interests",
-    description: "Help them understand what excites them.",
-    bg: "#cddd8b",
-    accent: "#a0af64",
-  },
-  {
-    num: "03",
-    title: "Develop skills",
-    description: "Give them time to practise and improve.",
-    bg: "#f0c9df",
-    accent: "#be8fa9",
-  },
-  {
-    num: "04",
-    title: "Understand industries",
-    description: "Show how knowledge is used in the real world.",
-    bg: "#f5ccb0",
-    accent: "#ba9275",
-  },
-  {
-    num: "05",
-    title: "Make informed choices",
-    description:
-      "Help children and parents consider future learning pathways.",
-    bg: "#bcd7ec",
-    accent: "#5488b2",
-  },
-  {
-    num: "06",
-    title: "Prepare for tomorrow",
-    description:
-      "Encourage curiosity, creativity and a willingness to keep learning.",
-    bg: "#cddd8b",
-    accent: "#a0af64",
-  },
-];
-
 export const FLIP_CARDS = [
   {
     id: "topper",
@@ -905,6 +856,8 @@ export const FLIP_CARDS = [
   },
 ];
 
+const upcomingStageNotice = "Details to be announced";
+
 export const PATHWAY_STAGES = [
   {
     step: "01",
@@ -912,7 +865,7 @@ export const PATHWAY_STAGES = [
     title: "Discovery",
     suffix: `— ${BASIC_FOUNDATION_PROGRAMME.durationSub}`,
     description:
-      "Choose one Basic Foundation course and explore the field through live online classes.",
+      "Try one Basic Foundation course in live online classes.",
     facts: ["1 week", "3 classes", "1 assignment", "60 minutes per class"],
     badge: { bg: "#bcd7ec", border: "#5488b2", shadow: "4px 4px 0px 0px #5488b2" },
     ctaLabel: "Register Now",
@@ -924,11 +877,11 @@ export const PATHWAY_STAGES = [
     title: "Level 1 Foundation",
     suffix: "— 1 year · 1–2 programmes",
     description:
-      "Choose one or two programmes and build a stronger understanding through a structured one-year programme.",
+      "Choose one or two programmes and build your skills over a year.",
     facts: [
       "1 class a week",
       "60 minutes per class",
-      "12 months of learning",
+      "12 months",
       "54 assignments",
     ],
     badge: { bg: "#cddd8b", border: "#a0af64", shadow: "4px 4px 0px 0px #a0af64" },
@@ -937,9 +890,10 @@ export const PATHWAY_STAGES = [
     step: "03",
     eyebrow: "03 · Develop",
     title: "Level 2 Advanced Learning",
-    suffix: "— Details to be announced",
+    availability: upcomingStageNotice,
+    suffix: `— ${upcomingStageNotice}`,
     description:
-      "Move on to deeper concepts, more challenging activities and advanced projects.",
+      "Explore deeper concepts through challenging activities and projects.",
     facts: ["Deeper concepts", "Advanced student projects"],
     badge: { bg: "#f0c9df", border: "#be8fa9", shadow: "4px 4px 0px 0px #be8fa9" },
   },
@@ -947,9 +901,10 @@ export const PATHWAY_STAGES = [
     step: "04",
     eyebrow: "04 · Apply",
     title: "Level 3 Real Industry Learning",
-    suffix: "— Details to be announced",
+    availability: upcomingStageNotice,
+    suffix: `— ${upcomingStageNotice}`,
     description:
-      "Connect learning with real-world challenges through projects, case studies and industry-related experiences.",
+      "Tackle real industry problems through projects and case studies.",
     facts: ["Real-world challenges", "Case studies & exposure"],
     badge: { bg: "#f5ccb0", border: "#ba9275", shadow: "4px 4px 0px 0px #ba9275" },
   },
@@ -958,10 +913,10 @@ export const PATHWAY_STAGES = [
 export const FUTURE_SCANNING = {
   badge: "100% FREE",
   heading: "Every Child Has a Future. Let’s Discover It Together.",
-  lead: "Does your child know what they want to become? Or are you still exploring what might be right for them? Choosing a future direction can be difficult when children have not had the opportunity to explore different fields.",
+  lead: "What does your child enjoy?   Trying different fields can help them decide what to study next.",
   highlight:
-    "Future+ Scanning is a FREE guidance programme for parents and students, where our specialists help you understand your child’s interests, explore future-oriented learning opportunities and identify suitable Future+ Foundery programmes.",
-  note: "Personal guidance from our specialists · 100% FREE. A Better Starting Point for Your Child’s Future.",
+    "Future+ Scanning is free for parents and students. Our specialists help you match your child’s interests to a programme.",
+  note: "Free personal guidance for parents and students.",
   outcomes: [
     {
       title: "Understand Your Child",
@@ -975,7 +930,7 @@ export const FUTURE_SCANNING = {
     {
       title: "Find the Right Programme",
       description:
-        "Get specialist guidance on choosing suitable Future+ Foundery courses for your child.",
+        "Find courses that match your child’s interests with help from a specialist.",
     },
     {
       title: "Plan the Next Step",
@@ -989,7 +944,7 @@ export const STEM_KITS: StemKitItem[] = [
   {
     id: "rocket",
     title: "Rocket Launcher",
-    subtitle: "Build a model rocket, send it skyward with the included launcher, and see how far it goes.",
+    subtitle: "Build your rocket and test how far it flies.",
     highlights: [
       "Dynamic Launcher Included",
       "Sustainable material",
@@ -1004,7 +959,7 @@ export const STEM_KITS: StemKitItem[] = [
   {
     id: "plane",
     title: "Hydraulic Plane Launcher",
-    subtitle: "Build a model plane, then see how hydraulic power sends it into flight.",
+    subtitle: "Build a model plane and launch it with hydraulics.",
     highlights: [
       "Fly Planes with Hydraulic Power",
       "Sustainable material",
@@ -1019,7 +974,7 @@ export const STEM_KITS: StemKitItem[] = [
   {
     id: "telescope",
     title: "Telescope",
-    subtitle: "Assemble your own telescope and take a closer look at objects in the distance.",
+    subtitle: "Build a telescope to see distant objects up close.",
     highlights: [
       "Up to 8× zoom",
       "Measure height & distance",
@@ -1146,7 +1101,7 @@ export const TEAM_SHOWCASE = {
   eyebrow: "Our Team",
   title: "The People Guiding Every Student's Discovery",
   description:
-    "Mentors, curriculum designers, and counsellors working every day to help school students explore emerging fields and build their future.",
+    "Our mentors, curriculum designers and counsellors help students explore new fields.",
   image: "/images/futureplus/team.jpg",
 };
 
@@ -1255,7 +1210,7 @@ export const CONTACT_STEPS = [
     title: "Share child or school details",
     suffix: "— under 60 seconds",
     description:
-      "Tell us the student's class (5–12) or school details via the Parent, School or Free Scanning form.",
+      "Tell us the student's class (5–10) or school details via the Parent, School or Free Scanning form.",
   },
   {
     step: "02",

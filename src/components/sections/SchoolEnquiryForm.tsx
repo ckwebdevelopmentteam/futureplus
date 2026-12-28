@@ -48,10 +48,9 @@ export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgCo
           <h2 className="bp-card-title-lg text-[#14261d] m-0">
             Discuss a School Partnership
           </h2>
-          <p className="bp-body text-[14px] text-[#45564b] m-0">
-            Want to share your school logo? Email it to{" "}
-            <strong className="text-[#14261d]">{SITE_CONFIG.email}</strong> after
-            sending this form.
+          <p className="bp-body text-base text-[#45564b] m-0">
+            After submitting, you can email your school logo to{" "}
+            <strong className="wrap-anywhere text-[#14261d]">{SITE_CONFIG.email}</strong>.
           </p>
         </div>
 
@@ -92,7 +91,7 @@ export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgCo
           <form onSubmit={handleSubmit} className="flex flex-col gap-[18px]">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
               <label className="flex flex-col gap-[6px]">
-                <span className="bp-body-medium text-[#14261d] text-[15px]">
+                <span className="bp-body-medium text-[#14261d]">
                   School name*
                 </span>
                 <input
@@ -106,7 +105,7 @@ export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgCo
               </label>
 
               <label className="flex flex-col gap-[6px]">
-                <span className="bp-body-medium text-[#14261d] text-[15px]">
+                <span className="bp-body-medium text-[#14261d]">
                   Name of authorised representative*
                 </span>
                 <input
@@ -120,7 +119,7 @@ export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgCo
               </label>
 
               <label className="flex flex-col gap-[6px]">
-                <span className="bp-body-medium text-[#14261d] text-[15px]">
+                <span className="bp-body-medium text-[#14261d]">
                   Designation
                 </span>
                 <input
@@ -133,7 +132,7 @@ export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgCo
               </label>
 
               <label className="flex flex-col gap-[6px]">
-                <span className="bp-body-medium text-[#14261d] text-[15px]">
+                <span className="bp-body-medium text-[#14261d]">
                   City and state
                 </span>
                 <input
@@ -146,7 +145,7 @@ export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgCo
               </label>
 
               <label className="flex flex-col gap-[6px]">
-                <span className="bp-body-medium text-[#14261d] text-[15px]">
+                <span className="bp-body-medium text-[#14261d]">
                   School website
                 </span>
                 <input
@@ -159,7 +158,7 @@ export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgCo
               </label>
 
               <label className="flex flex-col gap-[6px]">
-                <span className="bp-body-medium text-[#14261d] text-[15px]">
+                <span className="bp-body-medium text-[#14261d]">
                   Contact number*
                 </span>
                 <input
@@ -173,7 +172,7 @@ export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgCo
               </label>
 
               <label className="flex flex-col gap-[6px]">
-                <span className="bp-body-medium text-[#14261d] text-[15px]">
+                <span className="bp-body-medium text-[#14261d]">
                   Email address
                 </span>
                 <input
@@ -186,7 +185,7 @@ export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgCo
               </label>
 
               <label className="flex flex-col gap-[6px]">
-                <span className="bp-body-medium text-[#14261d] text-[15px]">
+                <span className="bp-body-medium text-[#14261d]">
                   Classes interested
                 </span>
                 <input
@@ -200,7 +199,7 @@ export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgCo
             </div>
 
             <label className="flex flex-col gap-[6px]">
-              <span className="bp-body-medium text-[#14261d] text-[15px]">
+              <span className="bp-body-medium text-[#14261d]">
                 Approximate number of students
               </span>
               <input
@@ -213,7 +212,7 @@ export function SchoolEnquiryForm({ bgColor = "var(--bp-section-blue)" }: { bgCo
             </label>
 
             <label className="flex flex-col gap-[6px]">
-              <span className="bp-body-medium text-[#14261d] text-[15px]">
+              <span className="bp-body-medium text-[#14261d]">
                 Partnership requirements or message
               </span>
               <textarea

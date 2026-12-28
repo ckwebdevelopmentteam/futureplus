@@ -23,7 +23,7 @@ export function PillBadge({
         style={{ backgroundColor: dotColor }}
       />
       <p
-        className="bp-body-medium text-[14px] md:text-[16px] leading-[1.4em] m-0"
+        className="bp-body-medium text-base leading-[1.4em] m-0"
         style={{ color: textColor }}
       >
         {text}

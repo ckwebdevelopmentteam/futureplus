@@ -79,17 +79,17 @@ export function ScanningRequestForm({ placement }: { placement: string }) {
     <>
       <form method="post" onSubmit={handleSubmit} className="flex flex-col gap-3">
         <fieldset>
-          <legend className="mb-2 text-sm font-semibold">Choose your child’s class</legend>
-          <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-8">
+          <legend className="mb-2 text-note font-semibold">Choose your child’s class</legend>
+          <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
             {GUIDANCE_GRADES.map((grade) => (
               <label key={grade} className="relative cursor-pointer">
                 <input type="radio" name="grade" value={grade} aria-label={`Class ${grade}`} required className="peer sr-only" />
-                <span aria-hidden="true" className="flex min-h-10 items-center justify-center rounded-lg border border-[#ded9e6] text-sm font-semibold text-[#493e55] transition-colors hover:border-secondary peer-checked:border-secondary peer-checked:bg-secondary-soft peer-checked:text-secondary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-secondary">{grade}</span>
+                <span aria-hidden="true" className="flex min-h-10 items-center justify-center rounded-lg border border-[#ded9e6] text-note font-semibold text-[#493e55] transition-colors hover:border-secondary peer-checked:border-secondary peer-checked:bg-secondary-soft peer-checked:text-secondary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-secondary">{grade}</span>
               </label>
             ))}
           </div>
         </fieldset>
-        <label className="grid gap-1.5 text-sm font-semibold">
+        <label className="grid gap-1.5 text-note font-semibold">
           Parent or guardian name
           <input
             className={fieldClass}
@@ -101,7 +101,7 @@ export function ScanningRequestForm({ placement }: { placement: string }) {
             required
           />
         </label>
-        <label className="grid gap-1.5 text-sm font-semibold">
+        <label className="grid gap-1.5 text-note font-semibold">
           Phone number
           <input
             className={fieldClass}
@@ -120,12 +120,12 @@ export function ScanningRequestForm({ placement }: { placement: string }) {
           {status !== "sending" && <ArrowUpRight size={18} aria-hidden="true" />}
         </button>
         {(status === "error" || status === "unavailable") && (
-          <div role="alert" className="rounded-lg bg-secondary-soft p-3 text-sm leading-relaxed text-[#493e55]">
+          <div role="alert" className="rounded-lg bg-secondary-soft p-3 text-base leading-relaxed text-[#493e55]">
             <p>{status === "unavailable" ? "The online enquiry form is temporarily unavailable." : "We couldn’t confirm your enquiry. Please try again."}</p>
             <a href={fallbackUrl} className="mt-2 inline-flex items-center gap-1 font-semibold text-secondary underline">Send your enquiry on WhatsApp <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>
         )}
-        <p className="text-sm leading-relaxed text-(--bp-sage-muted)">
+        <p className="text-base leading-relaxed text-(--bp-sage-muted)">
           We’ll use your details to get in touch about your session.{" "}
           <Link href="/privacy" className="underline underline-offset-2">Privacy policy</Link>
         </p>

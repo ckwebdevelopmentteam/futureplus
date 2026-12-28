@@ -132,9 +132,8 @@ export function StemKitsSection({ bgColor = "var(--bp-stone)" }: { bgColor?: str
               <HighlightWord>Kits</HighlightWord>
             </h2>
             <p className="bp-body m-0 max-w-[640px]" style={{ color: "#45564b" }}>
-              Hands-on Innovation for Future-Ready Learners. Build it, launch it,
-              explore it: science, technology, engineering and maths your child
-              can hold.
+              Build a rocket, launch a plane or look through a telescope. Each kit
+              gives children a way to try science and engineering at home.
             </p>
           </div>
           <TactileButton
@@ -161,11 +160,11 @@ export function StemKitsSection({ bgColor = "var(--bp-stone)" }: { bgColor?: str
 
                   <div className="flex flex-1 flex-col px-4 pt-4 pb-4 text-white xl:px-5 xl:pb-5">
                     <h3 className="fp-kit-title m-0">{kit.title}</h3>
-                    <p className="mt-2 mb-0 text-sm leading-relaxed text-white/85">{kit.subtitle}</p>
+                    <p className="mt-2 mb-0 text-base leading-relaxed text-white">{kit.subtitle}</p>
 
                     <ul className="mt-3 mb-5 flex flex-wrap gap-x-3 gap-y-1 p-0">
                       {kit.highlights.map((highlight) => (
-                        <li key={highlight} className="fp-kit-highlight flex items-baseline gap-1.5 text-xs leading-relaxed text-white/85">
+                        <li key={highlight} className="fp-kit-highlight flex items-baseline gap-1.5 text-note leading-normal text-white">
                           {highlight}
                         </li>
                       ))}
@@ -173,11 +172,11 @@ export function StemKitsSection({ bgColor = "var(--bp-stone)" }: { bgColor?: str
 
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-white/20 pt-3">
                       <div className="flex flex-col">
-                        <span className="text-sm font-bold">Ages 10+</span>
-                        <span className="text-xs text-white/75">DIY STEM kit</span>
+                        <span className="text-note font-bold">Ages 10+</span>
+                        <span className="text-sm text-white/95">DIY STEM kit</span>
                       </div>
                       <a
-                        className="fp-kit-enquire inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-bold whitespace-nowrap text-[#15182a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className="fp-kit-enquire inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3.5 text-note font-bold whitespace-nowrap text-[#15182a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                         href={buildWhatsAppUrl(`Hi Future+ Foundery! Could you share the price and availability of the ${kit.title} STEM kit?`)}
                         aria-label={`Enquire about the ${kit.title} kit`}
                       >

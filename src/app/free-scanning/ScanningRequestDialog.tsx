@@ -44,7 +44,7 @@ export function ScanningRequestProvider({ children, buttonClassName }: { childre
       {children}
       <div className="fixed inset-x-0 bottom-0 z-40 rounded-t-2xl border-t border-secondary/15 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(43,25,64,0.10)] min-[900px]:hidden">
         <div className="mx-auto max-w-md">
-          <p className="mb-2 text-center text-sm text-[#493e55]"><strong>{GUIDANCE_PROGRAMME}</strong> · {GUIDANCE_CLASS_RANGE}</p>
+          <p className="mb-2 text-center text-base text-[#493e55]"><strong>{GUIDANCE_PROGRAMME}</strong> · {GUIDANCE_CLASS_RANGE}</p>
           <ScanningRequestButton placement="mobile-fixed" className={buttonClassName}>Enquire now <ArrowUpRight size={18} aria-hidden="true" /></ScanningRequestButton>
         </div>
       </div>
@@ -57,9 +57,9 @@ export function ScanningRequestProvider({ children, buttonClassName }: { childre
       >
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <p className="mb-1 text-sm font-bold text-secondary uppercase">{GUIDANCE_PROGRAMME}</p>
+            <p className="mb-1 text-note font-bold text-secondary uppercase">{GUIDANCE_PROGRAMME}</p>
             <h2 id="scanning-request-title" className="m-0 text-[22px] leading-tight font-bold tracking-tight">Enquire about Future+ Foundery</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#625c6d]">Tell us your child’s class and how we can contact you. Our team will help arrange a personal guidance session.</p>
+            <p className="mt-2 text-base leading-relaxed text-[#625c6d]">Tell us your child’s class and how we can contact you. Our team will help arrange a personal guidance session.</p>
           </div>
           <button
             type="button"

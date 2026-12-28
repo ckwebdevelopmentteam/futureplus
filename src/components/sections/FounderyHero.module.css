@@ -20,7 +20,7 @@
 .eyebrow {
   margin: 0 0 0.85rem;
   color: var(--bp-secondary-hover);
-  font-size: clamp(0.75rem, 1.08vw, 0.875rem);
+  font-size: clamp(0.875rem, 1.08vw, 1rem);
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -67,7 +67,7 @@
   padding: 0.55rem clamp(0.7rem, 2vw, 1.35rem);
   border: 1px solid transparent;
   border-radius: 100vw;
-  font-size: clamp(0.875rem, 1.15vw, 1rem);
+  font-size: clamp(0.9375rem, 1.15vw, 1rem);
   font-weight: 650;
   transition: background-color 150ms, border-color 150ms;
 }
@@ -97,7 +97,7 @@
   align-items: center;
   gap: 0.4rem;
   color: var(--bp-secondary-hover);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 650;
   text-underline-offset: 0.2em;
 }
@@ -144,7 +144,6 @@
   .primaryAction,
   .secondaryAction {
     padding-inline: 0.4rem;
-    font-size: 0.8rem;
   }
 }
 

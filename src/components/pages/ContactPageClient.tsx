@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { GUIDANCE_GRADES } from "@/app/free-scanning/guidance";
 import { motion } from "framer-motion";
 import {
   buildWhatsAppUrl,
@@ -24,16 +25,7 @@ import { TactileButton } from "@/components/ui/TactileButton";
 
 type EnquiryTab = "parent" | "school" | "general";
 
-const CLASS_OPTIONS = [
-  "Class 5",
-  "Class 6",
-  "Class 7",
-  "Class 8",
-  "Class 9",
-  "Class 10",
-  "Class 11",
-  "Class 12",
-];
+const CLASS_OPTIONS = GUIDANCE_GRADES.map((grade) => `Class ${grade}`);
 
 const GENERAL_TYPES = [
   "Future+ Scanning (free session)",
@@ -137,7 +129,7 @@ function ContactFormsArea() {
           role="tab"
           aria-selected={activeTab === "parent"}
           onClick={() => setActiveTab("parent")}
-          className={`rounded-full px-[20px] py-[11px] border bp-body-medium text-[15px] cursor-pointer transition-colors ${
+          className={`rounded-full px-[20px] py-[11px] border bp-body-medium cursor-pointer transition-colors ${
             activeTab === "parent"
               ? "bg-secondary text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
@@ -151,7 +143,7 @@ function ContactFormsArea() {
           role="tab"
           aria-selected={activeTab === "school"}
           onClick={() => setActiveTab("school")}
-          className={`rounded-full px-[20px] py-[11px] border bp-body-medium text-[15px] cursor-pointer transition-colors ${
+          className={`rounded-full px-[20px] py-[11px] border bp-body-medium cursor-pointer transition-colors ${
             activeTab === "school"
               ? "bg-secondary text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
@@ -165,7 +157,7 @@ function ContactFormsArea() {
           role="tab"
           aria-selected={activeTab === "general"}
           onClick={() => setActiveTab("general")}
-          className={`rounded-full px-[20px] py-[11px] border bp-body-medium text-[15px] cursor-pointer transition-colors ${
+          className={`rounded-full px-[20px] py-[11px] border bp-body-medium cursor-pointer transition-colors ${
             activeTab === "general"
               ? "bg-secondary text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
@@ -233,7 +225,7 @@ function ContactFormsArea() {
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
                   <label className="flex flex-col gap-[6px]">
-                    <span className="bp-body-medium text-[#14261d] text-[15px]">
+                    <span className="bp-body-medium text-[#14261d]">
                       Student name*
                     </span>
                     <input
@@ -247,7 +239,7 @@ function ContactFormsArea() {
                   </label>
 
                   <label className="flex flex-col gap-[6px]">
-                    <span className="bp-body-medium text-[#14261d] text-[15px]">
+                    <span className="bp-body-medium text-[#14261d]">
                       Mobile number*
                     </span>
                     <input
@@ -261,7 +253,7 @@ function ContactFormsArea() {
                   </label>
 
                   <label className="flex flex-col gap-[6px]">
-                    <span className="bp-body-medium text-[#14261d] text-[15px]">
+                    <span className="bp-body-medium text-[#14261d]">
                       Current class*
                     </span>
                     <select
@@ -278,7 +270,7 @@ function ContactFormsArea() {
                   </label>
 
                   <label className="flex flex-col gap-[6px]">
-                    <span className="bp-body-medium text-[#14261d] text-[15px]">
+                    <span className="bp-body-medium text-[#14261d]">
                       School name
                     </span>
                     <input
@@ -293,7 +285,7 @@ function ContactFormsArea() {
 
                 {/* Course Picker Pills */}
                 <div className="flex flex-col gap-[8px]">
-                  <span className="bp-body-medium text-[#14261d] text-[15px]">
+                  <span className="bp-body-medium text-[#14261d]">
                     Course(s) your child might enjoy (optional)
                   </span>
                   <div className="flex flex-wrap gap-[8px]">
@@ -304,7 +296,7 @@ function ContactFormsArea() {
                           key={c.slug}
                           type="button"
                           onClick={() => toggleCourse(c.title)}
-                          className={`rounded-full px-[12px] py-[6px] border text-[13px] font-medium cursor-pointer transition-colors ${
+                          className={`rounded-full px-[12px] py-[6px] border text-note font-medium cursor-pointer transition-colors ${
                             active
                               ? "bg-secondary text-white border-secondary"
                               : "bg-[#f4f0e5] text-[#14261d] border-[rgba(20,38,29,0.14)] hover:border-[#14261d]"
@@ -376,7 +368,7 @@ function ContactFormsArea() {
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
                   <label className="flex flex-col gap-[6px]">
-                    <span className="bp-body-medium text-[#14261d] text-[15px]">
+                    <span className="bp-body-medium text-[#14261d]">
                       Name*
                     </span>
                     <input
@@ -390,7 +382,7 @@ function ContactFormsArea() {
                   </label>
 
                   <label className="flex flex-col gap-[6px]">
-                    <span className="bp-body-medium text-[#14261d] text-[15px]">
+                    <span className="bp-body-medium text-[#14261d]">
                       Mobile number*
                     </span>
                     <input
@@ -405,7 +397,7 @@ function ContactFormsArea() {
                 </div>
 
                 <label className="flex flex-col gap-[6px]">
-                  <span className="bp-body-medium text-[#14261d] text-[15px]">
+                  <span className="bp-body-medium text-[#14261d]">
                     Enquiry type*
                   </span>
                   <select
@@ -422,7 +414,7 @@ function ContactFormsArea() {
                 </label>
 
                 <label className="flex flex-col gap-[6px]">
-                  <span className="bp-body-medium text-[#14261d] text-[15px]">
+                  <span className="bp-body-medium text-[#14261d]">
                     Message
                   </span>
                   <textarea
@@ -500,7 +492,7 @@ export function ContactPageClient() {
                     />
                   </div>
                   <div className="flex flex-col gap-[2px]">
-                    <span className="bp-body text-[14px] text-[#45564b]">Email</span>
+                    <span className="bp-body text-base text-[#45564b]">Email</span>
                     <a
                       href={`mailto:${SITE_CONFIG.email}`}
                       className="bp-label-display text-[#14261d] hover:text-[#e8722c] transition-colors"
@@ -526,7 +518,7 @@ export function ContactPageClient() {
                     />
                   </div>
                   <div className="flex flex-col gap-[2px]">
-                    <span className="bp-body text-[14px] text-[#45564b]">
+                    <span className="bp-body text-base text-[#45564b]">
                       Phone &amp; WhatsApp
                     </span>
                     <a
@@ -546,10 +538,10 @@ export function ContactPageClient() {
                     key={office.label}
                     className="rounded-[16px] bg-white border border-[rgba(20,38,29,0.16)] p-[16px] flex flex-col gap-[4px]"
                   >
-                    <span className="text-[13px] font-semibold uppercase tracking-[0.06em] fp-gradient-text-readable">
+                    <span className="text-sm font-semibold uppercase tracking-[0.06em] fp-gradient-text-readable">
                       {office.label}
                     </span>
-                    <p className="bp-body text-[14px] text-[#14261d] m-0">
+                    <p className="bp-body text-base text-[#14261d] m-0">
                       {office.streetLines.join(", ")}
                     </p>
                   </div>

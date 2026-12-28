@@ -1,0 +1,139 @@
+.journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 32px;
+}
+
+.trail {
+  position: absolute;
+  width: 75%;
+  left: 12.5%;
+  top: 20px;
+  height: 100px;
+  fill: none;
+  stroke: var(--bp-sage-muted);
+  stroke-linecap: round;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.trail path {
+  vector-effect: non-scaling-stroke;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
+.stop > svg {
+  width: min(80%, 210px);
+  margin: auto;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-inline: 10px;
+  padding: 22px;
+  background: white;
+  border-radius: 8px 8px 22px 22px;
+  border-top: 7px solid;
+}
+
+.details h3 {
+  min-height: 2.8em;
+}
+
+.programme {
+  display: block;
+  margin-top: 0.3em;
+  font-size: clamp(18px, 1.55vw, 24px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  gap: 10px;
+  width: 100%;
+  padding-top: 14px;
+  border-top: 1px solid var(--bp-forest-20);
+  font-weight: 600;
+  font-size: var(--text-note);
+  line-height: 1.5;
+}
+
+@media (1024px <= width < 1536px) {
+  .journey { margin-inline: 28px; }
+  .details { padding: 16px; margin-inline: 6px; }
+}
+
+@media (width < 1024px) {
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trail { display: none; }
+  .stop > svg { width: 145px; }
+}
+
+@media (width < 700px) {
+  .journey { grid-template-columns: 1fr; }
+  .stop {
+    grid-template-rows: auto;
+    grid-row: auto;
+  }
+  .stop > svg {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+    width: min(28%, 112px);
+  }
+  .details {
+    margin: 0;
+    padding: 18px;
+  }
+  .details h3 {
+    min-height: clamp(36px, 10vw, 72px);
+  }
+  .details h3 > span:first-child {
+    white-space: nowrap;
+    font-size: clamp(18px, 5.6vw, 22px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey[data-visible="true"] .trail path {
+    stroke-dasharray: 1;
+    animation: draw 1.4s ease-out both;
+  }
+
+  .journey[data-visible="true"] .stop > svg {
+    animation: settle 420ms ease-out both;
+  }
+
+  .journey[data-visible="true"] .stop:nth-of-type(2) > svg { animation-delay: 240ms; }
+  .journey[data-visible="true"] .stop:nth-of-type(3) > svg { animation-delay: 480ms; }
+  .journey[data-visible="true"] .stop:nth-of-type(4) > svg { animation-delay: 720ms; }
+  .journey[data-visible="true"] .drive { animation: roll 550ms 1s ease-out both; }
+
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes settle {
+  from { transform: translateY(10px) rotate(-3deg); }
+  to { transform: none; }
+}
+
+@keyframes roll {
+  from { transform: translateX(-16px); }
+  to { transform: none; }
+}

@@ -47,13 +47,13 @@ export function SchoolsPageClient() {
                   foundations.
                 </p>
                 <div className="inline-flex flex-wrap items-center gap-[10px] rounded-full bg-white border border-[rgba(20,38,29,0.16)] px-[18px] py-[8px] w-fit">
-                  <span className="bp-body-medium text-[14px] text-[#14261d]">
+                  <span className="bp-body-medium text-note text-[#14261d]">
                     School Education
                   </span>
                   <span className="font-display font-bold text-[18px] fp-gradient-text leading-none">
                     +
                   </span>
-                  <span className="bp-body-medium text-[14px] text-[#14261d]">
+                  <span className="bp-body-medium text-note text-[#14261d]">
                     Future Education
                   </span>
                 </div>

@@ -101,7 +101,7 @@ export default function OpenGraphImage() {
             }}
           >
             School Education + Future Education across 15 Industry Foundations,
-            4-Stage Pathway, 3 Hands-On STEM Kits &amp; School Partnerships.
+            4 Learning Levels, 3 Hands-On STEM Kits &amp; School Partnerships.
           </div>
         </div>
 

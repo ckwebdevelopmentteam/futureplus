@@ -60,20 +60,20 @@ export function FounderMessageCarousel() {
           </div>
           <div className="min-w-0 sm:self-end">
             <h3 className="text-lg leading-tight font-bold">{founder.name}</h3>
-            <p className="mt-1 text-sm leading-snug text-[#625c6d]">{founder.role}</p>
+            <p className="mt-1 text-note leading-snug text-[#625c6d]">{founder.role}</p>
           </div>
-          <blockquote className="col-span-2 rounded-lg border-l-4 border-secondary bg-[#f7f2fc] p-3 text-[15px] leading-relaxed font-semibold text-secondary sm:col-span-1 sm:self-start">
+          <blockquote className="col-span-2 rounded-lg border-l-4 border-secondary bg-[#f7f2fc] p-3 text-base leading-relaxed font-semibold text-secondary sm:col-span-1 sm:self-start">
             “{founder.quoteHighlight}”
           </blockquote>
         </div>
-        <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-[#625c6d]">
+        <div className="mt-4 space-y-3 text-base leading-relaxed text-[#625c6d]">
           <p>{intro}</p>
           {remainingParagraphs.length > 0 && (
             <>
               <div id="founder-more-message" hidden={!expanded} className="space-y-3">
                 {remainingParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
-              <button type="button" aria-expanded={expanded} aria-controls="founder-more-message" onClick={() => setExpanded(!expanded)} className="min-h-9 rounded text-sm font-bold text-secondary underline decoration-secondary/40 underline-offset-4 hover:decoration-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+              <button type="button" aria-expanded={expanded} aria-controls="founder-more-message" onClick={() => setExpanded(!expanded)} className="min-h-9 rounded text-note font-bold text-secondary underline decoration-secondary/40 underline-offset-4 hover:decoration-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
                 {expanded ? "Read less" : "Read more"}
               </button>
             </>

@@ -75,7 +75,7 @@ export function FoundersMissionSection({
                         <h3 className="bp-card-title-lg text-[#14261d] m-0">
                           {founder.name}
                         </h3>
-                        <p className="bp-body text-[15px] text-[#45564b] m-0">
+                        <p className="bp-body text-base text-[#45564b] m-0">
                           {founder.role}
                         </p>
                       </div>

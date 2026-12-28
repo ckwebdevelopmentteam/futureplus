@@ -34,13 +34,13 @@ const ABOUT_COUNTERS = [
   },
   {
     value: "5–10",
-    label: "Built for school Classes 5–10",
+    label: "Built for school Classes 5–12",
     bg: "#cddd8b",
     accent: "#a0af64",
   },
   {
     value: "4",
-    label: "Progressive pathway stages",
+    label: "Learning Pathway Levels",
     bg: "#f0c9df",
     accent: "#be8fa9",
   },
@@ -282,16 +282,16 @@ export function AboutPageClient() {
                     {stage.step}
                   </div>
                   <div className="flex flex-col gap-[6px]">
-                    <span className="text-[12px] font-semibold uppercase tracking-[0.06em] fp-gradient-text-readable">
+                    <span className="text-sm font-semibold uppercase tracking-[0.06em] fp-gradient-text-readable">
                       {stage.eyebrow}
                     </span>
                     <h3 className="bp-card-title text-[#14261d] m-0">
                       {stage.title}
                     </h3>
-                    <p className="bp-body text-[15px] m-0" style={{ color: "#45564b" }}>
+                    <p className="bp-body text-base m-0" style={{ color: "#45564b" }}>
                       {stage.description}
                     </p>
-                    <p className="bp-body-medium m-0 mt-2 text-[14px] text-secondary">
+                    <p className="bp-body-medium m-0 mt-2 text-note text-secondary">
                       {stage.suffix.replace(/^— /, "")}
                     </p>
                   </div>
@@ -384,7 +384,7 @@ export function AboutPageClient() {
                     <span className="grid h-12 w-12 place-items-center rounded-[14px] text-[#14261d]" style={{ backgroundColor: accent.bg }}>
                       <MapPin size={23} aria-hidden="true" />
                     </span>
-                    <p className="m-0 mt-[16px] text-[13px] font-semibold uppercase tracking-[0.06em] text-secondary">{office.label}</p>
+                    <p className="m-0 mt-[16px] text-sm font-semibold uppercase tracking-[0.06em] text-secondary">{office.label}</p>
                     <h3 className="bp-card-title-lg m-0 mt-1">{office.city}</h3>
                     <address className="bp-body m-0 mt-[14px] flex-1 not-italic text-[#45564b]">
                       {office.streetLines.map((line) => (

@@ -45,10 +45,10 @@ function SchoolTile({ school }: { school: PartnerSchool }) {
     <div className="flex items-center gap-[14px] rounded-[16px] bg-white border border-[rgba(20,38,29,0.16)] px-[18px] py-[14px] shrink-0 min-w-[300px] shadow-xs">
       <SchoolLogoBadge school={school} size="sm" />
       <div className="flex flex-col text-left">
-        <span className="bp-body-medium text-[15px] text-[#14261d] leading-snug">
+        <span className="bp-body-medium text-[#14261d] leading-snug">
           {school.name}
         </span>
-        <span className="text-[13px] text-[#45564b]">{school.city}</span>
+        <span className="text-sm text-[#45564b]">{school.city}</span>
       </div>
     </div>
   );
@@ -138,7 +138,7 @@ export function PartnerSchoolsMarquee({
                     <h3 className="bp-card-title text-[#14261d] m-0 text-[18px] md:text-[20px]">
                       {s.name}
                     </h3>
-                    <p className="bp-body text-[14px] text-[#45564b] m-0">
+                    <p className="bp-body text-base text-[#45564b] m-0">
                       {s.city}
                     </p>
                   </div>

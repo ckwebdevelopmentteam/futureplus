@@ -89,7 +89,7 @@ export function CourseDetailClient({
 
               <AppearOnMount delay={0.34} y={30}>
                 <p
-                  className="bp-body m-0 max-w-[560px] text-[17px]"
+                  className="bp-body m-0 max-w-[560px] text-[17px] md:text-lg"
                   style={{ color: "#45564b" }}
                 >
                   {course.shortDescription} This Basic Foundation course
@@ -129,7 +129,7 @@ export function CourseDetailClient({
                     <span className="bp-label-display text-[#14261d] font-bold">
                       {st.value}
                     </span>
-                    <span className="text-[12px] md:text-[13px] text-[#14261d]">
+                    <span className="text-note text-[#14261d]">
                       {st.label}
                     </span>
                   </div>
@@ -177,7 +177,7 @@ export function CourseDetailClient({
 
                   <div className="flex flex-col gap-[12px] pt-[8px] border-t border-white/15">
                     <div>
-                      <span className="text-[12px] uppercase tracking-[0.06em] text-[#d6e59a] font-semibold">
+                      <span className="text-sm uppercase tracking-[0.06em] text-[#d6e59a] font-semibold">
                         India Scale
                       </span>
                       <p className="bp-body text-[#f4f0e5] m-0 mt-[2px]">
@@ -186,7 +186,7 @@ export function CourseDetailClient({
                     </div>
                     {course.worldFact && (
                       <div>
-                        <span className="text-[12px] uppercase tracking-[0.06em] text-[#d6e59a] font-semibold">
+                        <span className="text-sm uppercase tracking-[0.06em] text-[#d6e59a] font-semibold">
                           Global Scale
                         </span>
                         <p className="bp-body text-[#f4f0e5] m-0 mt-[2px]">
@@ -197,7 +197,7 @@ export function CourseDetailClient({
                   </div>
                 </div>
 
-                <div className="text-[13px] text-[#f4f0e5]/70">
+                <div className="text-note text-[#f4f0e5]/90">
                   <p className="m-0 font-medium text-[#f4f0e5]">
                     Source: {course.source}
                   </p>
@@ -243,7 +243,7 @@ export function CourseDetailClient({
                     borderColor: course.accentBorder,
                   }}
                 >
-                  <p className="bp-body text-[14px] text-[#14261d] m-0">
+                  <p className="bp-body text-base text-[#14261d] m-0">
                     <strong>Note from Future+ Foundery:</strong> This is an
                     introductory course for exploration. It does not make
                     students professionally qualified. The

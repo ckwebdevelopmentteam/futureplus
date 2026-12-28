@@ -92,7 +92,7 @@ export function CourseDirectorySection({
             className="flex flex-col lg:flex-row lg:items-end justify-between gap-[24px]"
           >
             <div className="flex flex-col gap-[12px] max-w-[760px]">
-              <span className="bp-body-medium fp-gradient-text-readable uppercase tracking-[0.06em] text-[13px]">
+              <span className="bp-body-medium fp-gradient-text-readable uppercase tracking-[0.06em] text-sm">
                 15 Industry Foundations
               </span>
               <h2 className="bp-h2 m-0 flex flex-wrap items-center gap-x-[12px] gap-y-1">
@@ -119,7 +119,7 @@ export function CourseDirectorySection({
             aria-label="Filter courses by category"
             value={selectedTrack}
             onChange={(event) => setSelectedTrack(event.target.value as TrackId | "all")}
-            className="min-h-11 w-full rounded-full border border-[#14261d]/20 bg-white px-[20px] text-[14px] text-[#14261d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary md:hidden"
+            className="min-h-11 w-full rounded-full border border-[#14261d]/20 bg-white px-[20px] text-base text-[#14261d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary md:hidden"
           >
             <option value="all">All 15 Courses</option>
             {COURSE_TRACKS.map((courseTrack) => (
@@ -142,7 +142,7 @@ export function CourseDirectorySection({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedTrack(track.id)}
-                  className={`fp-filter-chip relative isolate rounded-full min-h-11 px-[18px] py-[9px] border bp-body-medium text-[14px] md:text-[15px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${
+                  className={`fp-filter-chip relative isolate rounded-full min-h-11 px-[18px] py-[9px] border bp-body-medium text-base transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${
                     active
                       ? "text-white border-secondary"
                       : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
@@ -194,7 +194,7 @@ export function CourseDirectorySection({
           )}
         </div>
 
-        <p role="status" className="bp-body m-0 text-[14px]">
+        <p role="status" className="bp-body m-0 text-base">
           {hasMoreCourses
             ? `Showing ${displayedCourses.length} of ${filteredCourses.length} courses`
             : `${displayedCourses.length} ${displayedCourses.length === 1 ? "course" : "courses"}`}
@@ -291,7 +291,7 @@ export function CourseCard({ course }: { course: CourseItem }) {
         <Link
           href={{ pathname: "/contact", query: { type: "parent", course: course.title }, hash: "enquiry" }}
           aria-label={`Enquire about ${course.title}`}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-secondary px-4 text-sm font-semibold text-white transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-secondary px-4 text-note font-semibold text-white transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
         >
           Enquire about this course <ArrowRight size={15} aria-hidden="true" />
         </Link>

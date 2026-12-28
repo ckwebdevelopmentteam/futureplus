@@ -97,7 +97,7 @@ export function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="bp-body text-[15px] text-[#f4f0e5]/80 hover:text-[#e8722c] transition-colors duration-300"
+                        className="bp-body text-base text-[#f4f0e5]/80 hover:text-[#e8722c] transition-colors duration-300"
                       >
                         {link.label}
                       </Link>
@@ -114,12 +114,12 @@ export function Footer() {
           delay={0.35}
           className="flex flex-col gap-[20px] pt-[28px] border-t border-white/10"
         >
-          <p className="bp-body text-[14px] text-[#f4f0e5]/75 m-0 max-w-[1060px]">
+          <p className="bp-body text-note text-[#f4f0e5]/75 m-0 max-w-[1060px]">
             {SITE_CONFIG.footerDisclaimer}
           </p>
 
           <div className="flex flex-wrap items-center gap-x-[28px] gap-y-[10px]">
-            <p className="bp-body text-[15px] text-[#f4f0e5]/85 m-0">
+            <p className="bp-body text-base text-[#f4f0e5]/85 m-0">
               Write to us:{" "}
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
@@ -128,7 +128,7 @@ export function Footer() {
                 {SITE_CONFIG.email}
               </a>
             </p>
-            <p className="bp-body text-[15px] text-[#f4f0e5]/85 m-0">
+            <p className="bp-body text-base text-[#f4f0e5]/85 m-0">
               Call us:{" "}
               <a
                 href={SITE_CONFIG.phoneHref}
@@ -142,7 +142,7 @@ export function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-[22px] pt-[6px]">
             {OFFICES.map((office) => (
               <div key={office.label} className="flex flex-col gap-[6px]">
-                <p className="bp-body text-[14px] text-[#f4f0e5]/80 m-0 leading-[1.6]">
+                <p className="bp-body text-note text-[#f4f0e5]/80 m-0 leading-[1.6]">
                   <strong className="text-[#f4f0e5]">{office.label}:</strong>
                   <br />
                   {office.streetLines.map((line, i) => (
@@ -160,11 +160,11 @@ export function Footer() {
         {/* Copyright, credit, and policies */}
         <RevealOnScroll delay={0.42}>
           <div className="rounded-[24px] md:rounded-full bg-white px-[20px] md:px-[30px] py-[16px] flex flex-col md:flex-row items-center justify-between gap-[14px]">
-            <p className="bp-body text-[14px] text-slate-800 m-0 text-center md:text-left">
+            <p className="bp-body text-note text-slate-800 m-0 text-center md:text-left">
               © futureplusfoundery.com. All rights reserved.
             </p>
 
-            <p className="bp-body text-[14px] text-slate-800 m-0 text-center">
+            <p className="bp-body text-note text-slate-800 m-0 text-center">
               Designed and developed by{" "}
               <a
                 href="https://www.thynck.in/"
@@ -179,19 +179,19 @@ export function Footer() {
             <div className="flex flex-wrap items-center justify-center gap-[20px]">
               <Link
                 href="/terms"
-                className="bp-body text-[14px] text-slate-800 hover:text-secondary transition-colors"
+                className="bp-body text-note text-slate-800 hover:text-secondary transition-colors"
               >
                 Terms &amp; Conditions
               </Link>
               <Link
                 href="/privacy"
-                className="bp-body text-[14px] text-slate-800 hover:text-secondary transition-colors"
+                className="bp-body text-note text-slate-800 hover:text-secondary transition-colors"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/refund"
-                className="bp-body text-[14px] text-slate-800 hover:text-secondary transition-colors"
+                className="bp-body text-note text-slate-800 hover:text-secondary transition-colors"
               >
                 Cancellation &amp; Refund
               </Link>
