@@ -1,11 +1,8 @@
 "use client";
 
-import {
-  BASIC_FOUNDATION_PROGRAMME,
-  PARENTS_PILLARS,
-  SITE_ASSETS,
-} from "@/data/site-data";
+import { PARENTS_PILLARS, SITE_ASSETS } from "@/data/site-data";
 import { AppearOnMount, RevealOnScroll } from "@/components/motion/MotionPrimitives";
+import { BasicFoundation } from "@/components/sections/BasicFoundation";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FlipCardsSection } from "@/components/sections/FlipCardsSection";
@@ -122,48 +119,7 @@ export function ParentsPageClient() {
             ))}
           </div>
 
-          {/* Basic Foundation Box */}
-          <RevealOnScroll delay={0.3}>
-            <div
-              className="rounded-[24px] p-[28px] md:p-[44px] border border-[#be8fa9] grid grid-cols-1 lg:grid-cols-12 gap-[28px] items-center"
-              style={{
-                backgroundColor: "#f0c9df",
-                boxShadow: "4px 6px 0px 0px #be8fa9",
-              }}
-            >
-              <div className="lg:col-span-8 flex flex-col gap-[12px]">
-                <PillBadge text={BASIC_FOUNDATION_PROGRAMME.durationSub} className="text-balance" />
-                <h2 className="bp-card-title-lg text-[#14261d] m-0 text-[28px] md:text-[34px]">
-                  {BASIC_FOUNDATION_PROGRAMME.title}
-                </h2>
-                <p className="bp-body m-0 text-[#14261d]">
-                  Your child can choose any one of the 15 available foundation
-                  courses. If they discover a field they want to pursue further,
-                  they can consider Level 1 Foundation and the advanced learning
-                  pathway.
-                </p>
-                <div className="flex flex-wrap gap-[12px] pt-[6px]">
-                  <TactileButton href="/courses" variant="white">
-                    See all 15 courses
-                  </TactileButton>
-                  <TactileButton href="/contact?type=parent" variant="primary">
-                    Register Now
-                  </TactileButton>
-                </div>
-              </div>
-              <div className="lg:col-span-4 rounded-[18px] bg-white p-[24px] text-center flex flex-col gap-[6px]">
-                <span className="text-sm font-semibold uppercase tracking-[0.06em] text-[#45564b]">
-                  One course of your choice
-                </span>
-                <span className="font-display font-bold text-[42px] text-[#14261d]">
-                  {BASIC_FOUNDATION_PROGRAMME.durationLabel}
-                </span>
-                <span className="bp-body text-base text-[#45564b]">
-                  60 minutes per class · Live online
-                </span>
-              </div>
-            </div>
-          </RevealOnScroll>
+          <BasicFoundation courseLink={{ href: "/courses", label: "See all courses" }} />
         </div>
       </section>
 

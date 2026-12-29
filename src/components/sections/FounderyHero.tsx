@@ -2,9 +2,8 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { HighlightWord } from "@/components/ui/HighlightWord";
 import { SITE_CONFIG, courseDirectoryHref } from "@/data/site-data";
+import { HeroPhotoCarousel } from "./HeroPhotoCarousel";
 import styles from "./FounderyHero.module.css";
-
-const artwork = "/images/futureplus/hero";
 
 export function FounderyHero() {
   return (
@@ -34,29 +33,7 @@ export function FounderyHero() {
           </Link>
         </div>
 
-        <figure className={styles.artwork}>
-          <div className={styles.composition}>
-            <img
-              src={`${artwork}/satellite-workshop.webp`}
-              srcSet={`${artwork}/satellite-workshop-640.webp 640w, ${artwork}/satellite-workshop.webp 1120w`}
-              sizes="(min-width: 1300px) 540px, (min-width: 900px) 40vw, (min-width: 640px) 600px, 92vw"
-              width={1120}
-              height={840}
-              alt="A student and her teacher discussing a satellite design beside the model"
-              fetchPriority="high"
-              className={styles.photo}
-            />
-            <img
-              src={`${artwork}/satellite-sketch.webp`}
-              width={560}
-              height={420}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className={styles.detailPhoto}
-            />
-          </div>
-        </figure>
+        <HeroPhotoCarousel />
       </div>
     </section>
   );

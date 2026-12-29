@@ -2,26 +2,23 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type HTMLAttributes } from "react";
+import { motion, useInView } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   BriefcaseBusiness,
   ChevronDown,
   Clapperboard,
   Compass,
-  Pause,
   PencilRuler,
-  Play,
   Signpost,
   Sparkles,
   Telescope,
 } from "lucide-react";
 import {
-  BASIC_FOUNDATION_PROGRAMME,
   COURSE_DIRECTORY_ID,
-  COURSE_TRACKS,
-  COURSES,
   FUTURE_SCANNING,
   GENERAL_FAQS,
   SITE_ASSETS,
@@ -30,6 +27,7 @@ import { RevealOnScroll } from "@/components/motion/MotionPrimitives";
 import { HighlightWord } from "@/components/ui/HighlightWord";
 import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
+import { CourseCard, CourseGrid, CourseHelpCard, foundationCourses } from "@/components/sections/CourseGrid";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FlipCardsSection } from "@/components/sections/FlipCardsSection";
@@ -38,26 +36,10 @@ import { FoundersMissionSection } from "@/components/sections/FoundersMissionSec
 import { ParentsAndSchools } from "@/components/sections/ParentsAndSchools";
 import { PartnerSchoolsMarquee } from "@/components/sections/PartnerSchoolsMarquee";
 import { SchoolSpotlight } from "@/components/sections/SchoolSpotlight";
-import { LearningPathway } from "@/components/sections/LearningPathway";
+import { LearningPathwaySection } from "@/components/sections/BasicFoundation";
 import { StemKitsSection } from "@/components/sections/StemKitsSection";
 
-// Show one course from each track per row on wide screens.
-const coursesByTrack = COURSE_TRACKS.map((track) =>
-  COURSES.filter((course) => course.trackId === track.id),
-);
-const foundationCourses = Array.from(
-  { length: Math.max(...coursesByTrack.map((track) => track.length)) },
-  (_, index) => coursesByTrack.flatMap((track) => track.slice(index, index + 1)),
-).flat();
-
 const initialCourseCount = 8;
-
-const foundationColors = [
-  "#bcd7ec", "#f5ccb0", "#cddd8b", "#f0c9df",
-  "#ffe193", "#c6bdee", "#aee1d1", "#ffb9ae",
-  "#dcbcef", "#b7dfac", "#f7c4c9", "#a8dce9",
-  "#f7dcae", "#bfcdf4", "#d9e8ac",
-];
 
 const earlyBenefits = [
   {
@@ -65,8 +47,8 @@ const earlyBenefits = [
     title: "Explore possibilities",
     description: "Introduce children to fields beyond their regular subjects.",
     color: "bg-(--bp-section-blue) text-(--bp-forest)",
-    href: "/about",
-    link: "About Us",
+    href: "/courses",
+    link: "Explore Courses",
   },
   {
     icon: Compass,
@@ -110,7 +92,7 @@ const earlyBenefits = [
   },
 ];
 
-function useCarousel(count: number) {
+function useCarousel(count: number, intervalMs: number) {
   const track = useRef<HTMLUListElement>(null);
   const [first, setFirst] = useState(0);
   const [visible, setVisible] = useState(1);
@@ -144,19 +126,50 @@ function useCarousel(count: number) {
     }
   }, [count, first, visible]);
 
-  return { track, first, visible, move, count };
+  const inView = useInView(track);
+  const [paused, setPaused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const playing = inView && !paused && !interacting && !focused;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setPaused(preference.matches);
+    syncMotion();
+    preference.addEventListener("change", syncMotion);
+    return () => preference.removeEventListener("change", syncMotion);
+  }, []);
+
+  const advance = useEffectEvent(() => move(1));
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(advance, intervalMs);
+    return () => window.clearInterval(timer);
+  }, [playing, intervalMs]);
+
+  const trackProps: HTMLAttributes<HTMLUListElement> = {
+    onPointerEnter: () => setInteracting(true),
+    onPointerLeave: () => setInteracting(false),
+    onPointerCancel: () => setInteracting(false),
+    onFocus: () => setFocused(true),
+    onBlur: (event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+    },
+  };
+
+  return { track, trackProps, first, visible, move, count, playing };
 }
 
 const buttonClass = "grid size-11 cursor-pointer place-items-center rounded-full border border-secondary text-secondary hover:bg-secondary hover:text-white";
 
 function CarouselControls({
-  carousel, item, playing = false,
+  carousel, item,
 }: {
   carousel: ReturnType<typeof useCarousel>;
   item: string;
-  playing?: boolean;
 }) {
-  const { first, visible, count, move } = carousel;
+  const { first, visible, count, move, playing } = carousel;
   return (
     <>
       <button type="button" aria-label={`Previous ${item}`} className={buttonClass} onClick={() => move(-1)}>
@@ -173,48 +186,22 @@ function CarouselControls({
 }
 
 function EarlyBenefitsCarousel() {
-  const carousel = useCarousel(earlyBenefits.length);
-  const { track, move } = carousel;
-  const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const playing = !paused && !hovered && !focused;
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => setPaused(preference.matches);
-    syncMotion();
-    preference.addEventListener("change", syncMotion);
-    return () => preference.removeEventListener("change", syncMotion);
-  }, []);
-
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setTimeout(() => move(1), 2500);
-    return () => window.clearTimeout(timer);
-  }, [playing, move]);
+  const carousel = useCarousel(earlyBenefits.length, 5000);
 
   return (
-    <div role="group" aria-roledescription="carousel" aria-labelledby="early-title" className="mt-8 md:mt-12">
+    <div role="group" aria-roledescription="carousel" aria-labelledby="early-title">
       <ul
-        ref={track}
-        onPointerEnter={(event) => {
-          if (event.pointerType === "mouse") setHovered(true);
-        }}
-        onPointerLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-        }}
-        className="grid snap-x snap-mandatory auto-cols-[100%] grid-flow-col gap-4 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none] md:auto-cols-[calc((100%_-_1rem)/2)] lg:auto-cols-[calc((100%_-_3rem)/3)] lg:gap-6"
+        ref={carousel.track}
+        {...carousel.trackProps}
+        className="grid snap-x snap-mandatory auto-cols-[88%] grid-flow-col gap-4 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none] md:auto-cols-[calc((100%_-_1rem)/2)] xl:auto-cols-[calc((100%_-_1.5rem)/2)] xl:gap-6"
       >
         {earlyBenefits.map(({ icon: Icon, title, description, color, href, link }) => (
-          <li key={title} className={`flex snap-start flex-col items-start rounded-[24px] p-6 md:p-5 lg:p-7 xl:p-8 ${color}`}>
-            <span className="grid size-12 place-items-center rounded-full bg-white text-secondary">
-              <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
+          <li key={title} className={`flex min-h-72 snap-start flex-col items-start rounded-[24px] p-6 md:min-h-80 xl:p-8 ${color}`}>
+            <span className="grid size-14 place-items-center rounded-full bg-white text-secondary">
+              <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
             </span>
-            <h3 className="bp-card-title-lg mt-5 font-semibold text-balance text-inherit lg:mt-8">{title}</h3>
-            <p className="mt-3 mb-4 text-base leading-relaxed text-pretty lg:text-[17px]">
+            <h3 className="mt-6 font-display text-[clamp(1.625rem,2.3vw,2.25rem)] leading-[1.1] font-semibold tracking-[-0.045em] text-balance lg:mt-8">{title}</h3>
+            <p className="mt-3 mb-5 text-base leading-relaxed text-pretty xl:text-lg">
               {description}
             </p>
             <Link
@@ -227,15 +214,7 @@ function EarlyBenefitsCarousel() {
         ))}
       </ul>
       <div className="mt-6 flex items-center justify-center gap-5">
-        <button
-          type="button"
-          aria-label={paused ? "Play carousel" : "Pause carousel"}
-          className={buttonClass}
-          onClick={() => setPaused(!paused)}
-        >
-          {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
-        </button>
-        <CarouselControls carousel={carousel} item="benefit" playing={playing} />
+        <CarouselControls carousel={carousel} item="benefit" />
       </div>
     </div>
   );
@@ -251,7 +230,7 @@ const reelPosters = [
 ];
 
 function CreatorReels() {
-  const carousel = useCarousel(reelPosters.length);
+  const carousel = useCarousel(reelPosters.length, 2000);
 
   return (
     <section aria-labelledby="creator-title" className="bg-(--bp-cream) pb-20 md:pb-24 xl:pb-28">
@@ -266,6 +245,7 @@ function CreatorReels() {
         <div role="group" aria-roledescription="carousel" aria-labelledby="creator-title">
           <ul
             ref={carousel.track}
+            {...carousel.trackProps}
             className="mt-8 grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col gap-4 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none] sm:auto-cols-[calc((100%_-_1rem)/2)] md:auto-cols-[calc((100%_-_2rem)/3)] lg:auto-cols-[calc((100%_-_3rem)/4)]"
           >
             {reelPosters.map((poster, index) => (
@@ -308,21 +288,49 @@ export function HomePageClient() {
 
       <section id="why-start-early" aria-labelledby="early-title" className="bg-white py-14 md:py-20 xl:py-24">
         <div className="bp-container">
-          <div className="mx-auto max-w-[1240px] md:px-9 min-[1400px]:px-0">
-            <div className="flex flex-col items-center gap-4 text-center">
-              <h2 id="early-title" className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
-                <span>Why Start</span>
-                <HighlightWord>Early?</HighlightWord>
-              </h2>
-              <p className="bp-body max-w-[80ch] text-balance">
-                Starting in school gives children time to try different fields and
-                discover what they enjoy before choosing what to study. At Future+
-                Foundery, we help them explore through live classes and hands-on
-                projects, from writing a short video script to exploring how rockets lift off.
-              </p>
-            </div>
+          <div className="flex flex-col items-center gap-4 text-center">
+            <h2 id="early-title" className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
+              <span>Why Start</span>
+              <HighlightWord>Early?</HighlightWord>
+            </h2>
+            <p className="bp-body max-w-[80ch] text-balance">
+              Starting in school gives children time to try different fields and
+              discover what they enjoy before choosing what to study. At Future+
+              Foundery, we help them explore through live classes and hands-on
+              projects, from writing a short video script to exploring how rockets lift off.
+            </p>
+          </div>
 
-            <EarlyBenefitsCarousel />
+          <div className="mt-10 grid items-start gap-7 md:mt-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,16fr)] lg:gap-10 xl:mt-16 xl:gap-16">
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="fp-reveal flex flex-col items-start gap-4 lg:pt-3 xl:gap-5"
+            >
+              <p className="text-sm font-bold tracking-[0.12em] text-secondary uppercase">
+                Our Vision
+              </p>
+              <h3 className="font-display text-[clamp(2rem,3.1vw,3rem)] leading-[1.08] font-semibold tracking-[-0.055em] text-balance">
+                Why wait until college to discover what you love?
+              </h3>
+              <p className="bp-body max-w-[64ch] text-pretty">
+                We want every child to have the chance to follow a question that
+                interests them. In a live class, that could mean writing their first
+                video script or finding out how a rocket lifts off.
+              </p>
+              <Link
+                href="/about#about-story"
+                className="inline-flex min-h-11 items-center gap-2 font-semibold text-secondary underline underline-offset-4 hover:text-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                Our Story <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </motion.div>
+
+            <RevealOnScroll delay={0.5} y={12} className="min-w-0">
+              <EarlyBenefitsCarousel />
+            </RevealOnScroll>
           </div>
         </div>
       </section>
@@ -350,87 +358,13 @@ export function HomePageClient() {
             </p>
           </RevealOnScroll>
 
-          <div className="mt-10 grid gap-x-4 gap-y-6 sm:grid-cols-2 md:mt-[50px] md:gap-y-8 lg:grid-cols-3 xl:grid-cols-4">
-            {visibleCourses.map((course, index) => (
-              <Link
-                key={course.slug}
-                href={`/courses/${course.slug}`}
-                style={{ backgroundColor: foundationColors[index] ?? course.cardBg }}
-                className="group flex flex-col rounded-[20px] p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary md:p-5"
-              >
-                <div className="aspect-[87/60] overflow-hidden rounded-xl">
-                  <Image
-                    src={course.foundationImage}
-                    alt=""
-                    width={870}
-                    height={600}
-                    sizes="(min-width: 1280px) 300px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
-                  />
-                </div>
-                <h3 className="bp-card-title mt-4 mb-0 text-balance font-semibold group-hover:underline">
-                  {course.title}
-                </h3>
-                <p className="mt-2 mb-4 text-base leading-relaxed text-[#34453b]">
-                  {course.foundationCaption}
-                </p>
-                <p className="mt-auto text-note font-semibold text-[#402063]">
-                  {course.trackLabel}
-                </p>
-                <div className="@container mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-black/15 pt-3">
-                  <div className="flex-[1_1_9rem]">
-                    <p className="font-display text-[22px] leading-tight font-bold tracking-tight @min-[270px]:text-2xl">
-                      {course.bigStat}
-                    </p>
-                    <p className="mt-1 min-h-[2lh] text-note leading-normal text-pretty text-[#34453b]">
-                      {course.bigCaption}
-                    </p>
-                  </div>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-secondary bg-(--bp-cream) px-3 py-2.5 text-note leading-tight font-semibold text-[#402063] shadow-[0_3px_0_var(--bp-secondary)] transition-colors group-hover:bg-secondary group-hover:text-white group-focus-visible:bg-secondary group-focus-visible:text-white">
-                    View Course <ArrowRight size={14} className="hidden @min-[270px]:block" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-            {visibleCourses.length === foundationCourses.length && (
-              <Link
-                href="/contact?type=parent#enquiry"
-                className="group flex flex-col justify-center gap-6 overflow-hidden rounded-[20px] bg-secondary p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:justify-between lg:max-xl:col-span-full lg:max-xl:flex-row lg:max-xl:items-center lg:max-xl:gap-10"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 300 150"
-                  className="-ml-6 w-full max-w-[290px] lg:max-xl:w-[22%]"
-                  fill="none"
-                >
-                  <path
-                    d="M-5 122C65 159 135 75 94 64C51 52 76 165 189 87"
-                    stroke="#f4f0e5"
-                    strokeWidth="2.5"
-                    strokeDasharray="6 7"
-                    strokeLinecap="round"
-                  />
-                  <g stroke="#402063" strokeWidth="2.5" strokeLinejoin="round" className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">
-                    <path d="M181 71L188 96L271 21Z" fill="#bcd7ec" />
-                    <path d="M188 96L200 79L271 21Z" fill="#5488b2" />
-                    <path d="M145 55L181 71L271 21Z" fill="#faf7f3" />
-                    <path d="M200 79L231 104L271 21Z" fill="#faf7f3" />
-                  </g>
-                  <path d="M140 32L127 20M151 26L146 10M130 43L116 40" stroke="#ff9933" strokeWidth="4" strokeLinecap="round" />
-                </svg>
-                <div>
-                  <h3 className="font-display text-[clamp(2.25rem,3.2vw,3rem)] leading-[1.05] font-semibold tracking-[-0.05em] text-balance">
-                    Need help <span className="text-[#d8e896]">choosing?</span>
-                  </h3>
-                  <p className="mt-4 max-w-[46ch] text-base leading-relaxed">
-                    Tell us what your child enjoys. We’ll help you find a course that fits their interests.
-                  </p>
-                </div>
-                <span className="mb-1 inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-(--bp-cream) px-5 py-2.5 text-note font-semibold text-[#402063] shadow-[0_4px_0_#402063] transition-colors group-hover:bg-[#d8e896] group-focus-visible:bg-[#d8e896] lg:max-xl:self-center">
-                  Enquire Now <ArrowRight size={16} aria-hidden="true" />
-                </span>
-              </Link>
-            )}
+          <div className="mt-10 md:mt-[50px]">
+            <CourseGrid>
+              {visibleCourses.map((course) => (
+                <CourseCard key={course.slug} course={course} />
+              ))}
+              {showAllCourses && <CourseHelpCard />}
+            </CourseGrid>
           </div>
           {visibleCourses.length < foundationCourses.length && (
             <button
@@ -448,70 +382,7 @@ export function HomePageClient() {
       <FlipCardsSection />
 
       {/* 5. 4-LEVEL LEARNING PATHWAY + BASIC FOUNDATION PROGRAMME */}
-      <section
-        id="pathway"
-        className="w-full py-[80px] md:py-[100px] xl:py-[140px] bg-(--bp-cream)"
-      >
-        <div className="bp-container flex flex-col gap-[44px] md:gap-[60px]">
-          <LearningPathway />
-
-          {/* Basic Foundation Programme */}
-          <RevealOnScroll delay={0.35}>
-            <div
-              id="basic-foundation"
-              className="grid scroll-mt-10 items-center gap-8 rounded-[24px] border border-(--bp-pink-accent) bg-(--bp-pink) p-5 shadow-[4px_6px_0_var(--bp-pink-accent)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(21rem,34%)] xl:gap-14 xl:px-10"
-            >
-              <div className="flex min-w-0 flex-col gap-4 lg:gap-5">
-                <h3 className="bp-card-title-lg text-[26px] text-balance md:text-[34px]">
-                  {BASIC_FOUNDATION_PROGRAMME.title}{" "}
-                  <span className="fp-gradient-text-readable block">
-                    {BASIC_FOUNDATION_PROGRAMME.subtitle}
-                  </span>
-                </h3>
-                <p className="bp-body max-w-[74ch] text-(--bp-forest) text-pretty">
-                  {BASIC_FOUNDATION_PROGRAMME.description}
-                </p>
-                <ul className="grid gap-3 pt-1 sm:grid-cols-2">
-                  {BASIC_FOUNDATION_PROGRAMME.bullets.map((b) => (
-                    <li key={b} className="flex items-center gap-2">
-                      <img
-                        src={SITE_ASSETS.checkIcon}
-                        alt=""
-                        aria-hidden="true"
-                        className="w-[16px] h-[16px] shrink-0"
-                      />
-                      <span className="bp-body-medium text-[#14261d]">
-                        {b}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="relative rounded-[20px] border border-(--bp-pink-accent) bg-white px-3 pt-6 pb-6 text-center shadow-[0_4px_0_var(--bp-pink-accent)] sm:px-6">
-                <div aria-hidden="true" className="absolute inset-x-[16%] -top-3 flex justify-between">
-                  <span className="h-6 w-2.5 rounded-full bg-secondary" />
-                  <span className="h-6 w-2.5 rounded-full bg-secondary" />
-                </div>
-                <h4 className="bp-card-title-lg text-[30px] font-semibold">
-                  {BASIC_FOUNDATION_PROGRAMME.durationLabel}
-                </h4>
-                <dl className="my-5 grid grid-cols-3 divide-x divide-(--bp-forest-20) [overflow-wrap:anywhere]">
-                  {BASIC_FOUNDATION_PROGRAMME.scheduleDetails.map(({ value, label }) => (
-                    <div key={label} className="flex flex-col-reverse justify-end gap-1">
-                      <dt className="text-note text-(--bp-sage-muted)">{label}</dt>
-                      <dd className="bp-card-title font-semibold text-secondary">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <TactileButton href="/contact?type=parent" fullWidth>
-                  Register Now <ArrowRight className="ml-2 size-4" aria-hidden="true" />
-                </TactileButton>
-              </div>
-            </div>
-          </RevealOnScroll>
-        </div>
-      </section>
+      <LearningPathwaySection />
 
       {/* 6. 100% FREE FUTURE+ SCANNING (LIME GREEN — BrightPath OnlineSection layout) */}
       <section
@@ -593,11 +464,6 @@ export function HomePageClient() {
           </div>
         </div>
       </section>
-
-      {/* Homepage explorer hidden while Foundations shows the full catalogue.
-          To restore, re-import CourseDirectorySection and move COURSE_DIRECTORY_ID off Foundations.
-          <CourseDirectorySection bgColor="var(--bp-cream)" maxCourses={6} />
-      */}
 
       {/* 8. 3 HANDS-ON STEM KITS */}
       <StemKitsSection bgColor="var(--bp-stone)" />

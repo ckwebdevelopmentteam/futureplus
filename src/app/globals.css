@@ -143,6 +143,15 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .fp-highlight-underline {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 350ms ease-out var(--underline-delay, 400ms);
+  }
+
+  .fp-highlight-underline[data-visible="true"] {
+    clip-path: inset(0);
+  }
+
   .fp-page-enter { animation: fp-page-appear 300ms ease-out both; }
   .fp-nav-enter { animation: fp-page-appear 600ms ease-out both; }
   .fp-menu-link { animation: fp-menu-appear 400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -413,17 +422,14 @@ html:has(#stem-kit-enquiry[open]) {
   padding-top: 48px;
   perspective: 1000px;
   background: #e9defb;
-  color: #ab86df;
 }
 
 .fp-kit-stage[data-kit="plane"] {
   background: #d7edff;
-  color: #75b4e1;
 }
 
 .fp-kit-stage[data-kit="telescope"] {
   background: #fff0b9;
-  color: #dfa643;
 }
 
 .fp-kit-rotate[aria-pressed="true"] span {

@@ -17,19 +17,6 @@
     opacity: 0;
   }
 
-  /* Reveal the existing HighlightWord brush stroke after the arrows. */
-  .section h2 img:last-child {
-    transition: clip-path 350ms ease-out 400ms;
-  }
-
-  .section[data-visible="false"] h2 img:last-child {
-    clip-path: inset(0 100% 0 0);
-  }
-
-  .section[data-visible="true"] h2 img:last-child {
-    clip-path: inset(0);
-  }
-
   @media (min-width: 64rem) {
     .message {
       transition-delay: 250ms;
@@ -52,8 +39,8 @@
       stroke-dashoffset: 1;
     }
 
-    .section h2 img:last-child {
-      transition-delay: 850ms;
+    .section {
+      --underline-delay: 850ms;
     }
   }
 

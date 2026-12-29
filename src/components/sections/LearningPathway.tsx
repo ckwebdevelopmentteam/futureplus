@@ -1,11 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { useInView } from "framer-motion";
 import { PATHWAY_STAGES } from "@/data/site-data";
 import { HighlightWord } from "../ui/HighlightWord";
 import { PillBadge } from "../ui/PillBadge";
-import { TactileButton } from "../ui/TactileButton";
 import { RoboticsSketch } from "./RoboticsSketch";
 import styles from "./LearningPathway.module.css";
 
@@ -57,9 +57,12 @@ export function LearningPathway() {
                 </ul>
               )}
               {stage.ctaHref && (
-                <TactileButton href={stage.ctaHref} className="mt-2 self-center">
+                <Link
+                  href={stage.ctaHref}
+                  className="bp-body-medium mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-secondary bg-white px-4 py-3 text-secondary hover:bg-secondary-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary motion-safe:transition-colors"
+                >
                   {stage.ctaLabel}
-                </TactileButton>
+                </Link>
               )}
             </div>
           </article>
