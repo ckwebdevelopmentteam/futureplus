@@ -7,7 +7,6 @@ import {
   BASIC_FOUNDATION_PROGRAMME,
   FOUNDERS,
   OFFICES,
-  PATHWAY_STAGES,
   SITE_ASSETS,
   SITE_CONFIG,
   STEM_KITS,
@@ -17,6 +16,8 @@ import {
   AppearOnMount,
   RevealOnScroll,
 } from "@/components/motion/MotionPrimitives";
+import { StemKitPreview } from "@/components/sections/StemKitsSection";
+import { LearningPathway } from "@/components/sections/LearningPathway";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { FoundersMissionSection } from "@/components/sections/FoundersMissionSection";
 import { ArcTextMarquee } from "@/components/ui/ArcTextMarquee";
@@ -254,51 +255,9 @@ export function AboutPageClient() {
         </div>
       </section>
 
-      {/* 3. PROGRESSIVE LEARNING JOURNEY */}
-      <section
-        className="w-full py-[80px] md:py-[100px] xl:py-[130px]"
-        style={{ backgroundColor: "var(--bp-section-blue)" }}
-      >
-        <div className="bp-container flex flex-col gap-[40px] md:gap-[50px]">
-          <RevealOnScroll delay={0.18} className="text-center max-w-[820px] mx-auto">
-            <h2 className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[12px] gap-y-1">
-              <span>Progressive</span>
-              <HighlightWord>Pathway</HighlightWord>
-            </h2>
-          </RevealOnScroll>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-[24px]">
-            {PATHWAY_STAGES.map((stage, idx) => (
-              <RevealOnScroll key={stage.step} delay={0.22 + idx * 0.1}>
-                <div className="rounded-[20px] bg-white border border-[rgba(20,38,29,0.2)] p-[24px] flex flex-col gap-[18px] h-full">
-                  <div
-                    className="w-[46px] h-[46px] rounded-[10px] border flex items-center justify-center bp-body-medium text-[#14261d]"
-                    style={{
-                      backgroundColor: stage.badge.bg,
-                      borderColor: stage.badge.border,
-                      boxShadow: stage.badge.shadow,
-                    }}
-                  >
-                    {stage.step}
-                  </div>
-                  <div className="flex flex-col gap-[6px]">
-                    <span className="text-sm font-semibold uppercase tracking-[0.06em] fp-gradient-text-readable">
-                      {stage.eyebrow}
-                    </span>
-                    <h3 className="bp-card-title text-[#14261d] m-0">
-                      {stage.title}
-                    </h3>
-                    <p className="bp-body text-base m-0" style={{ color: "#45564b" }}>
-                      {stage.description}
-                    </p>
-                    <p className="bp-body-medium m-0 mt-2 text-note text-secondary">
-                      {stage.suffix.replace(/^— /, "")}
-                    </p>
-                  </div>
-                </div>
-              </RevealOnScroll>
-            ))}
-          </div>
+      <section id="pathway" className="w-full bg-(--bp-section-blue) py-20 md:py-24 xl:py-32">
+        <div className="bp-container">
+          <LearningPathway />
         </div>
       </section>
 
@@ -356,7 +315,7 @@ export function AboutPageClient() {
           </RevealOnScroll>
           {telescope && (
             <RevealOnScroll delay={0.12} className="flex justify-center">
-              <Image src={telescope.image} alt="Future+ Foundery DIY telescope kit packaging" width={640} height={495} className="h-auto w-full max-w-[490px] rounded-[20px] border border-[#5488b2] shadow-[5px_6px_0_#5488b2]" />
+              <StemKitPreview kit={telescope} />
             </RevealOnScroll>
           )}
         </div>

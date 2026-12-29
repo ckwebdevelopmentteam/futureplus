@@ -33,46 +33,13 @@ function KitSpine({ kit }: { kit: StemKitItem }) {
   );
 }
 
-function KitArtwork({ id }: { id: StemKitItem["id"] }) {
+export function StemKitPreview({ kit }: { kit: StemKitItem }) {
+  const [rotated, setRotated] = useState(false);
+
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 440 320"
-      preserveAspectRatio="none"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="pointer-events-none absolute inset-0 size-full"
-    >
-      {id === "rocket" && (
-        <>
-          <path strokeDasharray="5 9" d="M-8 294Q85 278 70 219T132 102" />
-          <path d="M74 100Q76 121 92 122Q76 125 74 144Q71 125 55 122Q72 120 74 100ZM368 185Q370 202 384 204Q370 206 368 222Q366 206 352 204Q366 202 368 185Z" />
-          <path d="M104 169v14m-7-7h14M329 87v19m-9-10h18M327 257v10m-5-5h10" />
-        </>
-      )}
-      {id === "plane" && (
-        <>
-          <path strokeDasharray="5 8" d="M-10 210C78 224 100 132 65 130S33 214 145 207L292 178Q352 172 379 93" />
-          <path d="M355 85L401 62L386 108L376 90Z M376 90L401 62" />
-          <path d="M22 100h31m-20-9h38M360 239h48m-20 10h35" />
-        </>
-      )}
-      {id === "telescope" && (
-        <>
-          <path d="M70 91a25 25 0 1 0 30 31A29 29 0 0 1 70 91Z" />
-          <path strokeDasharray="4 6" d="M-8 188L63 211L82 270L156 288M303 112L359 152L408 122L451 180" />
-          <path d="M359 131Q361 150 376 152Q361 154 359 173Q357 154 342 152Q357 150 359 131ZM365 241v18m-9-9h18M118 72v14m-7-7h14" />
-          <g fill="currentColor">
-            <circle cx="63" cy="211" r="4" />
-            <circle cx="82" cy="270" r="5" />
-            <circle cx="408" cy="122" r="4" />
-          </g>
-        </>
-      )}
-    </svg>
+    <div className="@container w-full max-w-[490px] overflow-hidden rounded-[26px] shadow-sm">
+      <KitBox3D kit={kit} rotated={rotated} onRotate={() => setRotated(!rotated)} />
+    </div>
   );
 }
 
@@ -93,7 +60,6 @@ function KitBox3D({ kit, rotated, onRotate }: {
       data-kit={kit.id}
       data-rotated={rotated}
     >
-      <KitArtwork id={kit.id} />
       <span className="absolute top-4 left-4 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-(--bp-forest)">
         Ages 10+
       </span>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { BASIC_FOUNDATION_PROGRAMME, CourseItem, GENERAL_FAQS, SITE_ASSETS, SITE_CONFIG, courseDirectoryHref } from "@/data/site-data";
 import { AppearOnMount, RevealOnScroll } from "@/components/motion/MotionPrimitives";
-import { CourseCard } from "@/components/sections/CourseDirectorySection";
+import { CourseCard } from "@/components/sections/CourseGrid";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { CourseIcon } from "@/components/ui/CourseIcon";
@@ -272,7 +272,7 @@ export function CourseDetailClient({
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[24px] gap-y-[38px]">
                 {relatedCourses.map((rc) => (
-                  <CourseCard key={rc.slug} course={rc} />
+                  <CourseCard key={rc.slug} course={rc} showEnquiry />
                 ))}
               </div>
             </div>

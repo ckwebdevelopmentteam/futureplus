@@ -12,9 +12,11 @@ const WAVE_SRC: Record<WaveVariant, string> = {
 export function WaveDivider({
   variant = "gray",
   className = "",
+  color,
 }: {
   variant?: WaveVariant;
   className?: string;
+  color?: string;
 }) {
   return (
     <div
@@ -23,11 +25,11 @@ export function WaveDivider({
     >
       <div
         className="absolute inset-x-0 bottom-0 h-[56px] md:h-[76px]"
-        style={{
-          backgroundImage: `url(${WAVE_SRC[variant]})`,
-          backgroundRepeat: "repeat-x",
-          backgroundPosition: "center top",
-          backgroundSize: "1920px auto",
+        style={color ? {
+          backgroundColor: color,
+          mask: `url(${WAVE_SRC[variant]}) center top / 1920px calc(100% + 2px) repeat-x`,
+        } : {
+          background: `url(${WAVE_SRC[variant]}) center top / 1920px auto repeat-x`,
         }}
       />
     </div>

@@ -2,20 +2,16 @@
 
 import { useId, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
 import {
-  BASIC_FOUNDATION_PROGRAMME,
   COURSE_DIRECTORY_ID,
   COURSE_TRACKS,
-  CourseItem,
-  COURSES,
   TrackId,
   courseDirectoryHref,
 } from "@/data/site-data";
+import { Search } from "lucide-react";
+import { CourseCard, CourseGrid, CourseHelpCard, foundationCourses } from "./CourseGrid";
 import { RevealOnScroll } from "../motion/MotionPrimitives";
 import { HighlightWord } from "../ui/HighlightWord";
-import { NotchedProjectCard } from "../ui/notched-project-card";
 import { TactileButton } from "../ui/TactileButton";
 
 interface CourseDirectorySectionProps {
@@ -50,13 +46,14 @@ export function CourseDirectorySection({
 
   const filteredCourses = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return COURSES.filter((c) => {
+    return foundationCourses.filter((c) => {
       const matchesTrack =
         selectedTrack === "all" || c.trackId === selectedTrack;
       if (!matchesTrack) return false;
       if (!q) return true;
       return (
         c.title.toLowerCase().includes(q) ||
+        c.foundationCaption.toLowerCase().includes(q) ||
         c.shortName.toLowerCase().includes(q) ||
         c.shortDescription.toLowerCase().includes(q) ||
         c.trackLabel.toLowerCase().includes(q) ||
@@ -228,14 +225,14 @@ export function CourseDirectorySection({
           </div>
         ) : (
           <div className="flex flex-col gap-[36px] md:gap-[44px]">
-            <div className="relative grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-[24px] lg:gap-x-[32px] gap-y-[44px]">
+            <CourseGrid>
               <AnimatePresence mode="popLayout">
                 {displayedCourses.map((course, index) => (
                   <motion.div
                     key={course.slug}
                     layout={reduceMotion ? false : "position"}
                     className="fp-reveal h-full min-w-0"
-                    initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.08 }}
                     exit={{
@@ -250,11 +247,12 @@ export function CourseDirectorySection({
                       layout: { type: "spring", stiffness: 320, damping: 34 },
                     }}
                   >
-                    <CourseCard course={course} />
+                    <CourseCard course={course} showEnquiry />
                   </motion.div>
                 ))}
               </AnimatePresence>
-            </div>
+              {displayedCourses.length === foundationCourses.length && <CourseHelpCard />}
+            </CourseGrid>
 
             {hasMoreCourses && (
               <div className="flex justify-center">
@@ -267,35 +265,5 @@ export function CourseDirectorySection({
         )}
       </div>
     </section>
-  );
-}
-
-export function CourseCard({ course }: { course: CourseItem }) {
-  const track = COURSE_TRACKS.find(({ id }) => id === course.trackId);
-
-  return (
-    <NotchedProjectCard
-      href={`/courses/${course.slug}`}
-      title={course.title}
-      description={course.shortDescription}
-      image={course.cardImage}
-      imageAlt={course.title}
-      imageClassName={course.cardImagePosition}
-      accent="#e8722c"
-      accentForeground="#ffffff"
-      tags={[
-        { label: BASIC_FOUNDATION_PROGRAMME.durationSub },
-        { label: course.trackLabel, backgroundColor: track?.cardBg, borderColor: track?.accentBorder },
-      ]}
-      actionSlot={
-        <Link
-          href={{ pathname: "/contact", query: { type: "parent", course: course.title }, hash: "enquiry" }}
-          aria-label={`Enquire about ${course.title}`}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-secondary px-4 text-note font-semibold text-white transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
-        >
-          Enquire about this course <ArrowRight size={15} aria-hidden="true" />
-        </Link>
-      }
-    />
   );
 }

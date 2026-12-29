@@ -413,17 +413,14 @@ html:has(#stem-kit-enquiry[open]) {
   padding-top: 48px;
   perspective: 1000px;
   background: #e9defb;
-  color: #ab86df;
 }
 
 .fp-kit-stage[data-kit="plane"] {
   background: #d7edff;
-  color: #75b4e1;
 }
 
 .fp-kit-stage[data-kit="telescope"] {
   background: #fff0b9;
-  color: #dfa643;
 }
 
 .fp-kit-rotate[aria-pressed="true"] span {

@@ -8,7 +8,8 @@ import {
   COURSE_TRACKS,
   type TrackId,
 } from "@/data/site-data";
-import { AppearOnMount, RevealOnScroll } from "@/components/motion/MotionPrimitives";
+import { AppearOnMount } from "@/components/motion/MotionPrimitives";
+import { LearningPathwaySection } from "@/components/sections/BasicFoundation";
 import { CourseDirectorySection } from "@/components/sections/CourseDirectorySection";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { StemKitsSection } from "@/components/sections/StemKitsSection";
@@ -93,7 +94,7 @@ export function CoursesPageClient() {
           </div>
         </div>
 
-        <WaveDivider variant="default" />
+        <WaveDivider variant="default" color={DIRECTORY_PROPS.bgColor} />
       </section>
 
       {/* 2. FILTERABLE & SEARCHABLE 15-COURSE GRID (SSG ready) */}
@@ -101,37 +102,12 @@ export function CoursesPageClient() {
         <FilteredCourseDirectory />
       </Suspense>
 
-      {/* 3. BASIC FOUNDATION SUMMARY STRIP */}
-      <section
-        id="pathway"
-        className="w-full py-[60px] md:py-[80px] bg-(--bp-stone)"
-      >
-        <div className="bp-container">
-          <RevealOnScroll delay={0.2}>
-            <div className="rounded-[24px] bg-[#f0c9df] border border-[#be8fa9] p-[24px] md:p-[40px] flex flex-col lg:flex-row lg:items-center justify-between gap-[24px]">
-              <div className="flex flex-col gap-[10px] max-w-[760px]">
-                <PillBadge text={BASIC_FOUNDATION_PROGRAMME.durationSub} className="text-balance" />
-                <h2 className="bp-card-title-lg text-[#14261d] m-0">
-                  {BASIC_FOUNDATION_PROGRAMME.title} — Start With Any One Course
-                </h2>
-                <p className="bp-body m-0 text-[#14261d]">
-                  {BASIC_FOUNDATION_PROGRAMME.description}
-                </p>
-              </div>
-              <div className="shrink-0">
-                <TactileButton href={`#${COURSE_DIRECTORY_ID}`} variant="primary">
-                  Choose Your First Course
-                </TactileButton>
-              </div>
-            </div>
-          </RevealOnScroll>
-        </div>
-      </section>
+      <LearningPathwaySection
+        courseLink={{ href: `#${COURSE_DIRECTORY_ID}`, label: "Choose Your First Course" }}
+      />
 
-      {/* 4. STEM KITS */}
-      <StemKitsSection bgColor="var(--bp-cream)" />
+      <StemKitsSection />
 
-      {/* 5. HOME CONVERSION CTA */}
       <CTABanner variant="home" />
     </>
   );
