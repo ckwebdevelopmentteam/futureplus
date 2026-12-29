@@ -944,11 +944,8 @@ export const STEM_KITS: StemKitItem[] = [
   {
     id: "rocket",
     title: "Rocket Launcher",
-    subtitle: "Build your rocket and test how far it flies.",
-    highlights: [
-      "Dynamic Launcher Included",
-      "Sustainable material",
-    ],
+    subtitle: "Build a rocket and test how far it flies.",
+    highlights: ["Launcher included", "Sustainable material"],
     image: "/images/futureplus/stem_front_rocket.jpg",
     topImage: "/images/futureplus/stem_top_rocket.jpg",
     spineBg: "#064093",
@@ -959,11 +956,8 @@ export const STEM_KITS: StemKitItem[] = [
   {
     id: "plane",
     title: "Hydraulic Plane Launcher",
-    subtitle: "Build a model plane and launch it with hydraulics.",
-    highlights: [
-      "Fly Planes with Hydraulic Power",
-      "Sustainable material",
-    ],
+    subtitle: "Build a model plane and use water pressure to launch it.",
+    highlights: ["Hydraulic launcher", "Sustainable material"],
     image: "/images/futureplus/stem_front_plane.jpg",
     topImage: "/images/futureplus/stem_top_plane.jpg",
     spineBg: "#064dab",
@@ -974,12 +968,8 @@ export const STEM_KITS: StemKitItem[] = [
   {
     id: "telescope",
     title: "Telescope",
-    subtitle: "Build a telescope to see distant objects up close.",
-    highlights: [
-      "Up to 8× zoom",
-      "Measure height & distance",
-      "Simple DIY, easy steps",
-    ],
+    subtitle: "Build a telescope and bring distant objects into focus.",
+    highlights: ["Up to 8× zoom", "Measure height and distance"],
     image: "/images/futureplus/stem_front_scope.jpg",
     topImage: "/images/futureplus/stem_top_scope.jpg",
     spineBg: "#0f68c2",

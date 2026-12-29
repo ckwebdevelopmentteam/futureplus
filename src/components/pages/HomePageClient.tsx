@@ -8,6 +8,7 @@ import {
   ArrowRight,
   BriefcaseBusiness,
   ChevronDown,
+  Clapperboard,
   Compass,
   Pause,
   PencilRuler,
@@ -34,6 +35,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { FlipCardsSection } from "@/components/sections/FlipCardsSection";
 import { FounderyHero } from "@/components/sections/FounderyHero";
 import { FoundersMissionSection } from "@/components/sections/FoundersMissionSection";
+import { ParentsAndSchools } from "@/components/sections/ParentsAndSchools";
 import { PartnerSchoolsMarquee } from "@/components/sections/PartnerSchoolsMarquee";
 import { SchoolSpotlight } from "@/components/sections/SchoolSpotlight";
 import { LearningPathway } from "@/components/sections/LearningPathway";
@@ -108,23 +110,10 @@ const earlyBenefits = [
   },
 ];
 
-function EarlyBenefitsCarousel() {
+function useCarousel(count: number) {
   const track = useRef<HTMLUListElement>(null);
   const [first, setFirst] = useState(0);
   const [visible, setVisible] = useState(1);
-  const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const playing = !paused && !hovered && !focused;
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => setPaused(preference.matches);
-    syncMotion();
-    preference.addEventListener("change", syncMotion);
-    return () => preference.removeEventListener("change", syncMotion);
-  }, []);
-
   useEffect(() => {
     const list = track.current;
     if (!list) return;
@@ -148,20 +137,62 @@ function EarlyBenefitsCarousel() {
   const move = useCallback((direction: number) => {
     const list = track.current;
     if (!list) return;
-    const positions = earlyBenefits.length - visible + 1;
+    const positions = count - visible + 1;
     const target = list.children[(first + direction + positions) % positions];
     if (target) {
       list.scrollBy({ left: target.getBoundingClientRect().left - list.getBoundingClientRect().left });
     }
-  }, [first, visible]);
+  }, [count, first, visible]);
+
+  return { track, first, visible, move, count };
+}
+
+const buttonClass = "grid size-11 cursor-pointer place-items-center rounded-full border border-secondary text-secondary hover:bg-secondary hover:text-white";
+
+function CarouselControls({
+  carousel, item, playing = false,
+}: {
+  carousel: ReturnType<typeof useCarousel>;
+  item: string;
+  playing?: boolean;
+}) {
+  const { first, visible, count, move } = carousel;
+  return (
+    <>
+      <button type="button" aria-label={`Previous ${item}`} className={buttonClass} onClick={() => move(-1)}>
+        <ArrowLeft size={20} aria-hidden="true" />
+      </button>
+      <span aria-live={playing ? "off" : "polite"} aria-atomic="true" className="text-sm font-semibold tabular-nums">
+        {first + 1}{visible > 1 && `–${first + visible}`} of {count}
+      </span>
+      <button type="button" aria-label={`Next ${item}`} className={buttonClass} onClick={() => move(1)}>
+        <ArrowRight size={20} aria-hidden="true" />
+      </button>
+    </>
+  );
+}
+
+function EarlyBenefitsCarousel() {
+  const carousel = useCarousel(earlyBenefits.length);
+  const { track, move } = carousel;
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const playing = !paused && !hovered && !focused;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setPaused(preference.matches);
+    syncMotion();
+    preference.addEventListener("change", syncMotion);
+    return () => preference.removeEventListener("change", syncMotion);
+  }, []);
 
   useEffect(() => {
     if (!playing) return;
     const timer = window.setTimeout(() => move(1), 2500);
     return () => window.clearTimeout(timer);
   }, [playing, move]);
-
-  const buttonClass = "grid size-11 cursor-pointer place-items-center rounded-full border border-secondary text-secondary hover:bg-secondary hover:text-white";
 
   return (
     <div role="group" aria-roledescription="carousel" aria-labelledby="early-title" className="mt-8 md:mt-12">
@@ -204,17 +235,64 @@ function EarlyBenefitsCarousel() {
         >
           {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
         </button>
-        <button type="button" aria-label="Previous benefit" className={buttonClass} onClick={() => move(-1)}>
-          <ArrowLeft size={20} aria-hidden="true" />
-        </button>
-        <span aria-live={playing ? "off" : "polite"} aria-atomic="true" className="text-sm font-semibold tabular-nums">
-          {first + 1}{visible > 1 && `–${first + visible}`} of {earlyBenefits.length}
-        </span>
-        <button type="button" aria-label="Next benefit" className={buttonClass} onClick={() => move(1)}>
-          <ArrowRight size={20} aria-hidden="true" />
-        </button>
+        <CarouselControls carousel={carousel} item="benefit" playing={playing} />
       </div>
     </div>
+  );
+}
+
+const reelPosters = [
+  SITE_ASSETS.heroCenter,
+  SITE_ASSETS.heroRight,
+  "/images/futureplus/hero/satellite-workshop.webp",
+  SITE_ASSETS.heroLeft,
+  "/images/futureplus/pathway_students.jpg",
+  "/images/futureplus/early_duo.jpg",
+];
+
+function CreatorReels() {
+  const carousel = useCarousel(reelPosters.length);
+
+  return (
+    <section aria-labelledby="creator-title" className="bg-(--bp-cream) pb-20 md:pb-24 xl:pb-28">
+      <div className="bp-container">
+        <RevealOnScroll className="text-center">
+          <h2 id="creator-title" className="bp-h2">
+            What Creators <HighlightWord compact>Say</HighlightWord>
+          </h2>
+          <p className="bp-body mt-2">Hear what creators think about exploring careers early with Future+.</p>
+        </RevealOnScroll>
+
+        <div role="group" aria-roledescription="carousel" aria-labelledby="creator-title">
+          <ul
+            ref={carousel.track}
+            className="mt-8 grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col gap-4 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none] sm:auto-cols-[calc((100%_-_1rem)/2)] md:auto-cols-[calc((100%_-_2rem)/3)] lg:auto-cols-[calc((100%_-_3rem)/4)]"
+          >
+            {reelPosters.map((poster, index) => (
+              <li key={poster} className="snap-start">
+                <RevealOnScroll
+                  delay={index * 0.25}
+                  className="relative flex aspect-45/64 items-end overflow-hidden rounded-[24px] bg-(--bp-stone) p-5 text-white"
+                >
+                  <Image src={poster} fill alt="" className="object-cover" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/85 via-transparent to-transparent" />
+                  <div className="relative flex items-center gap-3">
+                    <Clapperboard aria-hidden="true" size={28} />
+                    <div>
+                      <h3 className="font-display text-xl font-semibold">Reel 0{index + 1}</h3>
+                      <p className="text-sm">Coming soon</p>
+                    </div>
+                  </div>
+                </RevealOnScroll>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex items-center justify-center gap-5">
+            <CarouselControls carousel={carousel} item="reel" />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -524,103 +602,18 @@ export function HomePageClient() {
       {/* 8. 3 HANDS-ON STEM KITS */}
       <StemKitsSection bgColor="var(--bp-stone)" />
 
-      {/* 9. PARENTS & PRINCIPALS SPLIT + PARTNER SCHOOLS */}
-      <section className="w-full py-[80px] md:py-[100px] xl:py-[130px] bg-(--bp-cream)">
-        <div className="bp-container flex flex-col gap-[36px] md:gap-[48px]">
-          <RevealOnScroll
-            delay={0.15}
-            className="flex flex-col items-center text-center gap-[12px] max-w-[780px] mx-auto"
-          >
-            <PillBadge text="Parents and Schools. Together for Every Child." bg="#ffffff" />
-            <h2 className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
-              <span>Built</span>
-              <span>for</span>
-              <span>Families</span>
-              <span>&amp;</span>
-              <HighlightWord>Principals</HighlightWord>
-            </h2>
-          </RevealOnScroll>
+      <ParentsAndSchools />
+      <CreatorReels />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] md:gap-[30px]">
-            {/* Parents Card */}
-            <RevealOnScroll delay={0.25}>
-              <div
-                className="rounded-[24px] p-[28px] md:p-[40px] border border-[#5488b2] flex flex-col justify-between gap-[24px] h-full"
-                style={{
-                  backgroundColor: "#bcd7ec",
-                  boxShadow: "4px 6px 0px 0px #5488b2",
-                }}
-              >
-                <div className="flex flex-col gap-[14px]">
-                  <PillBadge text="For Parents" bg="#ffffff" />
-                  <h3 className="bp-card-title-lg text-[#14261d] m-0 text-[28px] md:text-[34px]">
-                    Don&apos;t Let School Marks Define Your Child&apos;s Future.
-                  </h3>
-                  <p className="bp-body m-0 text-[#14261d]">
-                    Your child can help begin discovering possibilities now — from
-                    AI and Space to Aviation, Languages and Business.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-[12px]">
-                  <TactileButton href="/contact?type=parent" variant="primary">
-                    Enrol Your Child
-                  </TactileButton>
-                  <TactileButton href="/parents" variant="white">
-                    Explore for Parents
-                  </TactileButton>
-                </div>
-              </div>
-            </RevealOnScroll>
-
-            {/* Principals / Schools Card */}
-            <RevealOnScroll delay={0.35}>
-              <div
-                className="rounded-[24px] p-[28px] md:p-[40px] border border-secondary-edge flex flex-col justify-between gap-[24px] h-full text-[#f4f0e5]"
-                style={{
-                  backgroundColor: "var(--bp-secondary)",
-                  boxShadow: "4px 6px 0px 0px var(--bp-secondary-edge)",
-                }}
-              >
-                <div className="flex flex-col gap-[14px]">
-                  <PillBadge text="For School Principals" bg="#cddd8b" />
-                  <h3 className="bp-card-title-lg text-[#f4f0e5] m-0 text-[28px] md:text-[34px]">
-                    Your Responsibility Is Bigger Than Today’s Education.
-                  </h3>
-                  <p
-                    className="bp-body m-0"
-                    style={{ color: "rgba(244, 240, 229, 0.86)" }}
-                  >
-                    School Education + Future Education, inside your own school
-                    community.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-[12px]">
-                  <TactileButton href="/schools" variant="white">
-                    School Partnerships
-                  </TactileButton>
-                  <Link
-                    href="/integrated"
-                    className="bp-body-medium inline-flex min-h-11 items-center px-2 text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
-                  >
-                    Integrated Schools
-                  </Link>
-                </div>
-              </div>
-            </RevealOnScroll>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. KERALA PARTNER SCHOOLS MARQUEE */}
       <PartnerSchoolsMarquee mode="marquee" bgColor="var(--bp-stone)" />
 
-      {/* 11. FOUNDERS & NATIONAL MISSION */}
+      {/* 12. FOUNDERS & NATIONAL MISSION */}
       <FoundersMissionSection bgColor="var(--bp-cream)" />
 
-      {/* 12. FAQS */}
+      {/* 13. FAQS */}
       <FaqSection items={GENERAL_FAQS} />
 
-      {/* 13. FINAL PEACH CTA */}
+      {/* 14. FINAL PEACH CTA */}
       <CTABanner variant="home" />
     </>
   );
