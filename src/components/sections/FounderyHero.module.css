@@ -113,27 +113,83 @@
 
 .artwork {
   min-width: 0;
-  width: min(100%, 38rem);
+  width: min(100%, 39rem);
   margin: 0;
+  justify-self: center;
+  padding: 0.625rem 0.625rem 0 0;
 }
 
 .composition {
   position: relative;
   isolation: isolate;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.4rem 1.4rem 3rem 1.4rem;
+  touch-action: pan-y pinch-zoom;
+}
+
+.composition::before {
+  position: absolute;
+  z-index: -1;
+  inset: -0.625rem -0.625rem 0.625rem 0.625rem;
+  border-radius: inherit;
+  background: #eae0f4;
+  content: "";
 }
 
 .photo {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 1.25rem;
-  background: var(--bp-secondary-soft);
+  height: 100%;
+  border-radius: inherit;
   object-fit: cover;
-  object-position: center;
+  opacity: 0;
 }
 
-.detailPhoto {
-  display: none;
+.photo[aria-hidden="false"] {
+  opacity: 1;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.dots button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dots button:focus-visible {
+  outline: 2px solid var(--bp-secondary);
+}
+
+.dots button::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+  background: #b9a3d3;
+}
+
+.dots button[aria-current]::before {
+  width: 30px;
+  background: var(--bp-secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo {
+    transition: opacity 400ms ease-in-out;
+  }
+
+  .dots button::before {
+    transition: width 250ms ease, background-color 250ms ease;
+  }
 }
 
 @media (max-width: 359px) {
@@ -172,40 +228,15 @@
   }
 
   .artwork {
-    width: min(calc(100% - 2.75rem), 35rem);
-    justify-self: center;
-    padding: 0.75rem 0.75rem 0 1.5rem;
+    padding: 1rem 1rem 0 0;
   }
 
   .composition {
-    padding-bottom: 2.5rem;
-    padding-left: 1.35rem;
+    aspect-ratio: 6 / 5;
+    border-radius: 2rem 2rem 5rem 2rem;
   }
 
   .composition::before {
-    position: absolute;
-    z-index: -1;
-    inset: -0.75rem -0.75rem 1.75rem 2.1rem;
-    border-radius: 2rem 2rem 5rem 2rem;
-    background: #eae0f4;
-    content: "";
-  }
-
-  .photo {
-    aspect-ratio: 10 / 9;
-    border-radius: 2rem 2rem 5rem 2rem;
-    object-position: 58% center;
-  }
-
-  .detailPhoto {
-    position: absolute;
-    inset: auto auto 0 -0.75rem;
-    display: block;
-    width: 42%;
-    aspect-ratio: 4 / 3;
-    border: 0.4rem solid var(--bp-cream-light);
-    border-radius: 1.45rem;
-    box-shadow: 0 10px 30px #321e4824;
-    object-fit: cover;
+    inset: -1rem -1rem 1rem 1rem;
   }
 }

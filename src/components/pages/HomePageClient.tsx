@@ -3,10 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type HTMLAttributes } from "react";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   BriefcaseBusiness,
   ChevronDown,
   Clapperboard,
@@ -46,8 +47,8 @@ const earlyBenefits = [
     title: "Explore possibilities",
     description: "Introduce children to fields beyond their regular subjects.",
     color: "bg-(--bp-section-blue) text-(--bp-forest)",
-    href: "/about",
-    link: "About Us",
+    href: "/courses",
+    link: "Explore Courses",
   },
   {
     icon: Compass,
@@ -185,22 +186,22 @@ function CarouselControls({
 }
 
 function EarlyBenefitsCarousel() {
-  const carousel = useCarousel(earlyBenefits.length, 2500);
+  const carousel = useCarousel(earlyBenefits.length, 5000);
 
   return (
-    <div role="group" aria-roledescription="carousel" aria-labelledby="early-title" className="mt-8 md:mt-12">
+    <div role="group" aria-roledescription="carousel" aria-labelledby="early-title">
       <ul
         ref={carousel.track}
         {...carousel.trackProps}
-        className="grid snap-x snap-mandatory auto-cols-[100%] grid-flow-col gap-4 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none] md:auto-cols-[calc((100%_-_1rem)/2)] lg:auto-cols-[calc((100%_-_3rem)/3)] lg:gap-6"
+        className="grid snap-x snap-mandatory auto-cols-[88%] grid-flow-col gap-4 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none] md:auto-cols-[calc((100%_-_1rem)/2)] xl:auto-cols-[calc((100%_-_1.5rem)/2)] xl:gap-6"
       >
         {earlyBenefits.map(({ icon: Icon, title, description, color, href, link }) => (
-          <li key={title} className={`flex snap-start flex-col items-start rounded-[24px] p-6 md:p-5 lg:p-7 xl:p-8 ${color}`}>
-            <span className="grid size-12 place-items-center rounded-full bg-white text-secondary">
-              <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
+          <li key={title} className={`flex min-h-72 snap-start flex-col items-start rounded-[24px] p-6 md:min-h-80 xl:p-8 ${color}`}>
+            <span className="grid size-14 place-items-center rounded-full bg-white text-secondary">
+              <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
             </span>
-            <h3 className="bp-card-title-lg mt-5 font-semibold text-balance text-inherit lg:mt-8">{title}</h3>
-            <p className="mt-3 mb-4 text-base leading-relaxed text-pretty lg:text-[17px]">
+            <h3 className="mt-6 font-display text-[clamp(1.625rem,2.3vw,2.25rem)] leading-[1.1] font-semibold tracking-[-0.045em] text-balance lg:mt-8">{title}</h3>
+            <p className="mt-3 mb-5 text-base leading-relaxed text-pretty xl:text-lg">
               {description}
             </p>
             <Link
@@ -287,21 +288,49 @@ export function HomePageClient() {
 
       <section id="why-start-early" aria-labelledby="early-title" className="bg-white py-14 md:py-20 xl:py-24">
         <div className="bp-container">
-          <div className="mx-auto max-w-[1240px] md:px-9 min-[1400px]:px-0">
-            <div className="flex flex-col items-center gap-4 text-center">
-              <h2 id="early-title" className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
-                <span>Why Start</span>
-                <HighlightWord>Early?</HighlightWord>
-              </h2>
-              <p className="bp-body max-w-[80ch] text-balance">
-                Starting in school gives children time to try different fields and
-                discover what they enjoy before choosing what to study. At Future+
-                Foundery, we help them explore through live classes and hands-on
-                projects, from writing a short video script to exploring how rockets lift off.
-              </p>
-            </div>
+          <div className="flex flex-col items-center gap-4 text-center">
+            <h2 id="early-title" className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
+              <span>Why Start</span>
+              <HighlightWord>Early?</HighlightWord>
+            </h2>
+            <p className="bp-body max-w-[80ch] text-balance">
+              Starting in school gives children time to try different fields and
+              discover what they enjoy before choosing what to study. At Future+
+              Foundery, we help them explore through live classes and hands-on
+              projects, from writing a short video script to exploring how rockets lift off.
+            </p>
+          </div>
 
-            <EarlyBenefitsCarousel />
+          <div className="mt-10 grid items-start gap-7 md:mt-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,16fr)] lg:gap-10 xl:mt-16 xl:gap-16">
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="fp-reveal flex flex-col items-start gap-4 lg:pt-3 xl:gap-5"
+            >
+              <p className="text-sm font-bold tracking-[0.12em] text-secondary uppercase">
+                Our Vision
+              </p>
+              <h3 className="font-display text-[clamp(2rem,3.1vw,3rem)] leading-[1.08] font-semibold tracking-[-0.055em] text-balance">
+                Why wait until college to discover what you love?
+              </h3>
+              <p className="bp-body max-w-[64ch] text-pretty">
+                We want every child to have the chance to follow a question that
+                interests them. In a live class, that could mean writing their first
+                video script or finding out how a rocket lifts off.
+              </p>
+              <Link
+                href="/about#about-story"
+                className="inline-flex min-h-11 items-center gap-2 font-semibold text-secondary underline underline-offset-4 hover:text-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                Our Story <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </motion.div>
+
+            <RevealOnScroll delay={0.5} y={12} className="min-w-0">
+              <EarlyBenefitsCarousel />
+            </RevealOnScroll>
           </div>
         </div>
       </section>
