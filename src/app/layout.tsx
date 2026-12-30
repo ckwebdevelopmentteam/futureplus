@@ -3,7 +3,7 @@ import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteFrame } from "@/components/layout/SiteFrame";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { OFFICES, SITE_CONFIG } from "@/data/site-data";
+import { OFFICES, SITE_ASSETS, SITE_CONFIG } from "@/data/site-data";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -46,6 +46,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
+    images: [{ url: SITE_ASSETS.logoOfficial, width: 1080, height: 1080, alt: SITE_CONFIG.name }],
     type: "website",
     locale: "en_IN",
     url: SITE_CONFIG.canonicalBase,
@@ -55,7 +56,8 @@ export const metadata: Metadata = {
       "School Education + Future Education. Explore 15 industry foundations, 3 DIY STEM kits, and book a 100% FREE Future+ Scanning session.",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
+    images: [SITE_ASSETS.logoOfficial],
     title: `${SITE_CONFIG.name} | Classes 5–10 Foundation Courses`,
     description:
       "Start Early. Discover More. Build India's Future. Live online foundation classes across 15 emerging fields.",
@@ -67,6 +69,7 @@ const ORGANIZATION_SCHEMA = {
   "@type": "EducationalOrganization",
   name: SITE_CONFIG.name,
   url: `${SITE_CONFIG.canonicalBase}/`,
+  logo: new URL(SITE_ASSETS.logoOfficial, SITE_CONFIG.canonicalBase).href,
   email: SITE_CONFIG.email,
   telephone: SITE_CONFIG.phoneDisplay,
   slogan: SITE_CONFIG.tagline,

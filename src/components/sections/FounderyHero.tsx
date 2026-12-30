@@ -15,6 +15,11 @@ export function FounderyHero() {
             School Education Is Important. But Is It Enough for Your Child’s{" "}
             <span className={styles.titleAccent}>Future <HighlightWord>Success?</HighlightWord></span>
           </h1>
+        </div>
+
+        <HeroPhotoCarousel />
+
+        <div className={styles.details}>
           <p className={styles.description}>
             Future+ Foundery offers 15 live online courses for your child to
             try, from AI and space to business and aviation. Hands‑on projects
@@ -32,8 +37,6 @@ export function FounderyHero() {
             Partner With Us <ArrowRight aria-hidden="true" size={15} />
           </Link>
         </div>
-
-        <HeroPhotoCarousel />
       </div>
     </section>
   );

@@ -186,7 +186,7 @@ function CarouselControls({
 }
 
 function EarlyBenefitsCarousel() {
-  const carousel = useCarousel(earlyBenefits.length, 5000);
+  const carousel = useCarousel(earlyBenefits.length, 2000);
 
   return (
     <div role="group" aria-roledescription="carousel" aria-labelledby="early-title">
@@ -219,6 +219,8 @@ function EarlyBenefitsCarousel() {
     </div>
   );
 }
+
+const showCreatorReels = false; // Enable when the creator videos are ready.
 
 const reelPosters = [
   SITE_ASSETS.heroCenter,
@@ -283,7 +285,7 @@ export function HomePageClient() {
     : foundationCourses.slice(0, initialCourseCount);
 
   return (
-    <>
+    <div data-home>
       <FounderyHero />
 
       <section id="why-start-early" aria-labelledby="early-title" className="bg-white py-14 md:py-20 xl:py-24">
@@ -301,7 +303,7 @@ export function HomePageClient() {
             </p>
           </div>
 
-          <div className="mt-10 grid items-start gap-7 md:mt-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,16fr)] lg:gap-10 xl:mt-16 xl:gap-16">
+          <div className="mt-10 grid items-start gap-7 md:mt-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,16fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-4 xl:mt-16 xl:gap-x-16 xl:gap-y-5">
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -320,17 +322,18 @@ export function HomePageClient() {
                 interests them. In a live class, that could mean writing their first
                 video script or finding out how a rocket lifts off.
               </p>
-              <Link
-                href="/about#about-story"
-                className="inline-flex min-h-11 items-center gap-2 font-semibold text-secondary underline underline-offset-4 hover:text-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4"
-              >
-                Our Story <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
             </motion.div>
 
-            <RevealOnScroll delay={0.5} y={12} className="min-w-0">
+            <RevealOnScroll delay={0.5} y={12} className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
               <EarlyBenefitsCarousel />
             </RevealOnScroll>
+
+            <Link
+              href="/about#about-story"
+              className="inline-flex min-h-11 justify-self-center lg:justify-self-start items-center gap-2 font-semibold text-secondary underline underline-offset-4 hover:text-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              Our Story <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -469,7 +472,7 @@ export function HomePageClient() {
       <StemKitsSection bgColor="var(--bp-stone)" />
 
       <ParentsAndSchools />
-      <CreatorReels />
+      {showCreatorReels && <CreatorReels />}
 
       <PartnerSchoolsMarquee mode="marquee" bgColor="var(--bp-stone)" />
 
@@ -481,6 +484,6 @@ export function HomePageClient() {
 
       {/* 14. FINAL PEACH CTA */}
       <CTABanner variant="home" />
-    </>
+    </div>
   );
 }

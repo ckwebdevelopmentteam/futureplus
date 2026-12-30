@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { OFFICES, SITE_ASSETS, SITE_CONFIG } from "@/data/site-data";
 import { RevealOnScroll } from "../motion/MotionPrimitives";
-import { BrandLogo } from "../ui/BrandLogo";
 
 const FOOTER_COLUMNS = [
   {
@@ -65,9 +64,6 @@ export function Footer() {
             delay={0.15}
             className="lg:col-span-4 flex flex-col gap-[16px]"
           >
-            <Link href="/" className="inline-flex items-center w-fit">
-              <BrandLogo variant="light" />
-            </Link>
             <p className="bp-body-medium text-[#f4f0e5] m-0">
               Start Early. Discover More. Build India&apos;s Future.
             </p>

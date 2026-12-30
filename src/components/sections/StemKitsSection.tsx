@@ -161,11 +161,11 @@ export function StemKitsSection({ bgColor = "var(--bp-stone)" }: { bgColor?: str
               key={kit.id}
               delay={index * 0.32}
               y={12}
-              className="row-span-5 grid grid-rows-subgrid mb-7 last:mb-0 sm:mb-0
+              className="row-span-5 grid grid-rows-subgrid mb-5 last:mb-0 sm:mb-0
                 sm:max-lg:last:col-span-2 sm:max-lg:last:mx-auto sm:max-lg:last:mt-6
                 sm:max-lg:last:w-[calc(50%_-_0.625rem)]"
             >
-              <article className="fp-kit-card row-span-5 grid grid-rows-subgrid overflow-hidden rounded-[26px] bg-white">
+              <article className="fp-kit-card row-span-5 grid grid-rows-subgrid overflow-hidden rounded-[26px] max-sm:rounded-[20px] bg-white">
                 <div className="@container">
                   <KitBox3D
                     kit={kit}
@@ -174,23 +174,23 @@ export function StemKitsSection({ bgColor = "var(--bp-stone)" }: { bgColor?: str
                   />
                 </div>
 
-                <h3 className="fp-kit-title mx-5 mt-6 xl:mx-7">{kit.title}</h3>
-                <p className="mx-5 mt-2 text-base leading-relaxed text-(--bp-sage-muted) xl:mx-7">
+                <h3 className="fp-kit-title mx-4 mt-4 sm:mx-5 sm:mt-6 xl:mx-7">{kit.title}</h3>
+                <p className="mx-4 mt-1.5 text-sm leading-normal sm:mx-5 sm:mt-2 sm:text-base sm:leading-relaxed text-(--bp-sage-muted) xl:mx-7">
                   {kit.subtitle}
                 </p>
-                <ul className="mx-5 my-4 grid content-start gap-1.5 xl:mx-7">
+                <ul className="mx-4 my-3 grid sm:mx-5 sm:my-4 content-start gap-1 sm:gap-1.5 xl:mx-7">
                   {kit.highlights.map((highlight) => (
-                    <li key={highlight} className="flex items-center gap-2 text-note font-medium">
+                    <li key={highlight} className="flex items-center gap-1.5 text-sm font-medium sm:gap-2 sm:text-note">
                       <Check size={17} strokeWidth={2.5} className="shrink-0 text-secondary" aria-hidden="true" />
                       {highlight}
                     </li>
                   ))}
                 </ul>
-                <div className="px-5 pt-2 pb-7 xl:px-7 xl:pb-8">
+                <div className="px-4 pt-1 pb-5 sm:px-5 sm:pt-2 sm:pb-7 xl:px-7 xl:pb-8">
                   <TactileButton
                     fullWidth
                     variant="primary"
-                    className="max-sm:px-3!"
+                    className="max-sm:px-3! max-sm:py-2! max-sm:text-sm! max-sm:min-h-11!"
                     onClick={() => setEnquiryKit(kit.id)}
                   >
                     Enquire Now

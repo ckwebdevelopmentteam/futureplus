@@ -66,7 +66,7 @@ export function FlipCardsSection() {
         </div>
 
         {/* 4 Interactive Tap-to-Flip Possibility Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-[24px] md:gap-[28px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-[28px]">
           {FLIP_CARDS.map((card, idx) => {
             const isFlipped = !!flipped[card.id];
             return (
@@ -85,12 +85,12 @@ export function FlipCardsSection() {
                       stiffness: 260,
                       damping: 26,
                     }}
-                    className="fp-preserve-3d relative grid min-h-[290px] w-full h-full"
+                    className="fp-preserve-3d relative grid md:min-h-[290px] w-full h-full"
                   >
                     {/* Front: Parent Worry */}
                     <div
                       aria-hidden={isFlipped}
-                      className="fp-backface-hidden col-start-1 row-start-1 gap-3 rounded-[20px] bg-white border border-[rgba(20,38,29,0.2)] p-[24px] md:p-[28px] flex flex-col justify-between transition-transform group-hover:-translate-y-1"
+                      className="fp-backface-hidden col-start-1 row-start-1 gap-3 rounded-[20px] bg-white border border-[rgba(20,38,29,0.2)] p-4 md:p-[28px] flex flex-col justify-between transition-transform group-hover:-translate-y-1"
                       style={{ boxShadow: `4px 5px 0px 0px ${card.accent}` }}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -112,7 +112,7 @@ export function FlipCardsSection() {
                     {/* Back: Future+ Possibility */}
                     <div
                       aria-hidden={!isFlipped}
-                      className="fp-backface-hidden fp-rotate-y-180 col-start-1 row-start-1 gap-3 rounded-[20px] border p-[24px] md:p-[28px] flex flex-col justify-between"
+                      className="fp-backface-hidden fp-rotate-y-180 col-start-1 row-start-1 gap-3 rounded-[20px] border p-4 md:p-[28px] flex flex-col justify-between"
                       style={{
                         backgroundColor: card.backBg,
                         borderColor: card.accent,
@@ -126,7 +126,7 @@ export function FlipCardsSection() {
                         </span>
                       </div>
 
-                      <div className="flex flex-col gap-[8px]">
+                      <div className="flex flex-col gap-1 md:gap-2">
                         <p className="bp-card-title-lg text-[#14261d] m-0 leading-[1.2]">
                           {card.back}
                         </p>

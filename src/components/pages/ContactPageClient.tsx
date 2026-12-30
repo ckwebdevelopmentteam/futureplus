@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { GUIDANCE_GRADES } from "@/app/free-scanning/guidance";
+import { GUIDANCE_GRADES } from "@/data/guidance";
 import { motion } from "framer-motion";
 import {
   buildWhatsAppUrl,

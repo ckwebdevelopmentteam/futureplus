@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@media (width < 48rem) {
+  [data-home] :is(h1, h2):has(.fp-highlight-underline) {
+    align-self: center;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
 :root {
   --bp-cream: var(--bp-cream-light);
   --bp-cream-soft: #f2eee8;
@@ -460,6 +468,34 @@ html:has(#stem-kit-enquiry[open]) {
 @container (min-width: 425px) {
   .fp-kit-model {
     scale: 1.1;
+  }
+}
+
+@media (width < 40rem) {
+  .fp-kit-card .fp-kit-stage {
+    grid-template-rows: minmax(0, 1fr);
+    height: 15rem;
+    padding-top: 2.5rem;
+  }
+
+  .fp-kit-card .fp-kit-model {
+    scale: 0.72;
+  }
+
+  .fp-kit-card .fp-kit-title {
+    font-size: 1.125rem;
+  }
+
+  .fp-kit-card .fp-kit-stage > span {
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .fp-kit-card .fp-kit-rotate > span {
+    top: 0.5rem;
+    right: 0.5rem;
   }
 }
 

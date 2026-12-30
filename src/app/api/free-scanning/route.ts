@@ -1,4 +1,4 @@
-import { GUIDANCE_GRADES } from "@/app/free-scanning/guidance";
+import { GUIDANCE_GRADES } from "@/data/guidance";
 
 const campaignKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_id", "utm_content", "utm_term"];
 const leadIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
