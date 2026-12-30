@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ClipboardList, Phone } from "lucide-react";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/site-data";
 
-export function FloatingContact({ scanning = false }: { scanning?: boolean }) {
+export function FloatingContact() {
   const actions = [
     {
       label: "Contact form",
-      href: scanning ? "/contact?type=scanning#enquiry" : "/contact#enquiry",
+      href: "/contact#enquiry",
       icon: <ClipboardList aria-hidden="true" size={20} className="text-[#b85010]" />,
     },
     {

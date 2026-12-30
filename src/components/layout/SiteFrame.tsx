@@ -12,21 +12,12 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      {pathname === "/free-scanning" ? (
-        <>
-          {children}
-          <div className="hidden lg:contents">
-            <FloatingContact scanning />
-          </div>
-        </>
-      ) : (
-        <div className="relative flex min-h-screen flex-col">
-          <Navbar />
-          <main className="flex flex-1 flex-col">{children}</main>
-          <Footer />
-          <FloatingContact key={pathname} />
-        </div>
-      )}
+      <div className="relative flex min-h-screen flex-col">
+        <Navbar />
+        <main className="flex flex-1 flex-col">{children}</main>
+        <Footer />
+        <FloatingContact key={pathname} />
+      </div>
     </MotionConfig>
   );
 }
