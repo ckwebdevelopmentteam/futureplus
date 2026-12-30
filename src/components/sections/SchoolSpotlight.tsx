@@ -12,7 +12,7 @@ export function SchoolSpotlight() {
       aria-labelledby="school-spotlight-title"
       className="bp-container grid items-center gap-10 py-16 md:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 xl:gap-20 xl:py-28"
     >
-      <RevealOnScroll className="flex min-w-0 flex-col items-start gap-5 md:max-[1560px]:pr-14 lg:col-start-2">
+      <RevealOnScroll from="right" className="flex min-w-0 flex-col items-start gap-5 md:max-[1560px]:pr-14 lg:col-start-2">
         <PillBadge text="School Education + Future Education" className="text-balance" />
         <h2 id="school-spotlight-title" className="bp-h2 text-[clamp(2.25rem,4.2vw,4rem)] tracking-[-0.065em] text-balance">
           Dear Schools, Your “Yes” Could Become a Part of{" "}

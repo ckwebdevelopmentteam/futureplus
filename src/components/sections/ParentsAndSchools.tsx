@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { useInView } from "framer-motion";
+import { RevealOnScroll } from "@/components/motion/MotionPrimitives";
 import { SITE_ASSETS } from "@/data/site-data";
 import { HighlightWord } from "@/components/ui/HighlightWord";
 import { PillBadge } from "@/components/ui/PillBadge";
@@ -83,10 +84,12 @@ export function ParentsAndSchools() {
       className={`${styles.section} bg-(--bp-cream) py-16 md:py-20 xl:py-24`}
     >
       <div className="bp-container">
-        <h2 id="partnership-title" className="bp-h2 text-center text-balance">
-          Parents and Schools.<br />
-          Together for <HighlightWord compact>Every Child.</HighlightWord>
-        </h2>
+        <RevealOnScroll>
+          <h2 id="partnership-title" className="bp-h2 text-center text-balance">
+            Parents and Schools.<br />
+            Together for <HighlightWord compact>Every Child.</HighlightWord>
+          </h2>
+        </RevealOnScroll>
 
         <div className="mt-8 grid items-center gap-10 md:mt-12 md:grid-cols-2 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-6 xl:mt-16">
           <figure ref={portrait} className="relative mx-auto mb-5 w-[78%] max-w-[320px] md:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:w-[84%] lg:max-w-[420px]">

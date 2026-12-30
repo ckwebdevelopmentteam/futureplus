@@ -1,10 +1,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .portrait, .sun, .message {
-    transition: opacity 400ms ease-out, translate 400ms ease-out, scale 500ms ease-out;
+    transition: opacity 500ms ease-out, translate 600ms cubic-bezier(0.22, 1, 0.36, 1), scale 500ms ease-out;
   }
 
   .section[data-visible="false"] .portrait {
-    translate: 0 16px;
+    translate: -28px 0;
     opacity: 0;
   }
 
@@ -15,19 +15,16 @@
 
   .message[data-visible="false"] {
     opacity: 0;
+    translate: -36px 0;
+  }
+
+  .message[data-visible="false"]:last-child {
+    translate: 36px 0;
   }
 
   @media (min-width: 64rem) {
     .message {
-      transition-delay: 250ms;
-    }
-
-    .message[data-visible="false"] {
-      translate: -16px 0;
-    }
-
-    .message[data-visible="false"]:last-child {
-      translate: 16px 0;
+      transition-delay: 150ms;
     }
 
     .arrow {
