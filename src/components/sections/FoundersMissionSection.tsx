@@ -98,36 +98,40 @@ export function FoundersMissionSection({
           })}
         </div>
 
-        {/* Our Team Editorial Card */}
-        <RevealOnScroll delay={0.28}>
-          <div className="rounded-[24px] bg-[#bcd7ec] border border-[#5488b2] p-[22px] md:p-[36px] grid grid-cols-1 lg:grid-cols-12 gap-[28px] lg:gap-[44px] items-center shadow-[4px_6px_0px_0px_#5488b2]">
-            <div className="lg:col-span-6 rounded-[18px] overflow-hidden border border-[rgba(20,38,29,0.16)] bg-white">
-              <img
-                src={TEAM_SHOWCASE.image}
-                alt="Future+ Foundery mentors and operations team"
-                className="w-full h-full object-cover aspect-[16/10]"
-              />
-            </div>
+        <section
+          aria-labelledby="team-title"
+          className="flex flex-col items-center gap-5 pt-6 text-center md:gap-7 md:pt-10"
+        >
+          <RevealOnScroll className="flex flex-col items-center gap-3">
+            <h2 id="team-title" className="bp-h2 m-0 text-[clamp(1.75rem,8.25vw,2rem)] md:text-[clamp(2rem,5vw,4.5rem)]">
+              <span className="block">{TEAM_SHOWCASE.title}</span>
+              behind <HighlightWord>{TEAM_SHOWCASE.brand}</HighlightWord>
+            </h2>
+            <p className="bp-body m-0 max-w-[62ch] text-balance text-(--bp-forest)">
+              {TEAM_SHOWCASE.description}
+            </p>
+          </RevealOnScroll>
 
-            <div className="lg:col-span-6 flex flex-col gap-[14px]">
-              <PillBadge text={TEAM_SHOWCASE.eyebrow} bg="#ffffff" />
-              <h3 className="bp-card-title-lg text-[#14261d] m-0 text-[28px] md:text-[36px]">
-                {TEAM_SHOWCASE.title}
-              </h3>
-              <p className="bp-body m-0 text-[#14261d]">
-                {TEAM_SHOWCASE.description}
-              </p>
-              <div className="pt-[6px] flex flex-wrap gap-[12px]">
-                <TactileButton href="/contact?type=parent" variant="primary">
-                  Enrol Your Child
-                </TactileButton>
-                <TactileButton href="/schools#partnership" variant="white">
-                  School Partnership
-                </TactileButton>
-              </div>
-            </div>
+          <picture className="block -mx-1 w-[calc(100%+0.5rem)] overflow-hidden rounded-[18px] shadow-[0_8px_24px_#23133116] md:mx-auto md:w-full md:rounded-[28px]">
+            <source media="(max-width: 767px)" srcSet={TEAM_SHOWCASE.mobileImage} />
+            <Image
+              src={TEAM_SHOWCASE.image}
+              alt="Future+ Foundery team group photo"
+              width={1672}
+              height={941}
+              className="block aspect-[21/10] h-auto w-full object-cover object-[50%_65%]"
+            />
+          </picture>
+
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <TactileButton href="/contact?type=parent" variant="primary">
+              Enrol Your Child
+            </TactileButton>
+            <TactileButton href="/schools#partnership" variant="white">
+              School Partnership
+            </TactileButton>
           </div>
-        </RevealOnScroll>
+        </section>
 
         <section
           id="national-mission"

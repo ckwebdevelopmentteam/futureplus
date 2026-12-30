@@ -98,7 +98,7 @@ export interface StemKitItem {
 }
 
 export const SITE_ASSETS = {
-  logoOfficial: "/images/futureplus/logo.png",
+  logoOfficial: "/futureplus-og-logo.jpeg",
   sparkle: "/images/AKsn6ZsWzZYFuQbOLWjDXQOBfU.svg",
   underline: "/images/JrJVDghR4XSfM4fEkVG4YlBTu0E.svg",
   heroLeft: "/images/futureplus/hero/student-at-laptop.webp",
@@ -111,7 +111,7 @@ export const SITE_ASSETS = {
   courseCardBg: "/images/futureplus/course_card_bg.jpg",
   stepIcon: "/images/KnuAAevL4eKiiHfDiUtsXamYOls.svg",
   onlineImage: "/images/futureplus/scanning.jpg",
-  teamImage: "/images/futureplus/team.jpg",
+  teamImage: "/images/futureplus/team-cream-1672.webp",
   arrowRightDark: "/images/zDghtJzVbGnh324Wtha558i72c.svg",
   arrowRightLight: "/images/CAbS9gkiotvmVlJ57grEiwkR3A.svg",
   arrowSubmitLight: "/images/xviu2Rb6LAnfNECfjrnBdHYA.svg",
@@ -1088,11 +1088,12 @@ export const FOUNDERS = [
 ];
 
 export const TEAM_SHOWCASE = {
-  eyebrow: "Our Team",
-  title: "The People Guiding Every Student's Discovery",
+  title: "Meet the people",
+  brand: "Future+",
   description:
     "Our mentors, curriculum designers and counsellors help students explore new fields.",
-  image: "/images/futureplus/team.jpg",
+  image: SITE_ASSETS.teamImage,
+  mobileImage: "/images/futureplus/team-cream-800.webp",
 };
 
 export const NATIONAL_MISSION = {

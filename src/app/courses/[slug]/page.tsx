@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CourseDetailClient } from "@/components/pages/CourseDetailClient";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { COURSES, SITE_CONFIG } from "@/data/site-data";
+import { COURSES, SITE_ASSETS, SITE_CONFIG } from "@/data/site-data";
 
 export function generateStaticParams() {
   return COURSES.map((c) => ({ slug: c.slug }));
@@ -36,6 +36,7 @@ export async function generateMetadata({
       canonical: `/courses/${course.slug}`,
     },
     openGraph: {
+      images: [{ url: SITE_ASSETS.logoOfficial, width: 1080, height: 1080, alt: SITE_CONFIG.name }],
       title: course.seoTitle,
       description: course.seoDescription,
       url: `${SITE_CONFIG.canonicalBase}/courses/${course.slug}`,

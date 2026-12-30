@@ -44,6 +44,9 @@
   background: white;
   border-radius: 8px 8px 22px 22px;
   border-top: 7px solid;
+  box-shadow:
+    0 2px 5px rgb(33 19 49 / 7%),
+    0 8px 20px rgb(33 19 49 / 10%);
 }
 
 .details h3 {
