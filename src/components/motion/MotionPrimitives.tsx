@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { createContext, useContext, ReactNode, useEffect, useRef, useState } from "react";
 
 export const FRAMER_EASE = [0.44, 0, 0.56, 1] as const;
 
@@ -52,28 +52,40 @@ export function AppearOnMount({
   );
 }
 
-/**
- * Matches Framer's scroll-triggered __framer__animate (once: true, amount: 0).
- */
+export const RevealDirection = createContext<"left" | "right" | "bottom">("bottom");
+
 export function RevealOnScroll({
   children,
   delay = 0.15,
   y = 20,
   className = "",
   style,
-}: AppearProps) {
+  from,
+  as = "div",
+}: AppearProps & { from?: "left" | "right"; as?: "div" | "article" }) {
+  const defaultDirection = useContext(RevealDirection);
+  const direction = from ?? defaultDirection;
+  const Element = motion[as];
+  const horizontal = direction !== "bottom";
+  const transition = horizontal
+    ? { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }
+    : FRAMER_TWEEN;
+  const initial = horizontal
+    ? { opacity: 0, x: direction === "left" ? -36 : 36 }
+    : { opacity: 1, y };
   const effectiveDelay = Math.min(delay * 0.25, 0.18);
+
   return (
-    <motion.div
-      initial={{ opacity: 1, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0 }}
-      transition={{ ...FRAMER_TWEEN, delay: effectiveDelay }}
+    <Element
+      initial={initial}
+      whileInView={horizontal ? { opacity: 1, x: 0 } : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: horizontal ? 0.08 : 0 }}
+      transition={{ ...transition, delay: effectiveDelay }}
       className={`fp-reveal ${className}`}
       style={style}
     >
       {children}
-    </motion.div>
+    </Element>
   );
 }
 

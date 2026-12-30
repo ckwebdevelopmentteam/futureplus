@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type HTMLAttributes } from "react";
-import { motion, useInView } from "framer-motion";
+import { useInView } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,7 +23,7 @@ import {
   GENERAL_FAQS,
   SITE_ASSETS,
 } from "@/data/site-data";
-import { RevealOnScroll } from "@/components/motion/MotionPrimitives";
+import { RevealDirection, RevealOnScroll } from "@/components/motion/MotionPrimitives";
 import { HighlightWord } from "@/components/ui/HighlightWord";
 import { PillBadge } from "@/components/ui/PillBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
@@ -285,205 +285,203 @@ export function HomePageClient() {
     : foundationCourses.slice(0, initialCourseCount);
 
   return (
-    <div data-home>
-      <FounderyHero />
+    <RevealDirection value="left">
+      <div data-home className="overflow-x-clip">
+        <FounderyHero />
 
-      <section id="why-start-early" aria-labelledby="early-title" className="bg-white py-14 md:py-20 xl:py-24">
-        <div className="bp-container">
-          <div className="flex flex-col items-center gap-4 text-center">
-            <h2 id="early-title" className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
-              <span>Why Start</span>
-              <HighlightWord>Early?</HighlightWord>
-            </h2>
-            <p className="bp-body max-w-[80ch] text-balance">
-              Starting in school gives children time to try different fields and
-              discover what they enjoy before choosing what to study. At Future+
-              Foundery, we help them explore through live classes and hands-on
-              projects, from writing a short video script to exploring how rockets lift off.
-            </p>
-          </div>
-
-          <div className="mt-10 grid items-start gap-7 md:mt-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,16fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-4 xl:mt-16 xl:gap-x-16 xl:gap-y-5">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className="fp-reveal flex flex-col items-start gap-4 lg:pt-3 xl:gap-5"
-            >
-              <p className="text-sm font-bold tracking-[0.12em] text-secondary uppercase">
-                Our Vision
+        <section id="why-start-early" aria-labelledby="early-title" className="bg-white py-14 md:py-20 xl:py-24">
+          <div className="bp-container">
+            <RevealOnScroll className="flex flex-col items-center gap-4 text-center">
+              <h2 id="early-title" className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1">
+                <span>Why Start</span>
+                <HighlightWord>Early?</HighlightWord>
+              </h2>
+              <p className="bp-body max-w-[80ch] text-balance">
+                Starting in school gives children time to try different fields and
+                discover what they enjoy before choosing what to study. At Future+
+                Foundery, we help them explore through live classes and hands-on
+                projects, from writing a short video script to exploring how rockets lift off.
               </p>
-              <h3 className="font-display text-[clamp(2rem,3.1vw,3rem)] leading-[1.08] font-semibold tracking-[-0.055em] text-balance">
-                Why wait until college to discover what you love?
-              </h3>
-              <p className="bp-body max-w-[64ch] text-pretty">
-                We want every child to have the chance to follow a question that
-                interests them. In a live class, that could mean writing their first
-                video script or finding out how a rocket lifts off.
-              </p>
-            </motion.div>
-
-            <RevealOnScroll delay={0.5} y={12} className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-              <EarlyBenefitsCarousel />
             </RevealOnScroll>
 
-            <Link
-              href="/about#about-story"
-              className="inline-flex min-h-11 justify-self-center lg:justify-self-start items-center gap-2 font-semibold text-secondary underline underline-offset-4 hover:text-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              Our Story <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <SchoolSpotlight />
-
-      <section
-        id={COURSE_DIRECTORY_ID}
-        aria-labelledby="foundations-title"
-        className="w-full bg-(--bp-stone) py-[80px] md:py-[100px] xl:py-[140px]"
-      >
-        <div className="bp-container">
-          <RevealOnScroll delay={0.18} className="flex flex-col items-center gap-4 text-center">
-            <PillBadge text={`${foundationCourses.length} Industry Foundations`} />
-            <h2
-              id="foundations-title"
-              className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1"
-            >
-              <span>A World of</span>
-              <HighlightWord>Possibilities.</HighlightWord>
-            </h2>
-            <p className="bp-body m-0 max-w-[720px] text-balance text-(--bp-sage-muted)">
-              Explore {foundationCourses.length} fields. See what your child can try
-              and how big each field is in India or worldwide.
-            </p>
-          </RevealOnScroll>
-
-          <div className="mt-10 md:mt-[50px]">
-            <CourseGrid>
-              {visibleCourses.map((course) => (
-                <CourseCard key={course.slug} course={course} />
-              ))}
-              {showAllCourses && <CourseHelpCard />}
-            </CourseGrid>
-          </div>
-          {visibleCourses.length < foundationCourses.length && (
-            <button
-              type="button"
-              onClick={() => setShowAllCourses(true)}
-              className="mx-auto mt-8 flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-secondary px-6 font-semibold text-white hover:bg-(--bp-secondary-hover) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary md:mt-10"
-            >
-              Show more <ChevronDown size={18} aria-hidden="true" />
-            </button>
-          )}
-        </div>
-      </section>
-
-      {/* 4. INTERACTIVE MYTH-BUSTER FLIP CARDS */}
-      <FlipCardsSection />
-
-      {/* 5. 4-LEVEL LEARNING PATHWAY + BASIC FOUNDATION PROGRAMME */}
-      <LearningPathwaySection />
-
-      {/* 6. 100% FREE FUTURE+ SCANNING (LIME GREEN — BrightPath OnlineSection layout) */}
-      <section
-        id="scanning"
-        className="w-full py-[80px] md:py-[100px] xl:py-[140px]"
-        style={{ backgroundColor: "var(--bp-section-green)" }}
-      >
-        <div className="bp-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[70px] items-center">
-            {/* Left Photo */}
-            <RevealOnScroll delay={0.18} className="lg:col-span-5">
-              <div className="rounded-[20px] overflow-hidden aspect-[800/660] w-full shadow-sm">
-                <img
-                  src={SITE_ASSETS.onlineImage}
-                  alt="Future+ Scanning live online session with specialist guidance"
-                  className="w-full h-full object-cover rounded-[20px]"
-                />
-              </div>
-            </RevealOnScroll>
-
-            {/* Right Content */}
-            <div className="lg:col-span-7 flex flex-col gap-[26px]">
-              <RevealOnScroll delay={0.25} className="flex flex-col gap-[14px]">
-                <div className="inline-flex items-center gap-[10px] rounded-full bg-white px-[18px] py-[7px] w-fit border border-[#0866F5]/30">
-                  <span className="w-[8px] h-[8px] rounded-full fp-gradient-bg" />
-                  <span className="font-display font-bold text-base fp-gradient-text">
-                    {FUTURE_SCANNING.badge}
-                  </span>
-                  <span className="bp-body-medium text-note text-[#14261d]">
-                    · Future+ Scanning Guidance
-                  </span>
-                </div>
-
-                <h2 className="bp-h2 m-0 flex flex-wrap items-center gap-x-[12px] gap-y-1">
-                  <span>Every</span>
-                  <span>Child</span>
-                  <span>Has</span>
-                  <span>a</span>
-                  <HighlightWord>Future</HighlightWord>
-                </h2>
-
-                <p className="bp-body m-0" style={{ color: "#14261d" }}>
-                  {FUTURE_SCANNING.lead}
+            <div className="mt-10 grid items-start gap-7 md:mt-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,16fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-4 xl:mt-16 xl:gap-x-16 xl:gap-y-5">
+              <RevealOnScroll className="flex flex-col items-start gap-4 lg:pt-3 xl:gap-5">
+                <p className="text-sm font-bold tracking-[0.12em] text-secondary uppercase">
+                  Our Vision
                 </p>
-                <p className="bp-body-medium m-0 rounded-[16px] border-l-4 border-(--bp-orange) bg-(--bp-cream) p-[18px] text-(--bp-forest)">
-                  {FUTURE_SCANNING.highlight}
+                <h3 className="font-display text-[clamp(2rem,3.1vw,3rem)] leading-[1.08] font-semibold tracking-[-0.055em] text-balance">
+                  Why wait until college to discover what you love?
+                </h3>
+                <p className="bp-body max-w-[64ch] text-pretty">
+                  We want every child to have the chance to follow a question that
+                  interests them. In a live class, that could mean writing their first
+                  video script or finding out how a rocket lifts off.
                 </p>
               </RevealOnScroll>
 
-              {/* 4 What Will You Discover Outcomes */}
-              <RevealOnScroll
-                delay={0.35}
-                className="grid grid-cols-1 sm:grid-cols-2 gap-[14px]"
+              <RevealOnScroll from="right" delay={0.5} className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                <EarlyBenefitsCarousel />
+              </RevealOnScroll>
+
+              <Link
+                href="/about#about-story"
+                className="inline-flex min-h-11 justify-self-center lg:justify-self-start items-center gap-2 font-semibold text-secondary underline underline-offset-4 hover:text-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                {FUTURE_SCANNING.outcomes.map((out) => (
-                  <div
-                    key={out.title}
-                    className="flex flex-col gap-[6px] rounded-[16px] border-l-4 p-[18px] odd:border-(--bp-orange) odd:bg-[#fff1e5] odd:text-[#a04413] even:border-secondary even:bg-secondary-soft even:text-secondary"
-                  >
-                    <h3 className="bp-label-display m-0 text-inherit">
-                      {out.title}
-                    </h3>
-                    <p className="bp-body m-0 text-base">
-                      {out.description}
-                    </p>
-                  </div>
-                ))}
-              </RevealOnScroll>
-
-              <RevealOnScroll delay={0.42} className="flex flex-wrap items-center gap-[14px]">
-                <TactileButton href="/contact?type=scanning" variant="primary">
-                  Book Your Free Session
-                </TactileButton>
-                <span className="bp-body text-base text-[#14261d]">
-                  {FUTURE_SCANNING.note}
-                </span>
-              </RevealOnScroll>
+                Our Story <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 8. 3 HANDS-ON STEM KITS */}
-      <StemKitsSection bgColor="var(--bp-stone)" />
+        <SchoolSpotlight />
 
-      <ParentsAndSchools />
-      {showCreatorReels && <CreatorReels />}
+        <section
+          id={COURSE_DIRECTORY_ID}
+          aria-labelledby="foundations-title"
+          className="w-full bg-(--bp-stone) py-[80px] md:py-[100px] xl:py-[140px]"
+        >
+          <div className="bp-container">
+            <RevealOnScroll delay={0.18} className="flex flex-col items-center gap-4 text-center">
+              <PillBadge text={`${foundationCourses.length} Industry Foundations`} />
+              <h2
+                id="foundations-title"
+                className="bp-h2 m-0 flex flex-wrap items-center justify-center gap-x-[14px] gap-y-1"
+              >
+                <span>A World of</span>
+                <HighlightWord>Possibilities.</HighlightWord>
+              </h2>
+              <p className="bp-body m-0 max-w-[720px] text-balance text-(--bp-sage-muted)">
+                Explore {foundationCourses.length} fields. See what your child can try
+                and how big each field is in India or worldwide.
+              </p>
+            </RevealOnScroll>
 
-      <PartnerSchoolsMarquee mode="marquee" bgColor="var(--bp-stone)" />
+            <div className="mt-10 md:mt-[50px]">
+              <CourseGrid>
+                {visibleCourses.map((course, index) => (
+                  <RevealOnScroll key={course.slug} delay={(index % 4) * 0.2} className="min-w-0">
+                    <CourseCard course={course} />
+                  </RevealOnScroll>
+                ))}
+                {showAllCourses && <CourseHelpCard />}
+              </CourseGrid>
+            </div>
+            {visibleCourses.length < foundationCourses.length && (
+              <button
+                type="button"
+                onClick={() => setShowAllCourses(true)}
+                className="mx-auto mt-8 flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-secondary px-6 font-semibold text-white hover:bg-(--bp-secondary-hover) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary md:mt-10"
+              >
+                Show more <ChevronDown size={18} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </section>
 
-      {/* 12. FOUNDERS & NATIONAL MISSION */}
-      <FoundersMissionSection bgColor="var(--bp-cream)" />
+        {/* 4. INTERACTIVE MYTH-BUSTER FLIP CARDS */}
+        <FlipCardsSection />
 
-      {/* 13. FAQS */}
-      <FaqSection items={GENERAL_FAQS} />
+        {/* 5. 4-LEVEL LEARNING PATHWAY + BASIC FOUNDATION PROGRAMME */}
+        <LearningPathwaySection />
 
-      {/* 14. FINAL PEACH CTA */}
-      <CTABanner variant="home" />
-    </div>
+        {/* 6. 100% FREE FUTURE+ SCANNING (LIME GREEN — BrightPath OnlineSection layout) */}
+        <section
+          id="scanning"
+          className="w-full py-[80px] md:py-[100px] xl:py-[140px]"
+          style={{ backgroundColor: "var(--bp-section-green)" }}
+        >
+          <div className="bp-container">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[70px] items-center">
+              {/* Left Photo */}
+              <RevealOnScroll from="right" delay={0.18} className="lg:col-span-5">
+                <div className="rounded-[20px] overflow-hidden aspect-[800/660] w-full shadow-sm">
+                  <img
+                    src={SITE_ASSETS.onlineImage}
+                    alt="Future+ Scanning live online session with specialist guidance"
+                    className="w-full h-full object-cover rounded-[20px]"
+                  />
+                </div>
+              </RevealOnScroll>
+
+              {/* Right Content */}
+              <div className="lg:col-span-7 flex flex-col gap-[26px]">
+                <RevealOnScroll delay={0.25} className="flex flex-col gap-[14px]">
+                  <div className="inline-flex items-center gap-[10px] rounded-full bg-white px-[18px] py-[7px] w-fit border border-[#0866F5]/30">
+                    <span className="w-[8px] h-[8px] rounded-full fp-gradient-bg" />
+                    <span className="font-display font-bold text-base fp-gradient-text">
+                      {FUTURE_SCANNING.badge}
+                    </span>
+                    <span className="bp-body-medium text-note text-[#14261d]">
+                      · Future+ Scanning Guidance
+                    </span>
+                  </div>
+
+                  <h2 className="bp-h2 m-0 flex flex-wrap items-center gap-x-[12px] gap-y-1">
+                    <span>Every</span>
+                    <span>Child</span>
+                    <span>Has</span>
+                    <span>a</span>
+                    <HighlightWord>Future</HighlightWord>
+                  </h2>
+
+                  <p className="bp-body m-0" style={{ color: "#14261d" }}>
+                    {FUTURE_SCANNING.lead}
+                  </p>
+                  <p className="bp-body-medium m-0 rounded-[16px] border-l-4 border-(--bp-orange) bg-(--bp-cream) p-[18px] text-(--bp-forest)">
+                    {FUTURE_SCANNING.highlight}
+                  </p>
+                </RevealOnScroll>
+
+                {/* 4 What Will You Discover Outcomes */}
+                <RevealOnScroll
+                  delay={0.35}
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-[14px]"
+                >
+                  {FUTURE_SCANNING.outcomes.map((out) => (
+                    <div
+                      key={out.title}
+                      className="flex flex-col gap-[6px] rounded-[16px] border-l-4 p-[18px] odd:border-(--bp-orange) odd:bg-[#fff1e5] odd:text-[#a04413] even:border-secondary even:bg-secondary-soft even:text-secondary"
+                    >
+                      <h3 className="bp-label-display m-0 text-inherit">
+                        {out.title}
+                      </h3>
+                      <p className="bp-body m-0 text-base">
+                        {out.description}
+                      </p>
+                    </div>
+                  ))}
+                </RevealOnScroll>
+
+                <RevealOnScroll delay={0.42} className="flex flex-wrap items-center gap-[14px]">
+                  <TactileButton href="/contact?type=scanning" variant="primary">
+                    Book Your Free Session
+                  </TactileButton>
+                  <span className="bp-body text-base text-[#14261d]">
+                    {FUTURE_SCANNING.note}
+                  </span>
+                </RevealOnScroll>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 8. 3 HANDS-ON STEM KITS */}
+        <StemKitsSection bgColor="var(--bp-stone)" />
+
+        <ParentsAndSchools />
+        {showCreatorReels && <CreatorReels />}
+
+        <PartnerSchoolsMarquee mode="marquee" bgColor="var(--bp-stone)" />
+
+        {/* 12. FOUNDERS & NATIONAL MISSION */}
+        <FoundersMissionSection bgColor="var(--bp-cream)" />
+
+        {/* 13. FAQS */}
+        <FaqSection items={GENERAL_FAQS} />
+
+        {/* 14. FINAL PEACH CTA */}
+        <CTABanner variant="home" />
+      </div>
+    </RevealDirection>
   );
 }

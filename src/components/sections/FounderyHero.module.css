@@ -182,7 +182,31 @@
   background: var(--bp-secondary);
 }
 
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: var(--entry-offset, -36px) 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .content, .details, .artwork {
+    animation: enter 650ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .artwork {
+    --entry-offset: 36px;
+    animation-delay: 80ms;
+  }
+
+  .details {
+    animation-delay: 140ms;
+  }
+
+  .layout:focus-within > * {
+    animation: none;
+  }
+
   .photo {
     transition: opacity 400ms ease-in-out;
   }
