@@ -25,7 +25,7 @@ export function HighlightWord({
       compact ? "pr-[0.43em] pb-[0.33em]" : "pr-[24px] md:pr-[30px] pb-[14px] md:pb-[22px]"
     }`}>
       <Tag
-        className={`inline-block rotate-[5deg] fp-gradient-text ${className}`}
+        className={`inline-block rotate-[5deg] fp-heading-accent ${className}`}
       >
         {children}
       </Tag>
