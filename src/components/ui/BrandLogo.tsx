@@ -13,7 +13,7 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const isLight = variant === "light";
 
-  const height = compact ? "h-[26px]" : isLight ? "h-[60px] md:h-[76px]" : "h-[34px] md:h-[42px]";
+  const height = compact ? "h-[26px]" : isLight ? "h-[60px] md:h-[76px]" : "h-[40px] md:h-[50px]";
   const frame = compact
     ? "rounded-[10px] bg-white px-[8px] py-[4px] border border-[rgba(20,38,29,0.12)]"
     : isLight
