@@ -149,7 +149,7 @@ export function CourseDirectorySection({
                     <motion.span
                       aria-hidden="true"
                       layoutId={`${filterId}-active-track`}
-                      className="absolute inset-0 -z-10 rounded-full bg-secondary"
+                      className="absolute inset-0 -z-10 rounded-full bg-cta"
                       transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}

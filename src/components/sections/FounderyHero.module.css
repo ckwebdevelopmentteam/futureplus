@@ -73,15 +73,18 @@
 }
 
 .primaryAction {
-  background: var(--bp-secondary);
+  background: var(--bp-button-gradient);
+  border-color: var(--bp-secondary-edge);
   color: white;
+  transition: filter 150ms;
 }
 
 .primaryAction:hover {
-  background: var(--bp-secondary-hover);
+  filter: brightness(0.95);
 }
 
 .secondaryAction {
+  border-width: 2px;
   border-color: #6933a570;
   color: var(--bp-secondary-hover);
 }

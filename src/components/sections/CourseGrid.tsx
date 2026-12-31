@@ -36,7 +36,7 @@ export function CourseCard({ course, showEnquiry = false }: { course: CourseItem
   return (
     <article
       style={{ backgroundColor: colorBySlug.get(course.slug) ?? course.cardBg }}
-      className="relative flex h-full min-w-0 flex-col rounded-[20px] p-4 md:p-5 hover:shadow-lg hover:shadow-secondary/15 hover:ring-2 hover:ring-secondary/50 has-focus-visible:shadow-lg has-focus-visible:shadow-secondary/15 motion-safe:transition-[scale,box-shadow] motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:scale-[1.02]"
+      className="group/course relative flex h-full min-w-0 flex-col rounded-[20px] p-4 md:p-5 hover:shadow-lg hover:shadow-secondary/15 hover:ring-2 hover:ring-secondary/50 has-focus-visible:shadow-lg has-focus-visible:shadow-secondary/15 motion-safe:transition-[scale,box-shadow] motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:scale-[1.02]"
     >
       <div className="aspect-[87/60] overflow-hidden rounded-xl">
         <Image
@@ -72,7 +72,7 @@ export function CourseCard({ course, showEnquiry = false }: { course: CourseItem
           </p>
         </div>
         <div className={showEnquiry ? "flex w-full flex-wrap items-center justify-between gap-2" : "contents"}>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-secondary bg-(--bp-cream) px-3 py-2.5 text-note leading-tight font-semibold text-[#402063] shadow-[0_3px_0_var(--bp-secondary)]">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-secondary bg-(--bp-cream) px-3 py-2.5 text-note leading-tight font-semibold text-[#402063] group-hover/course:bg-cta group-hover/course:text-white group-has-[h3_a:focus-visible]/course:bg-cta group-has-[h3_a:focus-visible]/course:text-white">
             View Course <ArrowRight size={14} className="hidden @min-[270px]:block" aria-hidden="true" />
           </span>
           {showEnquiry && (
@@ -125,7 +125,7 @@ export function CourseHelpCard() {
           Tell us what your child enjoys. We’ll help you find a course that fits their interests.
         </p>
       </div>
-      <span className="mb-1 inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-(--bp-cream) px-5 py-2.5 text-note font-semibold text-[#402063] shadow-[0_4px_0_#402063] transition-colors group-hover:bg-[#d8e896] group-focus-visible:bg-[#d8e896] lg:max-xl:self-center">
+      <span className="mb-1 inline-flex shrink-0 items-center gap-2 self-start rounded-full border-2 border-[#402063] bg-(--bp-cream) px-5 py-2.5 text-note font-semibold text-[#402063] transition-colors group-hover:bg-[#d8e896] group-focus-visible:bg-[#d8e896] lg:max-xl:self-center">
         Enquire Now <ArrowRight size={16} aria-hidden="true" />
       </span>
     </Link>

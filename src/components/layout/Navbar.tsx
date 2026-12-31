@@ -116,7 +116,7 @@ export function Navbar() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls={open ? "site-mobile-navigation" : undefined}
-              className="xl:hidden w-[44px] h-[44px] rounded-full bg-secondary border border-secondary-edge flex flex-col items-center justify-center gap-[6px] cursor-pointer relative"
+              className="xl:hidden w-[44px] h-[44px] rounded-full bg-cta border border-secondary-edge flex flex-col items-center justify-center gap-[6px] cursor-pointer relative transition-[filter] hover:brightness-95"
             >
               <motion.span
                 animate={open ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}

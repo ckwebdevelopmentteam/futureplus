@@ -139,7 +139,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("parent")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium cursor-pointer transition-colors ${
             activeTab === "parent"
-              ? "bg-secondary text-white border-secondary"
+              ? "bg-cta text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -153,7 +153,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("school")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium cursor-pointer transition-colors ${
             activeTab === "school"
-              ? "bg-secondary text-white border-secondary"
+              ? "bg-cta text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -167,7 +167,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("general")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium cursor-pointer transition-colors ${
             activeTab === "general"
-              ? "bg-secondary text-white border-secondary"
+              ? "bg-cta text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -351,7 +351,7 @@ function ContactFormsArea() {
                           onClick={() => toggleCourse(c.title)}
                           className={`rounded-full px-[12px] py-[6px] border text-note font-medium cursor-pointer transition-colors ${
                             active
-                              ? "bg-secondary text-white border-secondary"
+                              ? "bg-cta text-white border-secondary"
                               : "bg-[#f4f0e5] text-[#14261d] border-[rgba(20,38,29,0.14)] hover:border-[#14261d]"
                           }`}
                         >

@@ -41,7 +41,7 @@ export function LegalDocView({ doc }: { doc: LegalDocumentData }) {
               href="/terms"
               className={`rounded-full px-[14px] py-[5px] border transition-colors ${
                 doc.slug === "terms"
-                  ? "bg-secondary text-white border-secondary"
+                  ? "bg-cta text-white border-secondary"
                   : "bg-[#f4f0e5] text-[#14261d] border-transparent hover:border-[#14261d]"
               }`}
             >
@@ -51,7 +51,7 @@ export function LegalDocView({ doc }: { doc: LegalDocumentData }) {
               href="/privacy"
               className={`rounded-full px-[14px] py-[5px] border transition-colors ${
                 doc.slug === "privacy"
-                  ? "bg-secondary text-white border-secondary"
+                  ? "bg-cta text-white border-secondary"
                   : "bg-[#f4f0e5] text-[#14261d] border-transparent hover:border-[#14261d]"
               }`}
             >
@@ -61,7 +61,7 @@ export function LegalDocView({ doc }: { doc: LegalDocumentData }) {
               href="/refund"
               className={`rounded-full px-[14px] py-[5px] border transition-colors ${
                 doc.slug === "refund"
-                  ? "bg-secondary text-white border-secondary"
+                  ? "bg-cta text-white border-secondary"
                   : "bg-[#f4f0e5] text-[#14261d] border-transparent hover:border-[#14261d]"
               }`}
             >
