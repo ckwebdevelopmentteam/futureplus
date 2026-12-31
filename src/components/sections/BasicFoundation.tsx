@@ -19,7 +19,7 @@ export function BasicFoundation({ courseLink }: FoundationProps) {
         <div className="flex min-w-0 flex-col gap-4 lg:gap-5">
           <h3 className="bp-card-title-lg text-[26px] text-balance md:text-[34px]">
             {BASIC_FOUNDATION_PROGRAMME.title}{" "}
-            <span className="fp-gradient-text-readable block">
+            <span className="block fp-heading-accent">
               {BASIC_FOUNDATION_PROGRAMME.subtitle}
             </span>
           </h3>

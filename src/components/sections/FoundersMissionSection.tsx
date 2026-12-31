@@ -112,16 +112,13 @@ export function FoundersMissionSection({
             </p>
           </RevealOnScroll>
 
-          <picture className="block -mx-1 w-[calc(100%+0.5rem)] overflow-hidden rounded-[18px] shadow-[0_8px_24px_#23133116] md:mx-auto md:w-full md:rounded-[28px]">
-            <source media="(max-width: 767px)" srcSet={TEAM_SHOWCASE.mobileImage} />
-            <Image
-              src={TEAM_SHOWCASE.image}
-              alt="Future+ Foundery team group photo"
-              width={1672}
-              height={941}
-              className="block aspect-[21/10] h-auto w-full object-cover object-[50%_65%]"
-            />
-          </picture>
+          <Image
+            src={TEAM_SHOWCASE.image}
+            alt="Future+ Foundery team group photo"
+            width={1936}
+            height={941}
+            className="block -mx-1 h-auto w-[calc(100%+0.5rem)] rounded-[18px] shadow-[0_8px_24px_#23133116] md:mx-auto md:w-full md:rounded-[28px]"
+          />
 
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
             <TactileButton href="/contact?type=parent" variant="primary">

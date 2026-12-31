@@ -355,6 +355,7 @@ body {
   }
 
   .fp-gradient-text,
+  .fp-heading-accent,
   .fp-gradient-text-readable {
     /* Give tight letter spacing and glyph overhang room without changing text layout. */
     padding: 0.06em 0.08em;
@@ -363,6 +364,10 @@ body {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .fp-heading-accent {
+    --highlight-gradient: linear-gradient(100deg, var(--fp-blue) 5%, var(--bp-secondary) 95%);
   }
 
   .fp-gradient-text-readable {

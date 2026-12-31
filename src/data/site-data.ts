@@ -111,7 +111,7 @@ export const SITE_ASSETS = {
   courseCardBg: "/images/futureplus/course_card_bg.jpg",
   stepIcon: "/images/KnuAAevL4eKiiHfDiUtsXamYOls.svg",
   onlineImage: "/images/futureplus/scanning.jpg",
-  teamImage: "/images/futureplus/team-cream-1672.webp",
+  teamImage: "/FuturePlus photo.webp",
   arrowRightDark: "/images/zDghtJzVbGnh324Wtha558i72c.svg",
   arrowRightLight: "/images/CAbS9gkiotvmVlJ57grEiwkR3A.svg",
   arrowSubmitLight: "/images/xviu2Rb6LAnfNECfjrnBdHYA.svg",
@@ -1093,7 +1093,6 @@ export const TEAM_SHOWCASE = {
   description:
     "Our mentors, curriculum designers and counsellors help students explore new fields.",
   image: SITE_ASSETS.teamImage,
-  mobileImage: "/images/futureplus/team-cream-800.webp",
 };
 
 export const NATIONAL_MISSION = {
