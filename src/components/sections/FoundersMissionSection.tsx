@@ -55,7 +55,7 @@ export function FoundersMissionSection({
                 >
                   <div className="grid items-start gap-[24px] sm:grid-cols-[176px_minmax(0,1fr)] xl:grid-cols-[192px_minmax(0,1fr)] 2xl:grid-cols-[208px_minmax(0,1fr)]">
                     <div
-                      className="mx-auto w-full max-w-[192px] aspect-square overflow-hidden rounded-[20px] border pt-[8px] sm:max-w-none"
+                      className="mx-auto w-full max-w-[192px] aspect-square overflow-hidden rounded-[20px] border sm:max-w-none"
                       style={{
                         backgroundColor: founder.badgeBg,
                         borderColor: founder.accent,
@@ -65,7 +65,7 @@ export function FoundersMissionSection({
                       <img
                         src={founder.image}
                         alt={`${founder.name} — ${founder.role}`}
-                        className="w-full h-full object-contain object-bottom"
+                        className={`w-full h-full ${founder.portraitClassName}`}
                       />
                     </div>
 
