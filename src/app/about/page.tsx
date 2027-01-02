@@ -6,7 +6,7 @@ import { SITE_CONFIG } from "@/data/site-data";
 export const metadata: Metadata = {
   title: "About Us | Our Vision, Founders & National Mission",
   description:
-    "Learn about Future+ Foundery (Daskalos Virtual Academy Pvt Ltd), Founders Vingish & Smijay Gokuldas, and our mission to prepare Classes 5–10 students for tomorrow.",
+    "Learn about Future+ Foundery (Daskalos Virtual Academy Pvt Ltd), our founders Vingish and Smijay Gokuldas, and how we help students in Classes 5–10 explore future careers.",
   alternates: {
     canonical: "/about",
   },
