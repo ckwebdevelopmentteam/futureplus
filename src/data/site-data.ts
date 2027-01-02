@@ -299,7 +299,7 @@ export const COURSES: CourseItem[] = [
   {
     number: "01",
     slug: "ai-art-and-creative-studio",
-    foundationCaption: "Turn a prompt into a picture.",
+    foundationCaption: "AI Art & Creative Studio",
     foundationImage: "/images/futureplus/foundations/art.webp",
     shortName: "AI Art",
     title: "AI Art & Creative Studio",
@@ -334,7 +334,7 @@ export const COURSES: CourseItem[] = [
   {
     number: "02",
     slug: "ai-and-smart-technology",
-    foundationCaption: "See how AI spots patterns.",
+    foundationCaption: "AI & Smart Technology",
     foundationImage: "/images/futureplus/foundations/robotics.webp",
     shortName: "AI Tech",
     title: "AI & Smart Technology",
@@ -368,7 +368,7 @@ export const COURSES: CourseItem[] = [
   {
     number: "03",
     slug: "space-satellites-and-rockets",
-    foundationCaption: "Find out how rockets take off.",
+    foundationCaption: "Explore space, build the future",
     foundationImage: "/images/futureplus/tracks/technology.webp",
     shortName: "Space & Rocket Technology",
     title: "Space, Satellites & Rockets",
@@ -402,7 +402,7 @@ export const COURSES: CourseItem[] = [
   {
     number: "04",
     slug: "build-your-own-business",
-    foundationCaption: "Pitch your first business idea.",
+    foundationCaption: "Build your own business",
     foundationImage: "/images/futureplus/foundations/startup.webp",
     shortName: "Startup",
     title: "Build Your Own Business",
@@ -437,9 +437,9 @@ export const COURSES: CourseItem[] = [
   {
     number: "05",
     slug: "become-a-content-creator",
-    foundationCaption: "Write a script for a short video.",
+    foundationCaption: "Start your content creation journey",
     foundationImage: "/images/futureplus/tracks/business.webp",
-    shortName: "Influencer",
+    shortName: "Influencer Programme",
     title: "Become a Content Creator",
     shortDescription:
       "Write a short script and learn how framing and pacing help tell a story.",
@@ -471,9 +471,9 @@ export const COURSES: CourseItem[] = [
   {
     number: "06",
     slug: "digital-business-and-online-marketing",
-    foundationCaption: "See how online shops work.",
+    foundationCaption: "Build your business in the digital world",
     foundationImage: "/images/futureplus/foundations/marketing.webp",
-    shortName: "Digital Marketing & E-commerce",
+    shortName: "Digital Marketing & E-Commerce",
     title: "Digital Business & Online Marketing",
     shortDescription:
       "Explore how online shops work and how brands build trust with customers.",
@@ -507,7 +507,7 @@ export const COURSES: CourseItem[] = [
   {
     number: "07",
     slug: "speed-maths-and-mind-skills",
-    foundationCaption: "Try mental maths shortcuts.",
+    foundationCaption: "Speed math & mind calculation skills",
     foundationImage: "/images/futureplus/tracks/skills.webp",
     shortName: "Speed Math",
     title: "Speed Maths & Mind Skills",
@@ -542,9 +542,9 @@ export const COURSES: CourseItem[] = [
   {
     number: "08",
     slug: "french-made-easy",
-    foundationCaption: "Start a conversation in French.",
+    foundationCaption: "French for beginners",
     foundationImage: "/images/futureplus/foundations/french.webp",
-    shortName: "French",
+    shortName: "French Language Training",
     title: "French Made Easy",
     shortDescription:
       "Practise French greetings, pronunciation, and simple conversations through listening games.",
@@ -575,9 +575,9 @@ export const COURSES: CourseItem[] = [
   {
     number: "09",
     slug: "german-made-easy",
-    foundationCaption: "Build your first German sentences.",
+    foundationCaption: "German made easy",
     foundationImage: "/images/futureplus/foundations/german.webp",
-    shortName: "German",
+    shortName: "German Language Training",
     title: "German Made Easy",
     shortDescription:
       "Practise everyday German phrases and build simple sentences for short conversations.",
@@ -608,9 +608,9 @@ export const COURSES: CourseItem[] = [
   {
     number: "10",
     slug: "english-for-a-global-future",
-    foundationCaption: "Present your ideas in English.",
+    foundationCaption: "English for a global future",
     foundationImage: "/images/futureplus/foundations/english.webp",
-    shortName: "English",
+    shortName: "IELTS",
     title: "English for a Global Future",
     shortDescription:
       "Practise speaking clearly, writing with purpose, and presenting ideas in English.",
@@ -642,9 +642,9 @@ export const COURSES: CourseItem[] = [
   {
     number: "11",
     slug: "entrance-exam-explorer",
-    foundationCaption: "Compare college entrance exams.",
+    foundationCaption: "Entrance exam explorer",
     foundationImage: "/images/futureplus/foundations/entrance.webp",
-    shortName: "Entrance Exam",
+    shortName: "Entrance Foundation",
     title: "Entrance Exam Explorer",
     shortDescription:
       "Compare entrance exam pathways and see how they assess skills in maths, science, law, and design.",
@@ -678,9 +678,9 @@ export const COURSES: CourseItem[] = [
   {
     number: "12",
     slug: "discover-the-indian-navy",
-    foundationCaption: "Explore life aboard a naval ship.",
+    foundationCaption: "Explore careers in the Indian Navy & Merchant Navy",
     foundationImage: "/images/futureplus/tracks/careers.webp",
-    shortName: "Naval Defence",
+    shortName: "Navy",
     title: "Discover the Indian Navy",
     shortDescription:
       "Explore how sailors navigate, what life at sea is like, and how to enter naval service.",
@@ -714,9 +714,9 @@ export const COURSES: CourseItem[] = [
   {
     number: "13",
     slug: "explore-defence-careers",
-    foundationCaption: "Explore careers through the NDA.",
+    foundationCaption: "Explore the National Defence Academy examination",
     foundationImage: "/images/futureplus/foundations/defence.webp",
-    shortName: "Army & Defence",
+    shortName: "NDA",
     title: "Explore Defence Careers",
     shortDescription:
       "Explore Armed Forces roles, the NDA pathway, and the teamwork defence careers require.",
@@ -748,9 +748,9 @@ export const COURSES: CourseItem[] = [
   {
     number: "14",
     slug: "discover-aviation-and-flying",
-    foundationCaption: "Learn what keeps a plane in flight.",
+    foundationCaption: "Discover the world of aviation & flying",
     foundationImage: "/images/futureplus/foundations/aviation.webp",
-    shortName: "Aviation & Pilot",
+    shortName: "Pilot",
     title: "Discover Aviation & Flying",
     shortDescription:
       "Learn what keeps aircraft in the air and explore cockpit instruments and flight planning.",
@@ -782,9 +782,9 @@ export const COURSES: CourseItem[] = [
   {
     number: "15",
     slug: "young-leaders-of-india",
-    foundationCaption: "Find out what civil servants do.",
+    foundationCaption: "Young leaders of India",
     foundationImage: "/images/futureplus/foundations/leaders.webp",
-    shortName: "UPSC & Civil Services",
+    shortName: "Civil Service Foundation",
     title: "Young Leaders of India",
     shortDescription:
       "Explore how public institutions work and how civil servants make decisions and serve communities.",

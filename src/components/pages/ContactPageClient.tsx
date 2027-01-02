@@ -49,6 +49,9 @@ function ContactFormsArea() {
   const [parentMobile, setParentMobile] = useState("");
   const [currentClass, setCurrentClass] = useState("Class 8");
   const [schoolName, setSchoolName] = useState("");
+  const [wantsGuidance, setWantsGuidance] = useState(false);
+  const [hasOtherInterest, setHasOtherInterest] = useState(false);
+  const [otherInterest, setOtherInterest] = useState("");
   const [selectedCourses, setSelectedCourses] = useState<string[]>([]);
   const [parentSubmitted, setParentSubmitted] = useState(false);
 
@@ -101,16 +104,21 @@ function ContactFormsArea() {
     setGenSubmitted(true);
   };
 
-  const parentWaText = `Hi Future+ Foundery! Parent Enrolment / Enquiry:
-• Student Name: ${studentName}
-• Mobile: ${parentMobile}
-• Current Class: ${currentClass}${
-    schoolName ? `\n• School: ${schoolName}` : ""
-  }${
-    selectedCourses.length
-      ? `\n• Courses Interested: ${selectedCourses.join(", ")}`
-      : ""
-  }`;
+  const courseNames = selectedCourses.map(
+    (title) => COURSES.find((course) => course.title === title)?.shortName ?? title
+  );
+  const parentWaText = [
+    "Hi Future+ Foundery! Parent Enrolment / Enquiry:",
+    `• Student Name: ${studentName}`,
+    `• Mobile: ${parentMobile}`,
+    `• Current Class: ${currentClass}`,
+    schoolName.trim() && `• School: ${schoolName.trim()}`,
+    wantsGuidance && "• Please help me discover my child’s interests.",
+    hasOtherInterest && (otherInterest.trim()
+      ? `• Other interest: ${otherInterest.trim()}`
+      : "• My child is interested in something outside the course list."),
+    courseNames.length > 0 && `• Courses of interest: ${courseNames.join(", ")}`,
+  ].filter(Boolean).join("\n");
 
   const generalWaText = `Hi Future+ Foundery! ${genType}:
 • Name: ${genName}
@@ -131,7 +139,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("parent")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium cursor-pointer transition-colors ${
             activeTab === "parent"
-              ? "bg-secondary text-white border-secondary"
+              ? "bg-cta text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -145,7 +153,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("school")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium cursor-pointer transition-colors ${
             activeTab === "school"
-              ? "bg-secondary text-white border-secondary"
+              ? "bg-cta text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -159,7 +167,7 @@ function ContactFormsArea() {
           onClick={() => setActiveTab("general")}
           className={`rounded-full px-[20px] py-[11px] border bp-body-medium cursor-pointer transition-colors ${
             activeTab === "general"
-              ? "bg-secondary text-white border-secondary"
+              ? "bg-cta text-white border-secondary"
               : "bg-white text-[#14261d] border-[rgba(20,38,29,0.2)] hover:border-[#14261d]"
           }`}
         >
@@ -283,11 +291,55 @@ function ContactFormsArea() {
                   </label>
                 </div>
 
-                {/* Course Picker Pills */}
-                <div className="flex flex-col gap-[8px]">
-                  <span className="bp-body-medium text-[#14261d]">
-                    Course(s) your child might enjoy (optional)
-                  </span>
+                <fieldset className="min-w-0 text-[#14261d]">
+                  <legend className="bp-body-medium">
+                    What would your child like to explore? <span className="text-note font-normal">(Optional)</span>
+                  </legend>
+                  <p className="mt-1 mb-3 text-note">
+                    It’s okay if you’re still figuring this out.
+                  </p>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    <label className="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-secondary bg-secondary-soft p-4 has-checked:bg-secondary has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-secondary">
+                      <input
+                        type="checkbox"
+                        checked={wantsGuidance}
+                        onChange={(e) => setWantsGuidance(e.target.checked)}
+                        className="mt-1 size-5 shrink-0 cursor-pointer accent-secondary"
+                      />
+                      <span className="flex flex-col gap-1">
+                        <span className="font-semibold">Help me discover my child’s interests</span>
+                        <span className="text-note">I’d like guidance on where to start.</span>
+                      </span>
+                    </label>
+                    <label className="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-black/10 bg-(--bp-cream) p-4 hover:border-secondary has-checked:border-secondary has-checked:bg-secondary has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-secondary">
+                      <input
+                        type="checkbox"
+                        checked={hasOtherInterest}
+                        onChange={(e) => setHasOtherInterest(e.target.checked)}
+                        className="mt-1 size-5 shrink-0 cursor-pointer accent-secondary"
+                      />
+                      <span className="flex flex-col gap-1">
+                        <span className="font-semibold">My child has another interest</span>
+                        <span className="text-note">Tell us what they enjoy outside these courses.</span>
+                      </span>
+                    </label>
+                  </div>
+                  {hasOtherInterest && (
+                    <label className="mt-3 flex flex-col gap-1.5">
+                      <span className="bp-body-medium">What do they enjoy?</span>
+                      <input
+                        type="text"
+                        value={otherInterest}
+                        onChange={(e) => setOtherInterest(e.target.value)}
+                        maxLength={200}
+                        placeholder="Drawing, animals, building things…"
+                        className="w-full rounded-[10px] border border-black/15 bg-(--bp-cream) px-[14px] py-[12px] bp-body focus:outline-secondary"
+                      />
+                    </label>
+                  )}
+                  <p className="mt-5 mb-2 bp-body-medium">
+                    Or choose any courses that look interesting
+                  </p>
                   <div className="flex flex-wrap gap-[8px]">
                     {COURSES.map((c) => {
                       const active = selectedCourses.includes(c.title);
@@ -295,10 +347,11 @@ function ContactFormsArea() {
                         <button
                           key={c.slug}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => toggleCourse(c.title)}
                           className={`rounded-full px-[12px] py-[6px] border text-note font-medium cursor-pointer transition-colors ${
                             active
-                              ? "bg-secondary text-white border-secondary"
+                              ? "bg-cta text-white border-secondary"
                               : "bg-[#f4f0e5] text-[#14261d] border-[rgba(20,38,29,0.14)] hover:border-[#14261d]"
                           }`}
                         >
@@ -308,7 +361,7 @@ function ContactFormsArea() {
                       );
                     })}
                   </div>
-                </div>
+                </fieldset>
 
                 <TactileButton type="submit" variant="primary" fullWidth>
                   Submit Parent Enquiry

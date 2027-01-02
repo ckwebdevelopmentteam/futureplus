@@ -161,7 +161,7 @@ function useCarousel(count: number, intervalMs: number) {
   return { track, trackProps, first, visible, move, count, playing };
 }
 
-const buttonClass = "grid size-11 cursor-pointer place-items-center rounded-full border border-secondary text-secondary hover:bg-secondary hover:text-white";
+const buttonClass = "grid size-11 cursor-pointer place-items-center rounded-full border-2 border-secondary text-secondary hover:bg-secondary hover:text-white";
 
 function CarouselControls({
   carousel, item,
@@ -370,7 +370,7 @@ export function HomePageClient() {
               <button
                 type="button"
                 onClick={() => setShowAllCourses(true)}
-                className="mx-auto mt-8 flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-secondary px-6 font-semibold text-white hover:bg-(--bp-secondary-hover) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary md:mt-10"
+                className="mx-auto mt-8 flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-secondary-edge bg-cta px-6 font-semibold text-white transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary md:mt-10"
               >
                 Show more <ChevronDown size={18} aria-hidden="true" />
               </button>
